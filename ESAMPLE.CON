@@ -1,0 +1,575 @@
+/*
+Eduke Demo CON's.      
+                        
+Written by Cyborg with contributions from TerminX (telekick) and James Tan (transparant water).
+CONs modified and compiled by Cyborg.
+Art was supplied by Usurper.
+http://dukertcm.totalconversions.com
+
+I would not suggest using many of these effects due
+to some of them having specific map requirements.
+Experiment anyway.
+
+The SPARKY actor will happily work in any map.
+The LADDER actor will happily work in any map.
+The LIGHT actor will happily work in any map.
+
+Have fun.
+
+Weapon settings are in the ENHANCE.CON
+
+*/
+
+onevent EVENT_ENTERLEVEL { // a GOOD idea if you want vars to be reset when you start a new level.
+gamevar WATERHEIGHT 0 0
+gamevar SURFACEWATER 0 1
+gamevar SHOTSURFACEWATER 0 1
+gamevar SELFUNDERWATER 0 1
+gamevar SELFFLOAT 0 1
+gamevar SECTORLOTAG_1 0 1
+gamevar WATERSECTOR 80 1 
+// I need a better method! -
+// Done : Cyborg, Tan, THISACTOR works for the current sector an actor is in.
+// Thus I set the SWATER actor to set the water sector.
+gamevar LADDERMOVED 0 1
+gamevar TELESTATE 0 2
+gamevar TEMPX 0 2
+gamevar TEMPY 0 2
+gamevar TEMPZ 0 2
+gamevar TEMPANG 0 2
+gamevar TEMPHORIZ 0 2
+gamevar HORIZ 0 1
+gamevar CURSECT 0 2
+gamevar TELELOCKTIME 30 0
+gamevar POSX 0 2
+gamevar POSY 0 2
+gamevar POSZ 0 2
+gamevar SECTOR 0 2
+gamevar WALL 0 2
+gamevar PROPERTY 0 2
+gamevar TEMP 0 2
+gamevar TEMP1 0 2
+gamevar MULVAR 1 2
+gamevar HEALTYPE 8 0
+gamevar FLIP 1 0
+gamevar LIFTSTOP0 0 0
+gamevar LIFTSTOP1 0 0
+gamevar LIFTSTOP2 0 0
+gamevar LIFTSTOPNEXT 1 2
+gamevar ZVEL 0 2
+gamevar GRAVITY 128 0
+gamevar ONLADDER 0 1 }
+endevent
+
+onevent EVENT_GETLOADTILE // Changes load tile to new one
+ifvare VOLUME 0
+{
+ ifvare LEVEL 7
+ {
+  // if custom map, the set custom load tile
+  setvar RETURN 5120
+ }
+}
+
+endevent
+
+// Real Time Water Effect by James Tan modified by Cyborg
+
+// Declaration of Game Vars
+// Moved up.
+// All the actors
+define DRIP_SPLASH 5140
+action SPLASH_FR 0 10 1 1 7
+useractor notenemy DRIP_SPLASH 0 SPLASH_FR
+cstator 2
+sizeto 100 100
+sizeto 100 100
+ifactioncount 10
+  {
+   killit
+  }
+enda  
+
+define WATER_RIPPLE 5125
+action WATER_RIPPLE_FRAMES 0 14 1 1 4
+useractor notenemy WATER_RIPPLE 0 WATER_RIPPLE_FRAMES
+cstat 34
+sizeat 16 16
+ifactioncount 14
+  {
+    killit
+}
+enda
+
+define WATER_DRIP 5139
+useractor notenemy WATER_DRIP
+fall
+sizeat 16 20
+cstator 2
+iffloordistl 8
+  {
+    ifspritepal 0
+      {
+        spawn WATER_RIPPLE
+        spawn DRIP_SPLASH
+        spritepal 3        
+      }
+    else
+      ifspritepal 3
+        {
+          killit
+      }
+  }
+enda
+
+define SWATER 5123
+useractor notenemy SWATER
+cstat 32768
+getactor[THISACTOR].sectnum WATERSECTOR
+getplayer[THISACTOR].cursectnum TEMP
+ifvarvare TEMP WATERSECTOR // works better than ifcansee
+{
+ifp phigher
+  {
+    setvar SURFACEWATER 1
+  }
+else
+  {
+    setvar SURFACEWATER 0
+  }
+}
+enda
+
+define UWATERN 5122
+useractor notenemy UWATERN
+getplayer[THISACTOR].cursectnum TEMP
+ifvarvare TEMP WATERSECTOR // works better than ifcansee
+{
+ifp phigher
+{
+ setvar SELFUNDERWATER 0
+}
+else
+{
+ setvar SELFUNDERWATER 1
+}
+ifvare SELFUNDERWATER 1
+ {
+   getsector[WATERSECTOR].lotag SECTORLOTAG_1
+   setvar SECTORLOTAG_1 2
+   setsector[WATERSECTOR].lotag SECTORLOTAG_1
+   palfrom 12 0 0 20
+ }
+else
+ifvare SELFUNDERWATER 0
+ {
+   getsector[WATERSECTOR].lotag SECTORLOTAG_1
+   setvar SECTORLOTAG_1 0
+   setsector[WATERSECTOR].lotag SECTORLOTAG_1
+   palfrom 0 0 0 100
+ }
+}
+enda
+
+useractor notenemy WATERTILE2 100
+getactor[THISACTOR].z WATERHEIGHT
+strength 100
+ifhitweapon
+  {
+    ifwasweapon SHOTSPARK1
+      {
+        setvar SHOTSURFACEWATER 1
+    }
+}
+ifvare SURFACEWATER 1
+{
+  cstat 291
+}
+else
+ cstat 290
+enda
+
+define DRIP_GENERATOR 5124
+useractor notenemy DRIP_GENERATOR
+cstat 32768
+ifvare SURFACEWATER 1
+{
+ifrnd 6
+  {
+    spawn WATER_DRIP
+  }
+}
+else
+  break
+enda
+
+// This section by Cyborg
+
+state wallcstat
+setwall[TEMP].cstat PROPERTY
+getwall[TEMP].nextwall TEMP1
+setwall[TEMP1].cstat PROPERTY
+getwall[TEMP].point2 TEMP
+ends
+
+state wallpal
+setwall[TEMP].pal PROPERTY
+getwall[TEMP].nextwall TEMP1
+setwall[TEMP1].pal PROPERTY
+getwall[TEMP].point2 TEMP
+ends
+
+state sectorpalset
+setvarvar PROPERTY HEALTYPE
+setsector[THISACTOR].ceilingpal PROPERTY
+setsector[THISACTOR].floorpal PROPERTY
+getsector[THISACTOR].wallptr TEMP
+state wallpal
+state wallpal
+state wallpal
+state wallpal
+ends
+
+state startpos
+getactor[THISACTOR].z TEMP
+getsector[THISACTOR].floorz SECTOR
+ifvarvare TEMP SECTOR {
+getactor[THISACTOR].x PROPERTY
+randvar TEMP 2047
+addvar TEMP -1023
+addvarvar PROPERTY TEMP
+setactor[THISACTOR].x PROPERTY
+getactor[THISACTOR].y PROPERTY
+randvar TEMP 2047
+addvar TEMP -1023
+addvarvar PROPERTY TEMP
+setactor[THISACTOR].y PROPERTY
+randvar TEMP1 256
+addvar TEMP1 128
+mulvar TEMP1 -1
+ifvare FLIP 0 {
+getactor[THISACTOR].z PROPERTY
+getsector[THISACTOR].ceilingz SECTOR
+setvarvar PROPERTY SECTOR
+setactor[THISACTOR].z PROPERTY
+}
+}
+ends
+
+define AURA 63 // Bubble thing in tank
+useractor notenemy AURA 0
+state startpos
+sizeat 32 32 
+cstat 1026
+getactor[THISACTOR].z PROPERTY
+ifvare FLIP 1
+{ getsector[THISACTOR].ceilingz TEMP addvarvar PROPERTY TEMP1 ifvarvarl PROPERTY TEMP killit }
+ifvare FLIP 0 
+{ getsector[THISACTOR].floorz TEMP subvarvar PROPERTY TEMP1 ifvarvare PROPERTY TEMP killit }
+
+setactor[THISACTOR].z PROPERTY
+
+getplayer[THISACTOR].cursectnum SECTOR
+getactor[THISACTOR].sectnum TEMP
+ifvarvare SECTOR TEMP
+{
+ifp palive {
+ifpdistl 512 {
+getsector[THISACTOR].ceilingpal SECTOR
+ifvare SECTOR 2 { palfrom 10 10 0 0
+sound SQUISHED addphealth -1 break
+}
+ifvare SECTOR 1 { palfrom 10 0 0 10
+sound ACTOR_GROWING addphealth 1 break
+} } } }
+enda
+
+define HEALPOD 352 // Spawns AURA's and sets the sector colours and wall settings
+
+useractor notenemy HEALPOD 0
+spawn AURA
+cstat 32767
+ifvare FLIP 0 { ifcount 300 { setvar HEALTYPE 8 setvar FLIP 1 resetcount } }
+ifvare FLIP 1 {
+resetcount
+getsector[THISACTOR].wallptr TEMP
+getwall[TEMP].cstat PROPERTY
+orvar PROPERTY 256
+state wallcstat
+state wallcstat
+state wallcstat
+state wallcstat
+}
+ifvare FLIP 0 {
+getsector[THISACTOR].wallptr TEMP
+getwall[TEMP].cstat PROPERTY
+mulvar PROPERTY -1
+orvar PROPERTY 256
+mulvar PROPERTY -1
+state wallcstat
+state wallcstat
+state wallcstat
+state wallcstat
+}
+state sectorpalset
+enda
+
+define HEALSET 276 // This actor sets the HEALPOD's heal mode
+useractor notenemy HEALSET 0
+cstat 32767
+
+getplayer[THISACTOR].cursectnum SECTOR
+getactor[THISACTOR].sectnum TEMP
+
+ifvarvare SECTOR TEMP
+{
+ifvare HEALTYPE 8
+{
+sound ELEVATOR_OFF
+ifspritepal 1 setvar HEALTYPE 1
+ifspritepal 2 setvar HEALTYPE 2
+setvar FLIP 0 
+
+break
+} }
+enda
+
+move MOVELIFTUP 0 -64
+move MOVELIFTDOWN 0 64
+move MOVELIFTSTOP 0 0
+
+state stoplift
+sound ELEVATOR_OFF 
+move MOVELIFTSTOP
+addvar LIFTSTOPNEXT 1
+ifvarg LIFTSTOPNEXT 2 { setvar LIFTSTOPNEXT 0 }
+ends
+
+state liftstop
+ifmove MOVELIFTUP {
+ifvare LIFTSTOPNEXT 1 { ifvarvarl TEMP LIFTSTOP1 state stoplift }
+ifvare LIFTSTOPNEXT 2 { ifvarvarl TEMP LIFTSTOP2 state stoplift }
+}
+ifmove MOVELIFTDOWN {
+ifvarvarg TEMP LIFTSTOP0 state stoplift
+}
+
+ends
+
+state liftmove
+getactor[THISACTOR].sectnum SECTOR
+getplayer[THISACTOR].cursectnum TEMP1
+ifvarvare TEMP1 SECTOR
+{
+ifpdistl 2048
+{
+ifvare LIFTSTOPNEXT 0 { ifvarvarl TEMP LIFTSTOP0 move MOVELIFTDOWN getv }
+ifvare LIFTSTOPNEXT 1 { ifvarvarl TEMP LIFTSTOP1 move MOVELIFTDOWN getv }
+ifvare LIFTSTOPNEXT 1 { ifvarvarg TEMP LIFTSTOP1 move MOVELIFTUP getv }
+ifvare LIFTSTOPNEXT 2 { ifvarvarg TEMP LIFTSTOP2 move MOVELIFTUP getv }
+sound ELEVATOR_ON
+} }
+ends
+
+define LIFT 377 // Sprite lift, needs work.
+useractor notenemy LIFT 0
+ifspritepal 1 { move MOVELIFTSTOP spritepal 0 }
+getactor[THISACTOR].z TEMP
+ifmove MOVELIFTSTOP { ifcount 30 { ifhitspace { state liftmove } } } else resetcount
+state liftstop
+enda
+
+define LIFTSTOP 376
+useractor notenemy LIFTSTOP 0
+cstat 32767
+ifspritepal 0 { getactor[THISACTOR].z LIFTSTOP0 }
+ifspritepal 1 { getactor[THISACTOR].z LIFTSTOP1 }
+ifspritepal 2 { getactor[THISACTOR].z LIFTSTOP2 }
+enda
+
+define LIGHT 1633
+define LIGHT_FAR 5000
+define INTENSITY_FAR 4
+useractor notenemy LIGHT 0 // Lens flare, an old effect, needs more work.
+getsector[THISACTOR].ceilingz TEMP
+addvar TEMP -1
+ifcansee
+{
+ifpdistl LIGHT_FAR {
+cstat 706 sizeat 32 32 sizeto 64 64
+ifspritepal 0
+	{ 
+	palfrom INTENSITY_FAR 64 64 64
+	}
+
+ifspritepal 1
+	{
+	palfrom INTENSITY_FAR 0 0 64
+	}
+	
+ifspritepal 2
+	{ 
+	palfrom INTENSITY_FAR 64 0 0
+	}
+
+ifspritepal 8
+	{ 
+	palfrom INTENSITY_FAR 0 64 0
+	}
+} else { cstat 32767 sizeto 1 1 }
+} 
+enda
+
+move MOVESPARKER 64 0
+
+state splash
+espawn DRIP_SPLASH
+setvarvar TEMP1 WATERHEIGHT
+addvar TEMP1 1
+setactor[RETURN].z WATERHEIGHT
+espawn WATER_RIPPLE
+setvarvar TEMP1 WATERHEIGHT
+addvar TEMP1 1
+setactor[RETURN].z WATERHEIGHT
+ends
+
+define SPARKER 1665
+
+useractor notenemy SPARKER 0 // Water sprinkles
+sizeat 4 4
+cstat 1026
+
+ifspritepal 0 {
+randvar ZVEL 256
+addvar ZVEL 2000
+mulvar ZVEL -1
+randvar TEMP1 2048
+setactor[THISACTOR].ang TEMP1
+spritepal 1 }
+
+getactor[THISACTOR].z TEMP
+ifvarvarg TEMP WATERHEIGHT { state splash killit break }
+addvarvar TEMP ZVEL
+setactor[THISACTOR].z TEMP
+addvarvar ZVEL GRAVITY
+move MOVESPARKER geth
+
+enda
+
+define SPARKY 183 // Water sprinkler
+useractor notenemy SPARKY 0
+cstat 32767
+ifrnd 64
+{ spawn SPARKER
+spawn SPARKER
+spawn SPARKER
+spawn SPARKER }
+enda
+
+define SUPPORT 161
+useractor notenemy SUPPORT 0 // Support for ladder
+sizeat 128 128
+cstat 32801
+ifspritepal 0 {
+getactor[THISACTOR].z TEMP
+addvarvar TEMP HORIZ
+setactor[THISACTOR].z TEMP
+spritepal 1 break
+}
+ifspritepal 1 { ifvare LADDERMOVED 1 { setvar LADDERMOVED 0 killit break } 
+ifvare ONLADDER 0 { setvar LADDERMOVED 0 killit break }
+}
+enda
+
+define LADDER 5121
+useractor notenemy LADDER 0 // Ladder actor
+ifpdistl 1024 { setvar ONLADDER 1 break } 
+getactor[THISACTOR].sectnum TEMP
+getplayer[THISACTOR].cursectnum TEMP1
+ifvarvarn TEMP TEMP1 { setvar ONLADDER 0 }
+ifp pjumping { setvar ONLADDER 0 }
+ifp pducking { setvar ONLADDER 0 }
+ifp pjetpack { setvar ONLADDER 0 }
+ifp pshrunk { setvar ONLADDER 0 }
+ifp pdead { setvar ONLADDER 0 }
+ifvare ONLADDER 0 { setvar LADDERMOVED 1 }
+enda
+
+state ladder
+
+ifvare ONLADDER 1 { // This section needs work for a better ladder effect
+getplayer[THISACTOR].posz POSZ
+getplayer[THISACTOR].horiz HORIZ
+ifvare HORIZ 101 {  } else {
+addvar HORIZ -101
+mulvar HORIZ -8
+addvarvar POSZ HORIZ setvar LADDERMOVED 1 spawn SUPPORT 
+}
+setplayer[THISACTOR].posz POSZ
+}
+
+ends
+
+// Teleport by TerminX, modified by Cyborg
+// To use, press kick and space to set telestart.
+// Press space and kick again to teleport you to that position.
+
+
+state teleport
+getplayer[THISACTOR].posx POSX
+getplayer[THISACTOR].posy POSY
+getplayer[THISACTOR].posz POSZ
+
+ifhitspace {
+
+ifvarvare POSX TEMPX { } else { ifp pkicking {
+ ifvare WORKSLIKE KNEE_WEAPON
+  {
+  ifvare TELESTATE 0 {
+   getplayer[THISACTOR].posx TEMPX
+   getplayer[THISACTOR].posy TEMPY
+   getplayer[THISACTOR].posz TEMPZ
+   getplayer[THISACTOR].ang TEMPANG
+   getplayer[THISACTOR].horiz TEMPHORIZ
+   getplayer[THISACTOR].cursectnum CURSECT
+   sound GETATOMICHEALTH
+   quote 152
+   setvar TELESTATE 1
+   resetactioncount
+   }
+  }
+ }
+}
+
+   ifvare WORKSLIKE KNEE_WEAPON
+   {
+   ifp pkicking
+   {
+    ifvare TELESTATE 1
+   {
+   ifactioncount 10
+   {
+   quote 115
+   sound TELEPORTER
+   spawn TRANSPORTERBEAM
+   setplayer[THISACTOR].posx TEMPX
+   setplayer[THISACTOR].posy TEMPY
+   addvar TEMPZ -2048 
+   setplayer[THISACTOR].posz TEMPZ
+   setplayer[THISACTOR].ang TEMPANG
+   setplayer[THISACTOR].horiz TEMPHORIZ
+   setplayer[THISACTOR].cursectnum CURSECT
+   lockplayer TELELOCKTIME
+   setvar TELESTATE 0
+   }
+   }
+  }
+ }
+}
+
+ends
+
+state playeradditions // I added a small state to call this from EDUKE.CON inside the APLAYER actor
+state teleport
+state ladder
+ends
