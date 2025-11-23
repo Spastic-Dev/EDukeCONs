@@ -1,0 +1,178 @@
+
+state displaychaingun
+  ifvarg weaponcount 0
+  {
+  
+//                gun_pos -= sintable[(*kb)<<7]>>12;
+        setvarvar wp_temp weaponcount
+        mulvar wp_temp 128      // 2^7
+        sin wp_temp wp_temp
+        divvar wp_temp 4096  // 2^12
+        subvarvar gun_pos wp_temp
+
+        getactor[THISACTOR].pal wp_temp
+        ifvarn wp_temp 1
+        {
+                setvar temp 1
+                displayrand wp_temp
+                andvar wp_temp 3
+                subvarvar temp wp_temp
+                
+                addvarvar weapon_xoffset temp
+        }
+  }
+  setvar x 168
+  addvarvar x weapon_xoffset
+  subvarvar x looking_angSR1
+      
+  setvar y 260
+  addvarvar y looking_arc
+  subvarvar y gun_pos
+  setvar tilenum CHAINGUN
+  myospal x y tilenum gs orientation pal
+  
+  ifvare weaponcount 0
+  {
+      setvar x 178
+      addvarvar x weapon_xoffset
+      subvarvar x looking_angSR1
+      
+      setvar y 233
+      addvarvar y looking_arc
+      subvarvar y gun_pos
+      setvar tilenum CHAINGUN
+          addvar tilenum 1
+      myospal x y tilenum gs orientation pal
+  }
+  else
+  {
+          ifvarg weaponcount 4
+          {
+                ifvarl weaponcount 12
+                {
+                        setvar wp_temp 0
+                        getactor[THISACTOR].pal temp
+                        ifvarn temp 1
+                        {
+                                displayrand wp_temp
+                                andvar wp_temp 7
+                        }
+                        setvar x 136    // 140-4
+                        addvarvar x weapon_xoffset
+                        subvarvar x looking_angSR1
+                        addvarvar x wp_temp
+      
+                        setvar y 208
+                        addvarvar y wp_temp
+                        addvarvar y looking_arc
+                        subvarvar y gun_pos
+            setvarvar temp weaponcount   // -((*kb)>>1)
+            divvar temp 2
+            subvarvar y temp
+            setvar tilenum CHAINGUN
+            addvar tilenum 5
+            
+            setvarvar temp weaponcount // -((*kb-4)/5)
+            subvar temp 4
+            divvar temp 5
+            addvarvar tilenum temp
+                        // draw first muzzle flash
+            myospal x y tilenum gs orientation pal
+            
+            getactor[THISACTOR].pal temp
+            ifvarn temp 1
+            {
+                displayrand wp_temp
+                andvar wp_temp 7
+                addvarvar x wp_temp
+            }
+            setvar x 180    // 184-4
+            addvarvar x weapon_xoffset
+            subvarvar x looking_angSR1
+                        addvarvar x wp_temp
+      
+            setvar y 208
+            addvarvar y wp_temp
+            addvarvar y looking_arc
+            subvarvar y gun_pos
+            setvarvar temp weaponcount   // -((*kb)>>1)
+            divvar temp 2
+            subvarvar y temp
+            setvar tilenum CHAINGUN
+            addvar tilenum 5
+            
+            setvarvar temp weaponcount // +((*kb-4)/5)
+            subvar temp 4
+            divvar temp 5
+            addvarvar tilenum temp
+        // draw second muzzle flash
+            myospal x y tilenum gs orientation pal
+
+                }
+          }
+      ifvarl weaponcount 8
+      {
+        displayrand wp_temp
+        andvar wp_temp 7
+        addvarvar x wp_temp
+        setvar x 158    // 162-4
+        addvarvar x weapon_xoffset
+        subvarvar x looking_angSR1
+                addvarvar x wp_temp
+        
+        setvar y 208
+        addvarvar y wp_temp
+        addvarvar y looking_arc
+        subvarvar y gun_pos
+        
+        setvarvar temp weaponcount
+        divvar temp 2
+        subvarvar y temp
+        
+        setvar tilenum CHAINGUN
+        addvar tilenum 5
+        
+        setvarvar temp weaponcount // +((*kb-2)/5)
+        subvar temp 2
+        divvar temp 5
+        addvarvar tilenum temp
+        
+        myospal x y tilenum gs orientation pal
+        
+        setvar x 178
+        addvarvar x weapon_xoffset
+        subvarvar x looking_angSR1
+        
+        setvar y 233
+        addvarvar y looking_arc
+        subvarvar y gun_pos
+        
+        setvarvar temp weaponcount  // ((*kb)>>1)
+        divvar temp 2
+        
+        setvar tilenum CHAINGUN
+        addvar tilenum 1
+        addvarvar tilenum temp // +((*kb)>>1)
+        
+        myospal x y tilenum gs orientation pal
+	  }
+    else
+    {
+        
+        setvar x 178
+        addvarvar x weapon_xoffset
+        subvarvar x looking_angSR1
+        
+        setvar y 233
+        addvarvar y looking_arc
+        subvarvar y gun_pos
+        setvar tilenum CHAINGUN
+        addvar tilenum 1
+        
+        myospal x y tilenum gs orientation pal
+    }
+ 
+  }
+ends
+
+

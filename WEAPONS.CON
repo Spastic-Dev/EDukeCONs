@@ -1,0 +1,38 @@
+/*
+--------------------------------------------------------------------------------
+Duke Nukem 3D Version 1.4
+Original code by Todd Replogle
+(c) 1996 3D Realms Entertainment
+
+Duke Nukem 3D Version 2.00.05
+Modifications and new stuff
+(c) James Ferry, 2000
+
+Notes:
+This file contains all of the weapon code.
+--------------------------------------------------------------------------------
+*/
+
+actor KNEE KNEE_WEAPON_STRENGTH enda
+actor SPIT SPIT_WEAPON_STRENGTH enda
+actor CHAINGUN CHAINGUN_WEAPON_STRENGTH enda
+actor SHOTGUN SHOTGUN_WEAPON_STRENGTH enda
+actor FIRELASER FIRELASER_WEAPON_STRENGTH enda
+actor HEAVYHBOMB HANDBOMB_WEAPON_STRENGTH enda
+actor BOUNCEMINE BOUNCEMINE_WEAPON_STRENGTH enda
+actor MORTER MORTER_WEAPON_STRENGTH enda
+actor SHRINKSPARK SHRINKER_WEAPON_STRENGTH enda
+actor RPG RPG_WEAPON_STRENGTH enda
+actor FREEZEBLAST FREEZETHROWER_WEAPON_STRENGTH enda
+actor DEVISTATORBLAST FREEZETHROWER_WEAPON_STRENGTH enda
+actor COOLEXPLOSION1 COOL_EXPLOSION_STRENGTH enda
+actor TRIPBOMB TRIPBOMB_STRENGTH enda
+action WEAP2FRAMES 0  4  1  1  6
+actor SHOTSPARK1 PISTOL_WEAPON_STRENGTH WEAP2FRAMES
+ ifdead killit
+ ifactioncount 4 killit
+enda
+actor GROWSPARK GROWSPARK_WEAPON_STRENGTH
+ ifcount 20 killit
+enda
+

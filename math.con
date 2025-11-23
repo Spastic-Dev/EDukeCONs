@@ -1,0 +1,2344 @@
+// -------------------------------------------------
+// Sinus lookup-table for EDuke 2.0
+// by Manson
+// -------------------------------------------------
+
+gamevar ANG 1 GAMEVAR_FLAG_PERACTOR   // 
+gamevar SIN 1 GAMEVAR_FLAG_PERACTOR   // 
+gamevar COS 1 GAMEVAR_FLAG_PERACTOR   // 
+gamevar TAN 1 GAMEVAR_FLAG_PERACTOR   // 
+
+define SINAA       0     //  0
+define SINAB    30     //  1
+define SINAC    61     //  2
+define SINAD    92     //  3
+define SINAE   122     //  4
+define SINAF   153     //  5
+define SINAG   184     //  6
+define SINAH   214     //  7
+define SINAI   245     //  8
+define SINAJ   276     //  9
+define SINAK   306     //  10
+define SINAL   337     //  11
+define SINAM   368     //  12
+define SINAN   398     //  13
+define SINAO   429     //  14
+define SINAP   460     //  15
+define SINAQ   490     //  16
+define SINAR   521     //  17
+define SINAS   551     //  18
+define SINAT   582     //  19
+define SINAU   613     //  20
+define SINAV   643     //  21
+define SINBA   674     //  22
+define SINBB   705     //  23
+define SINBC   735     //  24
+define SINBD   766     //  25
+define SINBE   796     //  26
+define SINBF   827     //  27
+define SINBG   857     //  28
+define SINBH   888     //  29
+define SINBI   919     //  30
+define SINBJ   949     //  31
+define SINBK   980     //  32
+define SINBL  1010     //  33
+define SINBM  1041     //  34
+define SINBN  1071     //  35
+define SINBO  1102     //  36
+define SINBP  1132     //  37
+define SINBQ  1163     //  38
+define SINBR  1193     //  39
+define SINBS  1224     //  40
+define SINBT  1254     //  41
+define SINBU  1284     //  42
+define SINBV  1315     //  43
+define SINCA  1345     //  44
+define SINCB  1376     //  45
+define SINCC  1406     //  46
+define SINCD  1436     //  47
+define SINCE  1467     //  48
+define SINCF  1497     //  49
+define SINCG  1527     //  50
+define SINCH  1558     //  51
+define SINCI  1588     //  52
+define SINCJ  1618     //  53
+define SINCK  1649     //  54
+define SINCL  1679     //  55
+define SINCM  1709     //  56
+define SINCN  1739     //  57
+define SINCO  1770     //  58
+define SINCP  1800     //  59
+define SINCQ  1830     //  60
+define SINCR  1860     //  61
+define SINCS  1890     //  62
+define SINCT  1920     //  63
+define SINCU  1950     //  64
+define SINCV  1980     //  65
+define SINDA  2011     //  66
+define SINDB  2041     //  67
+define SINDC  2071     //  68
+define SINDD  2101     //  69
+define SINDE  2131     //  70
+define SINDF  2161     //  71
+define SINDG  2191     //  72
+define SINDH  2220     //  73
+define SINDI  2250     //  74
+define SINDJ  2280     //  75
+define SINDK  2310     //  76
+define SINDL  2340     //  77
+define SINDM  2370     //  78
+define SINDN  2400     //  79
+define SINDO  2429     //  80
+define SINDP  2459     //  81
+define SINDQ  2489     //  82
+define SINDR  2518     //  83
+define SINDS  2548     //  84
+define SINDT  2578     //  85
+define SINDU  2607     //  86
+define SINDV  2637     //  87
+define SINEA  2667     //  88
+define SINEB  2696     //  89
+define SINEC  2726     //  90
+define SINED  2755     //  91
+define SINEE  2785     //  92
+define SINEF  2814     //  93
+define SINEG  2844     //  94
+define SINEH  2873     //  95
+define SINEI  2902     //  96
+define SINEJ  2932     //  97
+define SINEK  2961     //  98
+define SINEL  2990     //  99
+define SINEM  3020     //  100
+define SINEN  3049     //  101
+define SINEO  3078     //  102
+define SINEP  3107     //  103
+define SINEQ  3136     //  104
+define SINER  3165     //  105
+define SINES  3195     //  106
+define SINET  3224     //  107
+define SINEU  3253     //  108
+define SINEV  3282     //  109
+define SINFA  3311     //  110
+define SINFB  3339     //  111
+define SINFC  3368     //  112
+define SINFD  3397     //  113
+define SINFE  3426     //  114
+define SINFF  3455     //  115
+define SINFG  3484     //  116
+define SINFH  3512     //  117
+define SINFI  3541     //  118
+define SINFJ  3570     //  119
+define SINFK  3598     //  120
+define SINFL  3627     //  121
+define SINFM  3656     //  122
+define SINFN  3684     //  123
+define SINFO  3713     //  124
+define SINFP  3741     //  125
+define SINFQ  3770     //  126
+define SINFR  3798     //  127
+define SINFS  3826     //  128
+define SINFT  3855     //  129
+define SINFU  3883     //  130
+define SINFV  3911     //  131
+define SINGA  3939     //  132
+define SINGB  3968     //  133
+define SINGC  3996     //  134
+define SINGD  4024     //  135
+define SINGE  4052     //  136
+define SINGF  4080     //  137
+define SINGG  4108     //  138
+define SINGH  4136     //  139
+define SINGI  4164     //  140
+define SINGJ  4192     //  141
+define SINGK  4220     //  142
+define SINGL  4247     //  143
+define SINGM  4275     //  144
+define SINGN  4303     //  145
+define SINGO  4330     //  146
+define SINGP  4358     //  147
+define SINGQ  4386     //  148
+define SINGR  4413     //  149
+define SINGS  4441     //  150
+define SINGT  4468     //  151
+define SINGU  4496     //  152
+define SINGV  4523     //  153
+define SINHA  4550     //  154
+define SINHB  4578     //  155
+define SINHC  4605     //  156
+define SINHD  4632     //  157
+define SINHE  4659     //  158
+define SINHF  4686     //  159
+define SINHG  4713     //  160
+define SINHH  4741     //  161
+define SINHI  4767     //  162
+define SINHJ  4794     //  163
+define SINHK  4821     //  164
+define SINHL  4848     //  165
+define SINHM  4875     //  166
+define SINHN  4902     //  167
+define SINHO  4928     //  168
+define SINHP  4955     //  169
+define SINHQ  4982     //  170
+define SINHR  5008     //  171
+define SINHS  5035     //  172
+define SINHT  5061     //  173
+define SINHU  5088     //  174
+define SINHV  5114     //  175
+define SINIA  5141     //  176
+define SINIB  5167     //  177
+define SINIC  5193     //  178
+define SINID  5219     //  179
+define SINIE  5245     //  180
+define SINIF  5271     //  181
+define SINIG  5298     //  182
+define SINIH  5324     //  183
+define SINII  5349     //  184
+define SINIJ  5375     //  185
+define SINIK  5401     //  186
+define SINIL  5427     //  187
+define SINIM  5453     //  188
+define SININ  5478     //  189
+define SINIO  5504     //  190
+define SINIP  5530     //  191
+define SINIQ  5555     //  192
+define SINIR  5581     //  193
+define SINIS  5606     //  194
+define SINIT  5631     //  195
+define SINIU  5657     //  196
+define SINIV  5682     //  197
+define SINJA  5707     //  198
+define SINJB  5732     //  199
+define SINJC  5758     //  200
+define SINJD  5783     //  201
+define SINJE  5808     //  202
+define SINJF  5833     //  203
+define SINJG  5857     //  204
+define SINJH  5882     //  205
+define SINJI  5907     //  206
+define SINJJ  5932     //  207
+define SINJK  5956     //  208
+define SINJL  5981     //  209
+define SINJM  6006     //  210
+define SINJN  6030     //  211
+define SINJO  6055     //  212
+define SINJP  6079     //  213
+define SINJQ  6103     //  214
+define SINJR  6128     //  215
+define SINJS  6152     //  216
+define SINJT  6176     //  217
+define SINJU  6200     //  218
+define SINJV  6224     //  219
+define SINKA  6248     //  220
+define SINKB  6272     //  221
+define SINKC  6296     //  222
+define SINKD  6320     //  223
+define SINKE  6343     //  224
+define SINKF  6367     //  225
+define SINKG  6391     //  226           
+define SINKH  6414     //  227 
+define SINKI  6438     //  228
+define SINKJ  6461     //  229
+define SINKK  6485     //  230
+define SINKL  6508     //  231
+define SINKM  6531     //  232
+define SINKN  6554     //  233
+define SINKO  6578     //  234
+define SINKP  6601     //  235
+define SINKQ  6624     //  236
+define SINKR  6647     //  237
+define SINKS  6669     //  238
+define SINKT  6692     //  239
+define SINKU  6715     //  240
+define SINKV  6738     //  241
+define SINLA  6760     //  242
+define SINLB  6783     //  243
+define SINLC  6806     //  244
+define SINLD  6828     //  245
+define SINLE  6850     //  246
+define SINLF  6873     //  247
+define SINLG  6895     //  248
+define SINLH  6917     //  249
+define SINLI  6939     //  250
+define SINLJ  6961     //  251
+define SINLK  6983     //  252
+define SINLL  7005     //  253
+define SINLM  7027     //  254
+define SINLN  7049     //  255
+define SINLO  7071     //  256
+define SINLP  7092     //  257
+define SINLQ  7114     //  258
+define SINLR  7135     //  259
+define SINLS  7157     //  260
+define SINLT  7178     //  261
+define SINLU  7200     //  262
+define SINLV  7221     //  263
+define SINMA  7242     //  264
+define SINMB  7263     //  265
+define SINMC  7284     //  266
+define SINMD  7305     //  267
+define SINME  7326     //  268
+define SINMF  7347     //  269
+define SINMG  7368     //  270
+define SINMH  7388     //  271
+define SINMI  7409     //  272
+define SINMJ  7430     //  273
+define SINMK  7450     //  274
+define SINML  7471     //  275
+define SINMM  7491     //  276
+define SINMN  7511     //  277
+define SINMO  7531     //  278
+define SINMP  7552     //  279
+define SINMQ  7572     //  280
+define SINMR  7592     //  281
+define SINMS  7612     //  282
+define SINMT  7631     //  283
+define SINMU  7651     //  284
+define SINMV  7671     //  285
+define SINNA  7691     //  286
+define SINNB  7710     //  287
+define SINNC  7730     //  288
+define SINND  7749     //  289
+define SINNE  7768     //  290
+define SINNF  7788     //  291
+define SINNG  7807     //  292
+define SINNH  7826     //  293
+define SINNI  7845     //  294
+define SINNJ  7864     //  295
+define SINNK  7883     //  296
+define SINNL  7902     //  297
+define SINNM  7921     //  298
+define SINNN  7939     //  299
+define SINNO  7958     //  300
+define SINNP  7976     //  301
+define SINNQ  7995     //  302
+define SINNR  8013     //  303
+define SINNS  8032     //  304
+define SINNT  8050     //  305
+define SINNU  8068     //  306
+define SINNV  8086     //  307
+define SINOA  8104     //  308
+define SINOB  8122     //  309
+define SINOC  8140     //  310
+define SINOD  8158     //  311
+define SINOE  8175     //  312
+define SINOF  8193     //  313
+define SINOG  8211     //  314
+define SINOH  8228     //  315
+define SINOI  8245     //  316
+define SINOJ  8263     //  317
+define SINOK  8280     //  318
+define SINOL  8297     //  319
+define SINOM  8314     //  320
+define SINON  8331     //  321
+define SINOO  8348     //  322
+define SINOP  8365     //  323
+define SINOQ  8382     //  324
+define SINOR  8398     //  325
+define SINOS  8415     //  326
+define SINOT  8432     //  327
+define SINOU  8448     //  328
+define SINOV  8464     //  329
+define SINPA  8481     //  330
+define SINPB  8497     //  331
+define SINPC  8513     //  332
+define SINPD  8529     //  333
+define SINPE  8545     //  334
+define SINPF  8561     //  335
+define SINPG  8577     //  336
+define SINPH  8593     //  337
+define SINPI  8608     //  338
+define SINPJ  8624     //  339
+define SINPK  8639     //  340
+define SINPL  8655     //  341
+define SINPM  8670     //  342
+define SINPN  8685     //  343
+define SINPO  8700     //  344
+define SINPP  8715     //  345
+define SINPQ  8730     //  346
+define SINPR  8745     //  347
+define SINPS  8760     //  348
+define SINPT  8775     //  349
+define SINPU  8790     //  350
+define SINPV  8804     //  351
+define SINQA  8819     //  352
+define SINQB  8833     //  353
+define SINQC  8847     //  354
+define SINQD  8862     //  355
+define SINQE  8876     //  356
+define SINQF  8890     //  357
+define SINQG  8904     //  358
+define SINQH  8918     //  359
+define SINQI  8932     //  360
+define SINQJ  8945     //  361
+define SINQK  8959     //  362
+define SINQL  8973     //  363
+define SINQM  8986     //  364
+define SINQN  9000     //  365
+define SINQO  9013     //  366
+define SINQP  9026     //  367
+define SINQQ  9039     //  368
+define SINQR  9052     //  369
+define SINQS  9065     //  370
+define SINQT  9078     //  371
+define SINQU  9091     //  372
+define SINQV  9104     //  373
+define SINRA  9117     //  374
+define SINRB  9129     //  375
+define SINRC  9142     //  376
+define SINRD  9154     //  377
+define SINRE  9166     //  378
+define SINRF  9179     //  379
+define SINRG  9191     //  380
+define SINRH  9203     //  381
+define SINRI  9215     //  382
+define SINRJ  9227     //  383
+define SINRK  9238     //  384
+define SINRL  9250     //  385
+define SINRM  9262     //  386
+define SINRN  9273     //  387
+define SINRO  9285     //  388
+define SINRP  9296     //  389
+define SINRQ  9307     //  390
+define SINRR  9318     //  391
+define SINRS  9329     //  392
+define SINRT  9340     //  393
+define SINRU  9351     //  394
+define SINRV  9362     //  395
+define SINSA  9373     //  396
+define SINSB  9384     //  397
+define SINSC  9394     //  398
+define SINSD  9405     //  399
+define SINSE  9415     //  400
+define SINSF  9425     //  401
+define SINSG  9435     //  402
+define SINSH  9446     //  403
+define SINSI  9456     //  404
+define SINSJ  9466     //  405
+define SINSK  9475     //  406
+define SINSL  9485     //  407
+define SINSM  9495     //  408
+define SINSN  9504     //  409
+define SINSO  9514     //  410
+define SINSP  9523     //  411
+define SINSQ  9533     //  412
+define SINSR  9542     //  413
+define SINSS  9551     //  414
+define SINST  9560     //  415
+define SINSU  9569     //  416
+define SINSV  9578     //  417
+define SINTA  9587     //  418
+define SINTB  9595     //  419
+define SINTC  9604     //  420
+define SINTD  9612     //  421
+define SINTE  9621     //  422
+define SINTF  9629     //  423
+define SINTG  9637     //  424
+define SINTH  9645     //  425
+define SINTI  9653     //  426
+define SINTJ  9661     //  427
+define SINTK  9669     //  428
+define SINTL  9677     //  429
+define SINTM  9685     //  430
+define SINTN  9692     //  431
+define SINTO  9700     //  432
+define SINTP  9707     //  433
+define SINTQ  9715     //  434
+define SINTR  9722     //  435
+define SINTS  9729     //  436
+define SINTT  9736     //  437
+define SINTU  9743     //  438
+define SINTV  9750     //  439
+define SINUA  9757     //  440
+define SINUB  9763     //  441
+define SINUC  9770     //  442
+define SINUD  9776     //  443
+define SINUE  9783     //  444
+define SINUF  9789     //  445
+define SINUG  9795     //  446
+define SINUH  9801     //  447
+define SINUI  9807     //  448
+define SINUJ  9813     //  449
+define SINUK  9819     //  450
+define SINUL  9825     //  451
+define SINUM  9831     //  452
+define SINUN  9836     //  453
+define SINUO  9842     //  454
+define SINUP  9847     //  455
+define SINUQ  9852     //  456
+define SINUR  9857     //  457
+define SINUS  9863     //  458
+define SINUT  9868     //  459
+define SINUU  9873     //  460
+define SINUV  9877     //  461
+define SINVA  9882     //  462
+define SINVB  9887     //  463
+define SINVC  9891     //  464
+define SINVD  9896     //  465
+define SINVE  9900     //  466
+define SINVF  9904     //  467
+define SINVG  9909     //  468
+define SINVH  9913     //  469
+define SINVI  9917     //  470
+define SINVJ  9920     //  471
+define SINVK  9924     //  472
+define SINVL  9928     //  473
+define SINVM  9932     //  474
+define SINVN  9935     //  475
+define SINVO  9939     //  476
+define SINVP  9942     //  477
+define SINVQ  9945     //  478
+define SINVR  9948     //  479
+define SINVS  9951     //  480
+define SINVT  9954     //  481
+define SINVU  9957     //  482
+define SINVV  9960     //  483
+define SINWA  9963     //  484
+define SINWB  9965     //  485
+define SINWC  9968     //  486
+define SINWD  9970     //  487
+define SINWE  9972     //  488
+define SINWF  9975     //  489
+define SINWG  9977     //  490
+define SINWH  9979     //  491
+define SINWI  9981     //  492
+define SINWJ  9983     //  493
+define SINWK  9984     //  494
+define SINWL  9986     //  495
+define SINWM  9987     //  496
+define SINWN  9989     //  497
+define SINWO  9990     //  498
+define SINWP  9992     //  499
+define SINWQ  9993     //  500
+define SINWR  9994     //  501
+define SINWS  9995     //  502
+define SINWT  9996     //  503
+define SINWU  9996     //  504
+define SINWV  9997     //  505
+define SINXA  9998     //  506
+define SINXB  9998     //  507
+define SINXC  9999     //  508
+define SINXD  9999     //  509
+define SINXE  9999     //  510
+define SINXF  9999     //  511
+define SINXG 10000     //  512
+
+
+// -------------------------------------------------
+// Cosinus lookup-table for EDuke 2.0
+// by Manson
+// -------------------------------------------------
+
+define COSXG SINAA define COSXF SINAB define COSXE SINAC define COSXD SINAD define COSXC SINAE define COSXB SINAF 
+define COSXA SINAG define COSWV SINAH define COSWU SINAI define COSWT SINAJ define COSWS SINAK define COSWR SINAL 
+define COSWQ SINAM define COSWP SINAN define COSWO SINAO define COSWN SINAP define COSWM SINAQ define COSWL SINAR 
+define COSWK SINAS define COSWJ SINAT define COSWI SINAU define COSWH SINAV define COSWG SINBA define COSWF SINBB  
+define COSWE SINBC define COSWD SINBD define COSWC SINBE define COSWB SINBF define COSWA SINBG define COSVV SINBH 
+define COSVU SINBI define COSVT SINBJ define COSVS SINBK define COSVR SINBL define COSVQ SINBM define COSVP SINBN  
+define COSVO SINBO define COSVN SINBP define COSVM SINBQ define COSVL SINBR define COSVK SINBS define COSVJ SINBT 
+define COSVI SINBU define COSVH SINBV define COSVG SINCA define COSVF SINCB define COSVE SINCC define COSVD SINCD 
+define COSVC SINCE define COSVB SINCF define COSVA SINCG define COSUV SINCH define COSUU SINCI define COSUT SINCJ 
+define COSUS SINCK define COSUR SINCL define COSUQ SINCM define COSUP SINCN define COSUO SINCO define COSUN SINCP  
+define COSUM SINCQ define COSUL SINCR define COSUK SINCS define COSUJ SINCT define COSUI SINCU define COSUH SINCV 
+define COSUG SINDA define COSUF SINDB define COSUE SINDC define COSUD SINDD define COSUC SINDE define COSUB SINDF  
+define COSUA SINDG define COSTV SINDH define COSTU SINDI define COSTT SINDJ define COSTS SINDK define COSTR SINDL 
+define COSTQ SINDM define COSTP SINDN define COSTO SINDO define COSTN SINDP define COSTM SINDQ define COSTL SINDR  
+define COSTK SINDS define COSTJ SINDT define COSTI SINDU define COSTH SINDV define COSTG SINEA define COSTF SINEB 
+define COSTE SINEC define COSTD SINED define COSTC SINEE define COSTB SINEF define COSTA SINEG define COSSV SINEH  
+define COSSU SINEI define COSST SINEJ define COSSS SINEK define COSSR SINEL define COSSQ SINEM define COSSP SINEN 
+define COSSO SINEO define COSSN SINEP define COSSM SINEQ define COSSL SINER define COSSK SINES define COSSJ SINET  
+define COSSI SINEU define COSSH SINEV define COSSG SINFA define COSSF SINFB define COSSE SINFC define COSSD SINFD 
+define COSSC SINFE define COSSB SINFF define COSSA SINFG define COSRV SINFH define COSRU SINFI define COSRT SINFJ  
+define COSRS SINFK define COSRR SINFL define COSRQ SINFM define COSRP SINFN define COSRO SINFO define COSRN SINFP 
+define COSRM SINFQ define COSRL SINFR define COSRK SINFS define COSRJ SINFT define COSRI SINFU define COSRH SINFV  
+define COSRG SINGA define COSRF SINGB define COSRE SINGC define COSRD SINGD define COSRC SINGE define COSRB SINGF 
+define COSRA SINGG define COSQV SINGH define COSQU SINGI define COSQT SINGJ define COSQS SINGK define COSQR SINGL  
+define COSQQ SINGM define COSQP SINGN define COSQO SINGO define COSQN SINGP define COSQM SINGQ define COSQL SINGR 
+define COSQK SINGS define COSQJ SINGT define COSQI SINGU define COSQH SINGV define COSQG SINHA define COSQF SINHB  
+define COSQE SINHC define COSQD SINHD define COSQC SINHE define COSQB SINHF define COSQA SINHG define COSPV SINHH 
+define COSPU SINHI define COSPT SINHJ define COSPS SINHK define COSPR SINHL define COSPQ SINHM define COSPP SINHN  
+define COSPO SINHO define COSPN SINHP define COSPM SINHQ define COSPL SINHR define COSPK SINHS define COSPJ SINHT 
+define COSPI SINHU define COSPH SINHV define COSPG SINIA define COSPF SINIB define COSPE SINIC define COSPD SINID  
+define COSPC SINIE define COSPB SINIF define COSPA SINIG define COSOV SINIH define COSOU SINII define COSOT SINIJ 
+define COSOS SINIK define COSOR SINIL define COSOQ SINIM define COSOP SININ define COSOO SINIO define COSON SINIP  
+define COSOM SINIQ define COSOL SINIR define COSOK SINIS define COSOJ SINIT define COSOI SINIU define COSOH SINIV  
+define COSOG SINJA define COSOF SINJB define COSOE SINJC define COSOD SINJD define COSOC SINJE define COSOB SINJF  
+define COSOA SINJG define COSNV SINJH define COSNU SINJI define COSNT SINJJ define COSNS SINJK define COSNR SINJL  
+define COSNQ SINJM define COSNP SINJN define COSNO SINJO define COSNN SINJP define COSNM SINJQ define COSNL SINJR  
+define COSNK SINJS define COSNJ SINJT define COSNI SINJU define COSNH SINJV define COSNG SINKA define COSNF SINKB  
+define COSNE SINKC define COSND SINKD define COSNC SINKE define COSNB SINKF define COSNA SINKG define COSMV SINKH  
+define COSMU SINKI define COSMT SINKJ define COSMS SINKK define COSMR SINKL define COSMQ SINKM define COSMP SINKN  
+define COSMO SINKO define COSMN SINKP define COSMM SINKQ define COSML SINKR define COSMK SINKS define COSMJ SINKT  
+define COSMI SINKU define COSMH SINKV define COSMG SINLA define COSMF SINLB define COSME SINLC define COSMD SINLD  
+define COSMC SINLE define COSMB SINLF define COSMA SINLG define COSLV SINLH define COSLU SINLI define COSLT SINLJ  
+define COSLS SINLK define COSLR SINLL define COSLQ SINLM define COSLP SINLN define COSLO SINLO define COSLN SINLP  
+define COSLM SINLQ define COSLL SINLR define COSLK SINLS define COSLJ SINLT define COSLI SINLU define COSLH SINLV  
+define COSLG SINMA define COSLF SINMB define COSLE SINMC define COSLD SINMD define COSLC SINME define COSLB SINMF 
+define COSLA SINMG define COSKV SINMH define COSKU SINMI define COSKT SINMJ define COSKS SINMK define COSKR SINML 
+define COSKQ SINMM define COSKP SINMN define COSKO SINMO define COSKN SINMP define COSKM SINMQ define COSKL SINMR  
+define COSKK SINMS define COSKJ SINMT define COSKI SINMU define COSKH SINMV define COSKG SINNA define COSKF SINNB  
+define COSKE SINNC  
+define COSKD SINND  
+define COSKC SINNE  
+define COSKB SINNF  
+define COSKA SINNG  
+define COSJV SINNH  
+define COSJU SINNI  
+define COSJT SINNJ  
+define COSJS SINNK  
+define COSJR SINNL  
+define COSJQ SINNM  
+define COSJP SINNN  
+define COSJO SINNO  
+define COSJN SINNP  
+define COSJM SINNQ  
+define COSJL SINNR  
+define COSJK SINNS  
+define COSJJ SINNT  
+define COSJI SINNU  
+define COSJH SINNV  
+define COSJG SINOA  
+define COSJF SINOB  
+define COSJE SINOC  
+define COSJD SINOD  
+define COSJC SINOE  
+define COSJB SINOF  
+define COSJA SINOG 
+define COSIV SINOH   
+define COSIU SINOI  
+define COSIT SINOJ  
+define COSIS SINOK  
+define COSIR SINOL  
+define COSIQ SINOM  
+define COSIP SINON  
+define COSIO SINOO  
+define COSIN SINOP  
+define COSIM SINOQ  
+define COSIL SINOR  
+define COSIK SINOS  
+define COSIJ SINOT  
+define COSII SINOU  
+define COSIH SINOV  
+define COSIG SINPA  
+define COSIF SINPB  
+define COSIE SINPC  
+define COSID SINPD  
+define COSIC SINPE  
+define COSIB SINPF  
+define COSIA SINPG  
+define COSHV SINPH
+define COSHU SINPI  
+define COSHT SINPJ  
+define COSHS SINPK  
+define COSHR SINPL  
+define COSHQ SINPM  
+define COSHP SINPN  
+define COSHO SINPO  
+define COSHN SINPP  
+define COSHM SINPQ  
+define COSHL SINPR  
+define COSHK SINPS  
+define COSHJ SINPT  
+define COSHI SINPU  
+define COSHH SINPV  
+define COSHG SINQA  
+define COSHF SINQB  
+define COSHE SINQC  
+define COSHD SINQD  
+define COSHC SINQE  
+define COSHB SINQF  
+define COSHA SINQG  
+define COSGV SINQH  
+define COSGU SINQI  
+define COSGT SINQJ  
+define COSGS SINQK  
+define COSGR SINQL  
+define COSGQ SINQM  
+define COSGP SINQN  
+define COSGO SINQO  
+define COSGN SINQP  
+define COSGM SINQQ  
+define COSGL SINQR  
+define COSGK SINQS  
+define COSGJ SINQT  
+define COSGI SINQU  
+define COSGH SINQV  
+define COSGG SINRA  
+define COSGF SINRB  
+define COSGE SINRC  
+define COSGD SINRD  
+define COSGC SINRE  
+define COSGB SINRF  
+define COSGA SINRG  
+define COSFV SINRH  
+define COSFU SINRI  
+define COSFT SINRJ  
+define COSFS SINRK  
+define COSFR SINRL  
+define COSFQ SINRM  
+define COSFP SINRN  
+define COSFO SINRO  
+define COSFN SINRP  
+define COSFM SINRQ  
+define COSFL SINRR  
+define COSFK SINRS  
+define COSFJ SINRT  
+define COSFI SINRU  
+define COSFH SINRV  
+define COSFG SINSA  
+define COSFF SINSB  
+define COSFE SINSC  
+define COSFD SINSD  
+define COSFC SINSE  
+define COSFB SINSF  
+define COSFA SINSG  
+define COSEV SINSH  
+define COSEU SINSI  
+define COSET SINSJ  
+define COSES SINSK  
+define COSER SINSL  
+define COSEQ SINSM  
+define COSEP SINSN  
+define COSEO SINSO  
+define COSEN SINSP  
+define COSEM SINSQ  
+define COSEL SINSR  
+define COSEK SINSS  
+define COSEJ SINST  
+define COSEI SINSU  
+define COSEH SINSV  
+define COSEG SINTA  
+define COSEF SINTB  
+define COSEE SINTC  
+define COSED SINTD  
+define COSEC SINTE  
+define COSEB SINTF  
+define COSEA SINTG  
+define COSDV SINTH  
+define COSDU SINTI  
+define COSDT SINTJ  
+define COSDS SINTK  
+define COSDR SINTL  
+define COSDQ SINTM  
+define COSDP SINTN  
+define COSDO SINTO  
+define COSDN SINTP  
+define COSDM SINTQ  
+define COSDL SINTR  
+define COSDK SINTS  
+define COSDJ SINTT  
+define COSDI SINTU  
+define COSDH SINTV  
+define COSDG SINUA  
+define COSDF SINUB  
+define COSDE SINUC  
+define COSDD SINUD  
+define COSDC SINUE  
+define COSDB SINUF  
+define COSDA SINUG  
+define COSCV SINUH  
+define COSCU SINUI  
+define COSCT SINUJ  
+define COSCS SINUK  
+define COSCR SINUL  
+define COSCQ SINUM  
+define COSCP SINUN  
+define COSCO SINUO  
+define COSCN SINUP  
+define COSCM SINUQ  
+define COSCL SINUR  
+define COSCK SINUS  
+define COSCJ SINUT  
+define COSCI SINUU  
+define COSCH SINUV  
+define COSCG SINVA  
+define COSCF SINVB  
+define COSCE SINVC  
+define COSCD SINVD  
+define COSCC SINVE  
+define COSCB SINVF  
+define COSCA SINVG  
+define COSBV SINVH  
+define COSBU SINVI  
+define COSBT SINVJ  
+define COSBS SINVK  
+define COSBR SINVL  
+define COSBQ SINVM  
+define COSBP SINVN  
+define COSBO SINVO  
+define COSBN SINVP  
+define COSBM SINVQ  
+define COSBL SINVR  
+define COSBK SINVS  
+define COSBJ SINVT  
+define COSBI SINVU  
+define COSBH SINVV  
+define COSBG SINWA  
+define COSBF SINWB  
+define COSBE SINWC  
+define COSBD SINWD  
+define COSBC SINWE  
+define COSBB SINWF  
+define COSBA SINWG  
+define COSAV SINWH  
+define COSAU SINWI  
+define COSAT SINWJ  
+define COSAS SINWK  
+define COSAR SINWL  
+define COSAQ SINWM  
+define COSAP SINWN  
+define COSAO SINWO  
+define COSAN SINWP  
+define COSAM SINWQ  
+define COSAL SINWR  
+define COSAK SINWS  
+define COSAJ SINWT  
+define COSAI SINWU  
+define COSAH SINWV  
+define COSAG SINXA  
+define COSAF SINXB  
+define COSAE SINXC  
+define COSAD SINXD  
+define COSAC SINXE  
+define COSAB SINXF  
+define COSAA SINXG  
+
+state SIN
+  ifvare ANG 0 { setvar SIN SINAA } 
+  ifvare ANG 1 { setvar SIN SINAB } 
+  ifvare ANG 2 { setvar SIN SINAC } 
+  ifvare ANG 3 { setvar SIN SINAD } 
+  ifvare ANG 4 { setvar SIN SINAE } 
+  ifvare ANG 5 { setvar SIN SINAF } 
+  ifvare ANG 6 { setvar SIN SINAG } 
+  ifvare ANG 7 { setvar SIN SINAH } 
+  ifvare ANG 8 { setvar SIN SINAI } 
+  ifvare ANG 9 { setvar SIN SINAJ } 
+  ifvare ANG 10 { setvar SIN SINAK } 
+  ifvare ANG 11 { setvar SIN SINAL } 
+  ifvare ANG 12 { setvar SIN SINAM } 
+  ifvare ANG 13 { setvar SIN SINAN } 
+  ifvare ANG 14 { setvar SIN SINAO } 
+  ifvare ANG 15 { setvar SIN SINAP } 
+  ifvare ANG 16 { setvar SIN SINAQ } 
+  ifvare ANG 17 { setvar SIN SINAR } 
+  ifvare ANG 18 { setvar SIN SINAS } 
+  ifvare ANG 19 { setvar SIN SINAT } 
+  ifvare ANG 20 { setvar SIN SINAU } 
+  ifvare ANG 21 { setvar SIN SINAV } 
+  ifvare ANG 22 { setvar SIN SINBA } 
+  ifvare ANG 23 { setvar SIN SINBB } 
+  ifvare ANG 24 { setvar SIN SINBC } 
+  ifvare ANG 25 { setvar SIN SINBD } 
+  ifvare ANG 26 { setvar SIN SINBE } 
+  ifvare ANG 27 { setvar SIN SINBF } 
+  ifvare ANG 28 { setvar SIN SINBG } 
+  ifvare ANG 29 { setvar SIN SINBH } 
+  ifvare ANG 30 { setvar SIN SINBI } 
+  ifvare ANG 31 { setvar SIN SINBJ } 
+  ifvare ANG 32 { setvar SIN SINBK } 
+  ifvare ANG 33 { setvar SIN SINBL } 
+  ifvare ANG 34 { setvar SIN SINBM } 
+  ifvare ANG 35 { setvar SIN SINBN } 
+  ifvare ANG 36 { setvar SIN SINBO } 
+  ifvare ANG 37 { setvar SIN SINBP } 
+  ifvare ANG 38 { setvar SIN SINBQ } 
+  ifvare ANG 39 { setvar SIN SINBR } 
+  ifvare ANG 40 { setvar SIN SINBS } 
+  ifvare ANG 41 { setvar SIN SINBT } 
+  ifvare ANG 42 { setvar SIN SINBU } 
+  ifvare ANG 43 { setvar SIN SINBV } 
+  ifvare ANG 44 { setvar SIN SINCA } 
+  ifvare ANG 45 { setvar SIN SINCB } 
+  ifvare ANG 46 { setvar SIN SINCC } 
+  ifvare ANG 47 { setvar SIN SINCD } 
+  ifvare ANG 48 { setvar SIN SINCE } 
+  ifvare ANG 49 { setvar SIN SINCF } 
+  ifvare ANG 50 { setvar SIN SINCG } 
+  ifvare ANG 51 { setvar SIN SINCH } 
+  ifvare ANG 52 { setvar SIN SINCI } 
+  ifvare ANG 53 { setvar SIN SINCJ } 
+  ifvare ANG 54 { setvar SIN SINCK } 
+  ifvare ANG 55 { setvar SIN SINCL } 
+  ifvare ANG 56 { setvar SIN SINCM } 
+  ifvare ANG 57 { setvar SIN SINCN } 
+  ifvare ANG 58 { setvar SIN SINCO } 
+  ifvare ANG 59 { setvar SIN SINCP } 
+  ifvare ANG 60 { setvar SIN SINCQ } 
+  ifvare ANG 61 { setvar SIN SINCR } 
+  ifvare ANG 62 { setvar SIN SINCS } 
+  ifvare ANG 63 { setvar SIN SINCT } 
+  ifvare ANG 64 { setvar SIN SINCU } 
+  ifvare ANG 65 { setvar SIN SINCV } 
+  ifvare ANG 66 { setvar SIN SINDA } 
+  ifvare ANG 67 { setvar SIN SINDB } 
+  ifvare ANG 68 { setvar SIN SINDC } 
+  ifvare ANG 69 { setvar SIN SINDD } 
+  ifvare ANG 70 { setvar SIN SINDE } 
+  ifvare ANG 71 { setvar SIN SINDF } 
+  ifvare ANG 72 { setvar SIN SINDG } 
+  ifvare ANG 73 { setvar SIN SINDH } 
+  ifvare ANG 74 { setvar SIN SINDI } 
+  ifvare ANG 75 { setvar SIN SINDJ } 
+  ifvare ANG 76 { setvar SIN SINDK } 
+  ifvare ANG 77 { setvar SIN SINDL } 
+  ifvare ANG 78 { setvar SIN SINDM } 
+  ifvare ANG 79 { setvar SIN SINDN } 
+  ifvare ANG 80 { setvar SIN SINDO } 
+  ifvare ANG 81 { setvar SIN SINDP } 
+  ifvare ANG 82 { setvar SIN SINDQ } 
+  ifvare ANG 83 { setvar SIN SINDR } 
+  ifvare ANG 84 { setvar SIN SINDS } 
+  ifvare ANG 85 { setvar SIN SINDT } 
+  ifvare ANG 86 { setvar SIN SINDU } 
+  ifvare ANG 87 { setvar SIN SINDV } 
+  ifvare ANG 88 { setvar SIN SINEA } 
+  ifvare ANG 89 { setvar SIN SINEB } 
+  ifvare ANG 90 { setvar SIN SINEC } 
+  ifvare ANG 91 { setvar SIN SINED } 
+  ifvare ANG 92 { setvar SIN SINEE } 
+  ifvare ANG 93 { setvar SIN SINEF } 
+  ifvare ANG 94 { setvar SIN SINEG } 
+  ifvare ANG 95 { setvar SIN SINEH } 
+  ifvare ANG 96 { setvar SIN SINEI } 
+  ifvare ANG 97 { setvar SIN SINEJ } 
+  ifvare ANG 98 { setvar SIN SINEK } 
+  ifvare ANG 99 { setvar SIN SINEL } 
+  ifvare ANG 100 { setvar SIN SINEM } 
+  ifvare ANG 101 { setvar SIN SINEN } 
+  ifvare ANG 102 { setvar SIN SINEO } 
+  ifvare ANG 103 { setvar SIN SINEP } 
+  ifvare ANG 104 { setvar SIN SINEQ } 
+  ifvare ANG 105 { setvar SIN SINER } 
+  ifvare ANG 106 { setvar SIN SINES } 
+  ifvare ANG 107 { setvar SIN SINET } 
+  ifvare ANG 108 { setvar SIN SINEU } 
+  ifvare ANG 109 { setvar SIN SINEV } 
+  ifvare ANG 110 { setvar SIN SINFA } 
+  ifvare ANG 111 { setvar SIN SINFB } 
+  ifvare ANG 112 { setvar SIN SINFC } 
+  ifvare ANG 113 { setvar SIN SINFD } 
+  ifvare ANG 114 { setvar SIN SINFE } 
+  ifvare ANG 115 { setvar SIN SINFF } 
+  ifvare ANG 116 { setvar SIN SINFG } 
+  ifvare ANG 117 { setvar SIN SINFH } 
+  ifvare ANG 118 { setvar SIN SINFI } 
+  ifvare ANG 119 { setvar SIN SINFJ } 
+  ifvare ANG 120 { setvar SIN SINFK } 
+  ifvare ANG 121 { setvar SIN SINFL } 
+  ifvare ANG 122 { setvar SIN SINFM } 
+  ifvare ANG 123 { setvar SIN SINFN } 
+  ifvare ANG 124 { setvar SIN SINFO } 
+  ifvare ANG 125 { setvar SIN SINFP } 
+  ifvare ANG 126 { setvar SIN SINFQ } 
+  ifvare ANG 127 { setvar SIN SINFR } 
+  ifvare ANG 128 { setvar SIN SINFS } 
+  ifvare ANG 129 { setvar SIN SINFT } 
+  ifvare ANG 130 { setvar SIN SINFU } 
+  ifvare ANG 131 { setvar SIN SINFV } 
+  ifvare ANG 132 { setvar SIN SINGA } 
+  ifvare ANG 133 { setvar SIN SINGB } 
+  ifvare ANG 134 { setvar SIN SINGC } 
+  ifvare ANG 135 { setvar SIN SINGD } 
+  ifvare ANG 136 { setvar SIN SINGE } 
+  ifvare ANG 137 { setvar SIN SINGF } 
+  ifvare ANG 138 { setvar SIN SINGG } 
+  ifvare ANG 139 { setvar SIN SINGH } 
+  ifvare ANG 140 { setvar SIN SINGI } 
+  ifvare ANG 141 { setvar SIN SINGJ } 
+  ifvare ANG 142 { setvar SIN SINGK } 
+  ifvare ANG 143 { setvar SIN SINGL } 
+  ifvare ANG 144 { setvar SIN SINGM } 
+  ifvare ANG 145 { setvar SIN SINGN } 
+  ifvare ANG 146 { setvar SIN SINGO } 
+  ifvare ANG 147 { setvar SIN SINGP } 
+  ifvare ANG 148 { setvar SIN SINGQ } 
+  ifvare ANG 149 { setvar SIN SINGR } 
+  ifvare ANG 150 { setvar SIN SINGS } 
+  ifvare ANG 151 { setvar SIN SINGT } 
+  ifvare ANG 152 { setvar SIN SINGU } 
+  ifvare ANG 153 { setvar SIN SINGV } 
+  ifvare ANG 154 { setvar SIN SINHA } 
+  ifvare ANG 155 { setvar SIN SINHB } 
+  ifvare ANG 156 { setvar SIN SINHC } 
+  ifvare ANG 157 { setvar SIN SINHD } 
+  ifvare ANG 158 { setvar SIN SINHE } 
+  ifvare ANG 159 { setvar SIN SINHF } 
+  ifvare ANG 160 { setvar SIN SINHG } 
+  ifvare ANG 161 { setvar SIN SINHH } 
+  ifvare ANG 162 { setvar SIN SINHI } 
+  ifvare ANG 163 { setvar SIN SINHJ } 
+  ifvare ANG 164 { setvar SIN SINHK } 
+  ifvare ANG 165 { setvar SIN SINHL } 
+  ifvare ANG 166 { setvar SIN SINHM } 
+  ifvare ANG 167 { setvar SIN SINHN } 
+  ifvare ANG 168 { setvar SIN SINHO } 
+  ifvare ANG 169 { setvar SIN SINHP } 
+  ifvare ANG 170 { setvar SIN SINHQ } 
+  ifvare ANG 171 { setvar SIN SINHR } 
+  ifvare ANG 172 { setvar SIN SINHS } 
+  ifvare ANG 173 { setvar SIN SINHT } 
+  ifvare ANG 174 { setvar SIN SINHU } 
+  ifvare ANG 175 { setvar SIN SINHV } 
+  ifvare ANG 176 { setvar SIN SINIA } 
+  ifvare ANG 177 { setvar SIN SINIB } 
+  ifvare ANG 178 { setvar SIN SINIC } 
+  ifvare ANG 179 { setvar SIN SINID } 
+  ifvare ANG 180 { setvar SIN SINIE } 
+  ifvare ANG 181 { setvar SIN SINIF } 
+  ifvare ANG 182 { setvar SIN SINIG } 
+  ifvare ANG 183 { setvar SIN SINIH } 
+  ifvare ANG 184 { setvar SIN SINII } 
+  ifvare ANG 185 { setvar SIN SINIJ } 
+  ifvare ANG 186 { setvar SIN SINIK } 
+  ifvare ANG 187 { setvar SIN SINIL } 
+  ifvare ANG 188 { setvar SIN SINIM } 
+  ifvare ANG 189 { setvar SIN SININ } 
+  ifvare ANG 190 { setvar SIN SINIO } 
+  ifvare ANG 191 { setvar SIN SINIP } 
+  ifvare ANG 192 { setvar SIN SINIQ } 
+  ifvare ANG 193 { setvar SIN SINIR } 
+  ifvare ANG 194 { setvar SIN SINIS } 
+  ifvare ANG 195 { setvar SIN SINIT } 
+  ifvare ANG 196 { setvar SIN SINIU } 
+  ifvare ANG 197 { setvar SIN SINIV } 
+  ifvare ANG 198 { setvar SIN SINJA } 
+  ifvare ANG 199 { setvar SIN SINJB } 
+  ifvare ANG 200 { setvar SIN SINJC } 
+  ifvare ANG 201 { setvar SIN SINJD } 
+  ifvare ANG 202 { setvar SIN SINJE } 
+  ifvare ANG 203 { setvar SIN SINJF } 
+  ifvare ANG 204 { setvar SIN SINJG } 
+  ifvare ANG 205 { setvar SIN SINJH } 
+  ifvare ANG 206 { setvar SIN SINJI } 
+  ifvare ANG 207 { setvar SIN SINJJ } 
+  ifvare ANG 208 { setvar SIN SINJK } 
+  ifvare ANG 209 { setvar SIN SINJL } 
+  ifvare ANG 210 { setvar SIN SINJM } 
+  ifvare ANG 211 { setvar SIN SINJN } 
+  ifvare ANG 212 { setvar SIN SINJO } 
+  ifvare ANG 213 { setvar SIN SINJP } 
+  ifvare ANG 214 { setvar SIN SINJQ } 
+  ifvare ANG 215 { setvar SIN SINJR } 
+  ifvare ANG 216 { setvar SIN SINJS } 
+  ifvare ANG 217 { setvar SIN SINJT } 
+  ifvare ANG 218 { setvar SIN SINJU } 
+  ifvare ANG 219 { setvar SIN SINJV } 
+  ifvare ANG 220 { setvar SIN SINKA } 
+  ifvare ANG 221 { setvar SIN SINKB } 
+  ifvare ANG 222 { setvar SIN SINKC } 
+  ifvare ANG 223 { setvar SIN SINKD } 
+  ifvare ANG 224 { setvar SIN SINKE } 
+  ifvare ANG 225 { setvar SIN SINKF } 
+  ifvare ANG 226 { setvar SIN SINKG } 
+  ifvare ANG 227 { setvar SIN SINKH } 
+  ifvare ANG 228 { setvar SIN SINKI } 
+  ifvare ANG 229 { setvar SIN SINKJ } 
+  ifvare ANG 230 { setvar SIN SINKK } 
+  ifvare ANG 231 { setvar SIN SINKL } 
+  ifvare ANG 232 { setvar SIN SINKM } 
+  ifvare ANG 233 { setvar SIN SINKN } 
+  ifvare ANG 234 { setvar SIN SINKO } 
+  ifvare ANG 235 { setvar SIN SINKP } 
+  ifvare ANG 236 { setvar SIN SINKQ } 
+  ifvare ANG 237 { setvar SIN SINKR } 
+  ifvare ANG 238 { setvar SIN SINKS } 
+  ifvare ANG 239 { setvar SIN SINKT } 
+  ifvare ANG 240 { setvar SIN SINKU } 
+  ifvare ANG 241 { setvar SIN SINKV } 
+  ifvare ANG 242 { setvar SIN SINLA } 
+  ifvare ANG 243 { setvar SIN SINLB } 
+  ifvare ANG 244 { setvar SIN SINLC } 
+  ifvare ANG 245 { setvar SIN SINLD } 
+  ifvare ANG 246 { setvar SIN SINLE } 
+  ifvare ANG 247 { setvar SIN SINLF } 
+  ifvare ANG 248 { setvar SIN SINLG } 
+  ifvare ANG 249 { setvar SIN SINLH } 
+  ifvare ANG 250 { setvar SIN SINLI } 
+  ifvare ANG 251 { setvar SIN SINLJ } 
+  ifvare ANG 252 { setvar SIN SINLK } 
+  ifvare ANG 253 { setvar SIN SINLL } 
+  ifvare ANG 254 { setvar SIN SINLM } 
+  ifvare ANG 255 { setvar SIN SINLN } 
+  ifvare ANG 256 { setvar SIN SINLO } 
+  ifvare ANG 257 { setvar SIN SINLP } 
+  ifvare ANG 258 { setvar SIN SINLQ } 
+  ifvare ANG 259 { setvar SIN SINLR } 
+  ifvare ANG 260 { setvar SIN SINLS } 
+  ifvare ANG 261 { setvar SIN SINLT } 
+  ifvare ANG 262 { setvar SIN SINLU } 
+  ifvare ANG 263 { setvar SIN SINLV } 
+  ifvare ANG 264 { setvar SIN SINMA } 
+  ifvare ANG 265 { setvar SIN SINMB } 
+  ifvare ANG 266 { setvar SIN SINMC } 
+  ifvare ANG 267 { setvar SIN SINMD } 
+  ifvare ANG 268 { setvar SIN SINME } 
+  ifvare ANG 269 { setvar SIN SINMF } 
+  ifvare ANG 270 { setvar SIN SINMG } 
+  ifvare ANG 271 { setvar SIN SINMH } 
+  ifvare ANG 272 { setvar SIN SINMI } 
+  ifvare ANG 273 { setvar SIN SINMJ } 
+  ifvare ANG 274 { setvar SIN SINMK } 
+  ifvare ANG 275 { setvar SIN SINML } 
+  ifvare ANG 276 { setvar SIN SINMM } 
+  ifvare ANG 277 { setvar SIN SINMN } 
+  ifvare ANG 278 { setvar SIN SINMO } 
+  ifvare ANG 279 { setvar SIN SINMP } 
+  ifvare ANG 280 { setvar SIN SINMQ } 
+  ifvare ANG 281 { setvar SIN SINMR } 
+  ifvare ANG 282 { setvar SIN SINMS } 
+  ifvare ANG 283 { setvar SIN SINMT } 
+  ifvare ANG 284 { setvar SIN SINMU } 
+  ifvare ANG 285 { setvar SIN SINMV } 
+  ifvare ANG 286 { setvar SIN SINNA } 
+  ifvare ANG 287 { setvar SIN SINNB } 
+  ifvare ANG 288 { setvar SIN SINNC } 
+  ifvare ANG 289 { setvar SIN SINND } 
+  ifvare ANG 290 { setvar SIN SINNE } 
+  ifvare ANG 291 { setvar SIN SINNF } 
+  ifvare ANG 292 { setvar SIN SINNG } 
+  ifvare ANG 293 { setvar SIN SINNH } 
+  ifvare ANG 294 { setvar SIN SINNI } 
+  ifvare ANG 295 { setvar SIN SINNJ } 
+  ifvare ANG 296 { setvar SIN SINNK } 
+  ifvare ANG 297 { setvar SIN SINNL } 
+  ifvare ANG 298 { setvar SIN SINNM } 
+  ifvare ANG 299 { setvar SIN SINNN } 
+  ifvare ANG 300 { setvar SIN SINNO } 
+  ifvare ANG 301 { setvar SIN SINNP } 
+  ifvare ANG 302 { setvar SIN SINNQ } 
+  ifvare ANG 303 { setvar SIN SINNR } 
+  ifvare ANG 304 { setvar SIN SINNS } 
+  ifvare ANG 305 { setvar SIN SINNT } 
+  ifvare ANG 306 { setvar SIN SINNU } 
+  ifvare ANG 307 { setvar SIN SINNV } 
+  ifvare ANG 308 { setvar SIN SINOA } 
+  ifvare ANG 309 { setvar SIN SINOB } 
+  ifvare ANG 310 { setvar SIN SINOC } 
+  ifvare ANG 311 { setvar SIN SINOD } 
+  ifvare ANG 312 { setvar SIN SINOE } 
+  ifvare ANG 313 { setvar SIN SINOF } 
+  ifvare ANG 314 { setvar SIN SINOG } 
+  ifvare ANG 315 { setvar SIN SINOH } 
+  ifvare ANG 316 { setvar SIN SINOI } 
+  ifvare ANG 317 { setvar SIN SINOJ } 
+  ifvare ANG 318 { setvar SIN SINOK } 
+  ifvare ANG 319 { setvar SIN SINOL } 
+  ifvare ANG 320 { setvar SIN SINOM } 
+  ifvare ANG 321 { setvar SIN SINON } 
+  ifvare ANG 322 { setvar SIN SINOO } 
+  ifvare ANG 323 { setvar SIN SINOP } 
+  ifvare ANG 324 { setvar SIN SINOQ } 
+  ifvare ANG 325 { setvar SIN SINOR } 
+  ifvare ANG 326 { setvar SIN SINOS } 
+  ifvare ANG 327 { setvar SIN SINOT } 
+  ifvare ANG 328 { setvar SIN SINOU } 
+  ifvare ANG 329 { setvar SIN SINOV } 
+  ifvare ANG 330 { setvar SIN SINPA } 
+  ifvare ANG 331 { setvar SIN SINPB } 
+  ifvare ANG 332 { setvar SIN SINPC } 
+  ifvare ANG 333 { setvar SIN SINPD } 
+  ifvare ANG 334 { setvar SIN SINPE } 
+  ifvare ANG 335 { setvar SIN SINPF } 
+  ifvare ANG 336 { setvar SIN SINPG } 
+  ifvare ANG 337 { setvar SIN SINPH } 
+  ifvare ANG 338 { setvar SIN SINPI } 
+  ifvare ANG 339 { setvar SIN SINPJ } 
+  ifvare ANG 340 { setvar SIN SINPK } 
+  ifvare ANG 341 { setvar SIN SINPL } 
+  ifvare ANG 342 { setvar SIN SINPM } 
+  ifvare ANG 343 { setvar SIN SINPN } 
+  ifvare ANG 344 { setvar SIN SINPO } 
+  ifvare ANG 345 { setvar SIN SINPP } 
+  ifvare ANG 346 { setvar SIN SINPQ } 
+  ifvare ANG 347 { setvar SIN SINPR } 
+  ifvare ANG 348 { setvar SIN SINPS } 
+  ifvare ANG 349 { setvar SIN SINPT } 
+  ifvare ANG 350 { setvar SIN SINPU } 
+  ifvare ANG 351 { setvar SIN SINPV } 
+  ifvare ANG 352 { setvar SIN SINQA } 
+  ifvare ANG 353 { setvar SIN SINQB } 
+  ifvare ANG 354 { setvar SIN SINQC } 
+  ifvare ANG 355 { setvar SIN SINQD } 
+  ifvare ANG 356 { setvar SIN SINQE } 
+  ifvare ANG 357 { setvar SIN SINQF } 
+  ifvare ANG 358 { setvar SIN SINQG } 
+  ifvare ANG 359 { setvar SIN SINQH } 
+  ifvare ANG 360 { setvar SIN SINQI } 
+  ifvare ANG 361 { setvar SIN SINQJ } 
+  ifvare ANG 362 { setvar SIN SINQK } 
+  ifvare ANG 363 { setvar SIN SINQL } 
+  ifvare ANG 364 { setvar SIN SINQM } 
+  ifvare ANG 365 { setvar SIN SINQN } 
+  ifvare ANG 366 { setvar SIN SINQO } 
+  ifvare ANG 367 { setvar SIN SINQP } 
+  ifvare ANG 368 { setvar SIN SINQQ } 
+  ifvare ANG 369 { setvar SIN SINQR } 
+  ifvare ANG 370 { setvar SIN SINQS } 
+  ifvare ANG 371 { setvar SIN SINQT } 
+  ifvare ANG 372 { setvar SIN SINQU } 
+  ifvare ANG 373 { setvar SIN SINQV } 
+  ifvare ANG 374 { setvar SIN SINRA } 
+  ifvare ANG 375 { setvar SIN SINRB } 
+  ifvare ANG 376 { setvar SIN SINRC } 
+  ifvare ANG 377 { setvar SIN SINRD } 
+  ifvare ANG 378 { setvar SIN SINRE } 
+  ifvare ANG 379 { setvar SIN SINRF } 
+  ifvare ANG 380 { setvar SIN SINRG } 
+  ifvare ANG 381 { setvar SIN SINRH } 
+  ifvare ANG 382 { setvar SIN SINRI } 
+  ifvare ANG 383 { setvar SIN SINRJ } 
+  ifvare ANG 384 { setvar SIN SINRK } 
+  ifvare ANG 385 { setvar SIN SINRL } 
+  ifvare ANG 386 { setvar SIN SINRM } 
+  ifvare ANG 387 { setvar SIN SINRN } 
+  ifvare ANG 388 { setvar SIN SINRO } 
+  ifvare ANG 389 { setvar SIN SINRP } 
+  ifvare ANG 390 { setvar SIN SINRQ } 
+  ifvare ANG 391 { setvar SIN SINRR } 
+  ifvare ANG 392 { setvar SIN SINRS } 
+  ifvare ANG 393 { setvar SIN SINRT } 
+  ifvare ANG 394 { setvar SIN SINRU } 
+  ifvare ANG 395 { setvar SIN SINRV } 
+  ifvare ANG 396 { setvar SIN SINSA } 
+  ifvare ANG 397 { setvar SIN SINSB } 
+  ifvare ANG 398 { setvar SIN SINSC } 
+  ifvare ANG 399 { setvar SIN SINSD } 
+  ifvare ANG 400 { setvar SIN SINSE } 
+  ifvare ANG 401 { setvar SIN SINSF } 
+  ifvare ANG 402 { setvar SIN SINSG } 
+  ifvare ANG 403 { setvar SIN SINSH } 
+  ifvare ANG 404 { setvar SIN SINSI } 
+  ifvare ANG 405 { setvar SIN SINSJ } 
+  ifvare ANG 406 { setvar SIN SINSK } 
+  ifvare ANG 407 { setvar SIN SINSL } 
+  ifvare ANG 408 { setvar SIN SINSM } 
+  ifvare ANG 409 { setvar SIN SINSN } 
+  ifvare ANG 410 { setvar SIN SINSO } 
+  ifvare ANG 411 { setvar SIN SINSP } 
+  ifvare ANG 412 { setvar SIN SINSQ } 
+  ifvare ANG 413 { setvar SIN SINSR } 
+  ifvare ANG 414 { setvar SIN SINSS } 
+  ifvare ANG 415 { setvar SIN SINST } 
+  ifvare ANG 416 { setvar SIN SINSU } 
+  ifvare ANG 417 { setvar SIN SINSV } 
+  ifvare ANG 418 { setvar SIN SINTA } 
+  ifvare ANG 419 { setvar SIN SINTB } 
+  ifvare ANG 420 { setvar SIN SINTC } 
+  ifvare ANG 421 { setvar SIN SINTD } 
+  ifvare ANG 422 { setvar SIN SINTE } 
+  ifvare ANG 423 { setvar SIN SINTF } 
+  ifvare ANG 424 { setvar SIN SINTG } 
+  ifvare ANG 425 { setvar SIN SINTH } 
+  ifvare ANG 426 { setvar SIN SINTI } 
+  ifvare ANG 427 { setvar SIN SINTJ } 
+  ifvare ANG 428 { setvar SIN SINTK } 
+  ifvare ANG 429 { setvar SIN SINTL } 
+  ifvare ANG 430 { setvar SIN SINTM } 
+  ifvare ANG 431 { setvar SIN SINTN } 
+  ifvare ANG 432 { setvar SIN SINTO } 
+  ifvare ANG 433 { setvar SIN SINTP } 
+  ifvare ANG 434 { setvar SIN SINTQ } 
+  ifvare ANG 435 { setvar SIN SINTR } 
+  ifvare ANG 436 { setvar SIN SINTS } 
+  ifvare ANG 437 { setvar SIN SINTT } 
+  ifvare ANG 438 { setvar SIN SINTU } 
+  ifvare ANG 439 { setvar SIN SINTV } 
+  ifvare ANG 440 { setvar SIN SINUA } 
+  ifvare ANG 441 { setvar SIN SINUB } 
+  ifvare ANG 442 { setvar SIN SINUC } 
+  ifvare ANG 443 { setvar SIN SINUD } 
+  ifvare ANG 444 { setvar SIN SINUE } 
+  ifvare ANG 445 { setvar SIN SINUF } 
+  ifvare ANG 446 { setvar SIN SINUG } 
+  ifvare ANG 447 { setvar SIN SINUH } 
+  ifvare ANG 448 { setvar SIN SINUI } 
+  ifvare ANG 449 { setvar SIN SINUJ } 
+  ifvare ANG 450 { setvar SIN SINUK } 
+  ifvare ANG 451 { setvar SIN SINUL } 
+  ifvare ANG 452 { setvar SIN SINUM } 
+  ifvare ANG 453 { setvar SIN SINUN } 
+  ifvare ANG 454 { setvar SIN SINUO } 
+  ifvare ANG 455 { setvar SIN SINUP } 
+  ifvare ANG 456 { setvar SIN SINUQ } 
+  ifvare ANG 457 { setvar SIN SINUR } 
+  ifvare ANG 458 { setvar SIN SINUS } 
+  ifvare ANG 459 { setvar SIN SINUT } 
+  ifvare ANG 460 { setvar SIN SINUU } 
+  ifvare ANG 461 { setvar SIN SINUV } 
+  ifvare ANG 462 { setvar SIN SINVA } 
+  ifvare ANG 463 { setvar SIN SINVB } 
+  ifvare ANG 464 { setvar SIN SINVC } 
+  ifvare ANG 465 { setvar SIN SINVD } 
+  ifvare ANG 466 { setvar SIN SINVE } 
+  ifvare ANG 467 { setvar SIN SINVF } 
+  ifvare ANG 468 { setvar SIN SINVG } 
+  ifvare ANG 469 { setvar SIN SINVH } 
+  ifvare ANG 470 { setvar SIN SINVI } 
+  ifvare ANG 471 { setvar SIN SINVJ } 
+  ifvare ANG 472 { setvar SIN SINVK } 
+  ifvare ANG 473 { setvar SIN SINVL } 
+  ifvare ANG 474 { setvar SIN SINVM } 
+  ifvare ANG 475 { setvar SIN SINVN } 
+  ifvare ANG 476 { setvar SIN SINVO } 
+  ifvare ANG 477 { setvar SIN SINVP } 
+  ifvare ANG 478 { setvar SIN SINVQ } 
+  ifvare ANG 479 { setvar SIN SINVR } 
+  ifvare ANG 480 { setvar SIN SINVS } 
+  ifvare ANG 481 { setvar SIN SINVT } 
+  ifvare ANG 482 { setvar SIN SINVU } 
+  ifvare ANG 483 { setvar SIN SINVV } 
+  ifvare ANG 484 { setvar SIN SINWA } 
+  ifvare ANG 485 { setvar SIN SINWB } 
+  ifvare ANG 486 { setvar SIN SINWC } 
+  ifvare ANG 487 { setvar SIN SINWD } 
+  ifvare ANG 488 { setvar SIN SINWE } 
+  ifvare ANG 489 { setvar SIN SINWF } 
+  ifvare ANG 490 { setvar SIN SINWG } 
+  ifvare ANG 491 { setvar SIN SINWH } 
+  ifvare ANG 492 { setvar SIN SINWI } 
+  ifvare ANG 493 { setvar SIN SINWJ } 
+  ifvare ANG 494 { setvar SIN SINWK } 
+  ifvare ANG 495 { setvar SIN SINWL } 
+  ifvare ANG 496 { setvar SIN SINWM } 
+  ifvare ANG 497 { setvar SIN SINWN } 
+  ifvare ANG 498 { setvar SIN SINWO } 
+  ifvare ANG 499 { setvar SIN SINWP } 
+  ifvare ANG 500 { setvar SIN SINWQ } 
+  ifvare ANG 501 { setvar SIN SINWR } 
+  ifvare ANG 502 { setvar SIN SINWS } 
+  ifvare ANG 503 { setvar SIN SINWT } 
+  ifvare ANG 504 { setvar SIN SINWU } 
+  ifvare ANG 505 { setvar SIN SINWV } 
+  ifvare ANG 506 { setvar SIN SINXA } 
+  ifvare ANG 507 { setvar SIN SINXB } 
+  ifvare ANG 508 { setvar SIN SINXC } 
+  ifvare ANG 509 { setvar SIN SINXD } 
+  ifvare ANG 510 { setvar SIN SINXE } 
+  ifvare ANG 511 { setvar SIN SINXF } 
+  ifvare ANG 512 { setvar SIN SINXG }
+ends
+
+state COS
+  ifvare ANG 0 { setvar COS COSAA } ifvare ANG 1 { setvar COS COSAB } ifvare ANG 2 { setvar COS COSAC } 
+  ifvare ANG 3 { setvar COS COSAD } ifvare ANG 4 { setvar COS COSAE } ifvare ANG 5 { setvar COS COSAF } 
+  ifvare ANG 6 { setvar COS COSAG } ifvare ANG 7 { setvar COS COSAH } ifvare ANG 8 { setvar COS COSAI } 
+  ifvare ANG 9 { setvar COS COSAJ } ifvare ANG 10 { setvar COS COSAK } ifvare ANG 11 { setvar COS COSAL } 
+  ifvare ANG 12 { setvar COS COSAM } ifvare ANG 13 { setvar COS COSAN } ifvare ANG 14 { setvar COS COSAO } 
+  ifvare ANG 15 { setvar COS COSAP } ifvare ANG 16 { setvar COS COSAQ } ifvare ANG 17 { setvar COS COSAR } 
+  ifvare ANG 18 { setvar COS COSAS } ifvare ANG 19 { setvar COS COSAT } ifvare ANG 20 { setvar COS COSAU } 
+  ifvare ANG 21 { setvar COS COSAV } ifvare ANG 22 { setvar COS COSBA } ifvare ANG 23 { setvar COS COSBB } 
+  ifvare ANG 24 { setvar COS COSBC } ifvare ANG 25 { setvar COS COSBD } ifvare ANG 26 { setvar COS COSBE } 
+  ifvare ANG 27 { setvar COS COSBF } ifvare ANG 28 { setvar COS COSBG } ifvare ANG 29 { setvar COS COSBH } 
+  ifvare ANG 30 { setvar COS COSBI } ifvare ANG 31 { setvar COS COSBJ } ifvare ANG 32 { setvar COS COSBK } 
+  ifvare ANG 33 { setvar COS COSBL } ifvare ANG 34 { setvar COS COSBM } ifvare ANG 35 { setvar COS COSBN } 
+  ifvare ANG 36 { setvar COS COSBO } ifvare ANG 37 { setvar COS COSBP } ifvare ANG 38 { setvar COS COSBQ } 
+  ifvare ANG 39 { setvar COS COSBR } ifvare ANG 40 { setvar COS COSBS } ifvare ANG 41 { setvar COS COSBT } 
+  ifvare ANG 42 { setvar COS COSBU } ifvare ANG 43 { setvar COS COSBV } ifvare ANG 44 { setvar COS COSCA } 
+  ifvare ANG 45 { setvar COS COSCB } ifvare ANG 46 { setvar COS COSCC } ifvare ANG 47 { setvar COS COSCD } 
+  ifvare ANG 48 { setvar COS COSCE } ifvare ANG 49 { setvar COS COSCF } ifvare ANG 50 { setvar COS COSCG } 
+  ifvare ANG 51 { setvar COS COSCH } ifvare ANG 52 { setvar COS COSCI } ifvare ANG 53 { setvar COS COSCJ } 
+  ifvare ANG 54 { setvar COS COSCK } ifvare ANG 55 { setvar COS COSCL } ifvare ANG 56 { setvar COS COSCM } 
+  ifvare ANG 57 { setvar COS COSCN } ifvare ANG 58 { setvar COS COSCO } ifvare ANG 59 { setvar COS COSCP } 
+  ifvare ANG 60 { setvar COS COSCQ } 
+  ifvare ANG 61 { setvar COS COSCR } 
+  ifvare ANG 62 { setvar COS COSCS } 
+  ifvare ANG 63 { setvar COS COSCT } 
+  ifvare ANG 64 { setvar COS COSCU } 
+  ifvare ANG 65 { setvar COS COSCV } 
+  ifvare ANG 66 { setvar COS COSDA } 
+  ifvare ANG 67 { setvar COS COSDB } 
+  ifvare ANG 68 { setvar COS COSDC } 
+  ifvare ANG 69 { setvar COS COSDD } 
+  ifvare ANG 70 { setvar COS COSDE } 
+  ifvare ANG 71 { setvar COS COSDF } 
+  ifvare ANG 72 { setvar COS COSDG } 
+  ifvare ANG 73 { setvar COS COSDH } 
+  ifvare ANG 74 { setvar COS COSDI } 
+  ifvare ANG 75 { setvar COS COSDJ } 
+  ifvare ANG 76 { setvar COS COSDK } 
+  ifvare ANG 77 { setvar COS COSDL } 
+  ifvare ANG 78 { setvar COS COSDM } 
+  ifvare ANG 79 { setvar COS COSDN } 
+  ifvare ANG 80 { setvar COS COSDO } 
+  ifvare ANG 81 { setvar COS COSDP } 
+  ifvare ANG 82 { setvar COS COSDQ } 
+  ifvare ANG 83 { setvar COS COSDR } 
+  ifvare ANG 84 { setvar COS COSDS } 
+  ifvare ANG 85 { setvar COS COSDT } 
+  ifvare ANG 86 { setvar COS COSDU } 
+  ifvare ANG 87 { setvar COS COSDV } 
+  ifvare ANG 88 { setvar COS COSEA } 
+  ifvare ANG 89 { setvar COS COSEB } 
+  ifvare ANG 90 { setvar COS COSEC } 
+  ifvare ANG 91 { setvar COS COSED } 
+  ifvare ANG 92 { setvar COS COSEE } 
+  ifvare ANG 93 { setvar COS COSEF } 
+  ifvare ANG 94 { setvar COS COSEG } 
+  ifvare ANG 95 { setvar COS COSEH } 
+  ifvare ANG 96 { setvar COS COSEI } 
+  ifvare ANG 97 { setvar COS COSEJ } 
+  ifvare ANG 98 { setvar COS COSEK } 
+  ifvare ANG 99 { setvar COS COSEL } 
+  ifvare ANG 100 { setvar COS COSEM } 
+  ifvare ANG 101 { setvar COS COSEN } 
+  ifvare ANG 102 { setvar COS COSEO } 
+  ifvare ANG 103 { setvar COS COSEP } 
+  ifvare ANG 104 { setvar COS COSEQ } 
+  ifvare ANG 105 { setvar COS COSER } 
+  ifvare ANG 106 { setvar COS COSES } 
+  ifvare ANG 107 { setvar COS COSET } 
+  ifvare ANG 108 { setvar COS COSEU } 
+  ifvare ANG 109 { setvar COS COSEV } 
+  ifvare ANG 110 { setvar COS COSFA } 
+  ifvare ANG 111 { setvar COS COSFB } 
+  ifvare ANG 112 { setvar COS COSFC } 
+  ifvare ANG 113 { setvar COS COSFD } 
+  ifvare ANG 114 { setvar COS COSFE } 
+  ifvare ANG 115 { setvar COS COSFF } 
+  ifvare ANG 116 { setvar COS COSFG } 
+  ifvare ANG 117 { setvar COS COSFH } 
+  ifvare ANG 118 { setvar COS COSFI } 
+  ifvare ANG 119 { setvar COS COSFJ } 
+  ifvare ANG 120 { setvar COS COSFK } 
+  ifvare ANG 121 { setvar COS COSFL } 
+  ifvare ANG 122 { setvar COS COSFM } 
+  ifvare ANG 123 { setvar COS COSFN } 
+  ifvare ANG 124 { setvar COS COSFO } 
+  ifvare ANG 125 { setvar COS COSFP } 
+  ifvare ANG 126 { setvar COS COSFQ } 
+  ifvare ANG 127 { setvar COS COSFR } 
+  ifvare ANG 128 { setvar COS COSFS } 
+  ifvare ANG 129 { setvar COS COSFT } 
+  ifvare ANG 130 { setvar COS COSFU } 
+  ifvare ANG 131 { setvar COS COSFV } 
+  ifvare ANG 132 { setvar COS COSGA } 
+  ifvare ANG 133 { setvar COS COSGB } 
+  ifvare ANG 134 { setvar COS COSGC } 
+  ifvare ANG 135 { setvar COS COSGD } 
+  ifvare ANG 136 { setvar COS COSGE } 
+  ifvare ANG 137 { setvar COS COSGF } 
+  ifvare ANG 138 { setvar COS COSGG } 
+  ifvare ANG 139 { setvar COS COSGH } 
+  ifvare ANG 140 { setvar COS COSGI } 
+  ifvare ANG 141 { setvar COS COSGJ } 
+  ifvare ANG 142 { setvar COS COSGK } 
+  ifvare ANG 143 { setvar COS COSGL } 
+  ifvare ANG 144 { setvar COS COSGM } 
+  ifvare ANG 145 { setvar COS COSGN } 
+  ifvare ANG 146 { setvar COS COSGO } 
+  ifvare ANG 147 { setvar COS COSGP } 
+  ifvare ANG 148 { setvar COS COSGQ } 
+  ifvare ANG 149 { setvar COS COSGR } 
+  ifvare ANG 150 { setvar COS COSGS } 
+  ifvare ANG 151 { setvar COS COSGT } 
+  ifvare ANG 152 { setvar COS COSGU } 
+  ifvare ANG 153 { setvar COS COSGV } 
+  ifvare ANG 154 { setvar COS COSHA } 
+  ifvare ANG 155 { setvar COS COSHB } 
+  ifvare ANG 156 { setvar COS COSHC } 
+  ifvare ANG 157 { setvar COS COSHD } 
+  ifvare ANG 158 { setvar COS COSHE } 
+  ifvare ANG 159 { setvar COS COSHF } 
+  ifvare ANG 160 { setvar COS COSHG } 
+  ifvare ANG 161 { setvar COS COSHH } 
+  ifvare ANG 162 { setvar COS COSHI } 
+  ifvare ANG 163 { setvar COS COSHJ } 
+  ifvare ANG 164 { setvar COS COSHK } 
+  ifvare ANG 165 { setvar COS COSHL } 
+  ifvare ANG 166 { setvar COS COSHM } 
+  ifvare ANG 167 { setvar COS COSHN } 
+  ifvare ANG 168 { setvar COS COSHO } 
+  ifvare ANG 169 { setvar COS COSHP } 
+  ifvare ANG 170 { setvar COS COSHQ } 
+  ifvare ANG 171 { setvar COS COSHR } 
+  ifvare ANG 172 { setvar COS COSHS } 
+  ifvare ANG 173 { setvar COS COSHT } 
+  ifvare ANG 174 { setvar COS COSHU } 
+  ifvare ANG 175 { setvar COS COSHV } 
+  ifvare ANG 176 { setvar COS COSIA } 
+  ifvare ANG 177 { setvar COS COSIB } 
+  ifvare ANG 178 { setvar COS COSIC } 
+  ifvare ANG 179 { setvar COS COSID } 
+  ifvare ANG 180 { setvar COS COSIE } 
+  ifvare ANG 181 { setvar COS COSIF } 
+  ifvare ANG 182 { setvar COS COSIG } 
+  ifvare ANG 183 { setvar COS COSIH } 
+  ifvare ANG 184 { setvar COS COSII } 
+  ifvare ANG 185 { setvar COS COSIJ } 
+  ifvare ANG 186 { setvar COS COSIK } 
+  ifvare ANG 187 { setvar COS COSIL } 
+  ifvare ANG 188 { setvar COS COSIM } 
+  ifvare ANG 189 { setvar COS COSIN } 
+  ifvare ANG 190 { setvar COS COSIO } 
+  ifvare ANG 191 { setvar COS COSIP } 
+  ifvare ANG 192 { setvar COS COSIQ } 
+  ifvare ANG 193 { setvar COS COSIR } 
+  ifvare ANG 194 { setvar COS COSIS } 
+  ifvare ANG 195 { setvar COS COSIT } 
+  ifvare ANG 196 { setvar COS COSIU } 
+  ifvare ANG 197 { setvar COS COSIV } 
+  ifvare ANG 198 { setvar COS COSJA } 
+  ifvare ANG 199 { setvar COS COSJB } 
+  ifvare ANG 200 { setvar COS COSJC } 
+  ifvare ANG 201 { setvar COS COSJD } 
+  ifvare ANG 202 { setvar COS COSJE } 
+  ifvare ANG 203 { setvar COS COSJF } 
+  ifvare ANG 204 { setvar COS COSJG } 
+  ifvare ANG 205 { setvar COS COSJH } 
+  ifvare ANG 206 { setvar COS COSJI } 
+  ifvare ANG 207 { setvar COS COSJJ } 
+  ifvare ANG 208 { setvar COS COSJK } 
+  ifvare ANG 209 { setvar COS COSJL } 
+  ifvare ANG 210 { setvar COS COSJM } 
+  ifvare ANG 211 { setvar COS COSJN } 
+  ifvare ANG 212 { setvar COS COSJO } 
+  ifvare ANG 213 { setvar COS COSJP } 
+  ifvare ANG 214 { setvar COS COSJQ } 
+  ifvare ANG 215 { setvar COS COSJR } 
+  ifvare ANG 216 { setvar COS COSJS } 
+  ifvare ANG 217 { setvar COS COSJT } 
+  ifvare ANG 218 { setvar COS COSJU } 
+  ifvare ANG 219 { setvar COS COSJV } 
+  ifvare ANG 220 { setvar COS COSKA } 
+  ifvare ANG 221 { setvar COS COSKB } 
+  ifvare ANG 222 { setvar COS COSKC } 
+  ifvare ANG 223 { setvar COS COSKD } 
+  ifvare ANG 224 { setvar COS COSKE } 
+  ifvare ANG 225 { setvar COS COSKF } 
+  ifvare ANG 226 { setvar COS COSKG } 
+  ifvare ANG 227 { setvar COS COSKH } 
+  ifvare ANG 228 { setvar COS COSKI } 
+  ifvare ANG 229 { setvar COS COSKJ } 
+  ifvare ANG 230 { setvar COS COSKK } 
+  ifvare ANG 231 { setvar COS COSKL } 
+  ifvare ANG 232 { setvar COS COSKM } 
+  ifvare ANG 233 { setvar COS COSKN } 
+  ifvare ANG 234 { setvar COS COSKO } 
+  ifvare ANG 235 { setvar COS COSKP } 
+  ifvare ANG 236 { setvar COS COSKQ } 
+  ifvare ANG 237 { setvar COS COSKR } 
+  ifvare ANG 238 { setvar COS COSKS } 
+  ifvare ANG 239 { setvar COS COSKT } 
+  ifvare ANG 240 { setvar COS COSKU } 
+  ifvare ANG 241 { setvar COS COSKV } 
+  ifvare ANG 242 { setvar COS COSLA } 
+  ifvare ANG 243 { setvar COS COSLB } 
+  ifvare ANG 244 { setvar COS COSLC } 
+  ifvare ANG 245 { setvar COS COSLD } 
+  ifvare ANG 246 { setvar COS COSLE } 
+  ifvare ANG 247 { setvar COS COSLF } 
+  ifvare ANG 248 { setvar COS COSLG } 
+  ifvare ANG 249 { setvar COS COSLH } 
+  ifvare ANG 250 { setvar COS COSLI } 
+  ifvare ANG 251 { setvar COS COSLJ } 
+  ifvare ANG 252 { setvar COS COSLK } 
+  ifvare ANG 253 { setvar COS COSLL } 
+  ifvare ANG 254 { setvar COS COSLM } 
+  ifvare ANG 255 { setvar COS COSLN } 
+  ifvare ANG 256 { setvar COS COSLO } 
+  ifvare ANG 257 { setvar COS COSLP } 
+  ifvare ANG 258 { setvar COS COSLQ } 
+  ifvare ANG 259 { setvar COS COSLR } 
+  ifvare ANG 260 { setvar COS COSLS } 
+  ifvare ANG 261 { setvar COS COSLT } 
+  ifvare ANG 262 { setvar COS COSLU } 
+  ifvare ANG 263 { setvar COS COSLV } 
+  ifvare ANG 264 { setvar COS COSMA } 
+  ifvare ANG 265 { setvar COS COSMB } 
+  ifvare ANG 266 { setvar COS COSMC } 
+  ifvare ANG 267 { setvar COS COSMD } 
+  ifvare ANG 268 { setvar COS COSME } 
+  ifvare ANG 269 { setvar COS COSMF } 
+  ifvare ANG 270 { setvar COS COSMG } 
+  ifvare ANG 271 { setvar COS COSMH } 
+  ifvare ANG 272 { setvar COS COSMI } 
+  ifvare ANG 273 { setvar COS COSMJ } 
+  ifvare ANG 274 { setvar COS COSMK } 
+  ifvare ANG 275 { setvar COS COSML } 
+  ifvare ANG 276 { setvar COS COSMM } 
+  ifvare ANG 277 { setvar COS COSMN } 
+  ifvare ANG 278 { setvar COS COSMO } 
+  ifvare ANG 279 { setvar COS COSMP } 
+  ifvare ANG 280 { setvar COS COSMQ } 
+  ifvare ANG 281 { setvar COS COSMR } 
+  ifvare ANG 282 { setvar COS COSMS } 
+  ifvare ANG 283 { setvar COS COSMT } 
+  ifvare ANG 284 { setvar COS COSMU } 
+  ifvare ANG 285 { setvar COS COSMV } 
+  ifvare ANG 286 { setvar COS COSNA } 
+  ifvare ANG 287 { setvar COS COSNB } 
+  ifvare ANG 288 { setvar COS COSNC } 
+  ifvare ANG 289 { setvar COS COSND } 
+  ifvare ANG 290 { setvar COS COSNE } 
+  ifvare ANG 291 { setvar COS COSNF } 
+  ifvare ANG 292 { setvar COS COSNG } 
+  ifvare ANG 293 { setvar COS COSNH } 
+  ifvare ANG 294 { setvar COS COSNI } 
+  ifvare ANG 295 { setvar COS COSNJ } 
+  ifvare ANG 296 { setvar COS COSNK } 
+  ifvare ANG 297 { setvar COS COSNL } 
+  ifvare ANG 298 { setvar COS COSNM } 
+  ifvare ANG 299 { setvar COS COSNN } 
+  ifvare ANG 300 { setvar COS COSNO } 
+  ifvare ANG 301 { setvar COS COSNP } 
+  ifvare ANG 302 { setvar COS COSNQ } 
+  ifvare ANG 303 { setvar COS COSNR } 
+  ifvare ANG 304 { setvar COS COSNS } 
+  ifvare ANG 305 { setvar COS COSNT } 
+  ifvare ANG 306 { setvar COS COSNU } 
+  ifvare ANG 307 { setvar COS COSNV } 
+  ifvare ANG 308 { setvar COS COSOA } 
+  ifvare ANG 309 { setvar COS COSOB } 
+  ifvare ANG 310 { setvar COS COSOC } 
+  ifvare ANG 311 { setvar COS COSOD } 
+  ifvare ANG 312 { setvar COS COSOE } 
+  ifvare ANG 313 { setvar COS COSOF } 
+  ifvare ANG 314 { setvar COS COSOG } 
+  ifvare ANG 315 { setvar COS COSOH } 
+  ifvare ANG 316 { setvar COS COSOI } 
+  ifvare ANG 317 { setvar COS COSOJ } 
+  ifvare ANG 318 { setvar COS COSOK } 
+  ifvare ANG 319 { setvar COS COSOL } 
+  ifvare ANG 320 { setvar COS COSOM } 
+  ifvare ANG 321 { setvar COS COSON } 
+  ifvare ANG 322 { setvar COS COSOO } 
+  ifvare ANG 323 { setvar COS COSOP } 
+  ifvare ANG 324 { setvar COS COSOQ } 
+  ifvare ANG 325 { setvar COS COSOR } 
+  ifvare ANG 326 { setvar COS COSOS } 
+  ifvare ANG 327 { setvar COS COSOT } 
+  ifvare ANG 328 { setvar COS COSOU } 
+  ifvare ANG 329 { setvar COS COSOV } 
+  ifvare ANG 330 { setvar COS COSPA } 
+  ifvare ANG 331 { setvar COS COSPB } 
+  ifvare ANG 332 { setvar COS COSPC } 
+  ifvare ANG 333 { setvar COS COSPD } 
+  ifvare ANG 334 { setvar COS COSPE } 
+  ifvare ANG 335 { setvar COS COSPF } 
+  ifvare ANG 336 { setvar COS COSPG } 
+  ifvare ANG 337 { setvar COS COSPH } 
+  ifvare ANG 338 { setvar COS COSPI } 
+  ifvare ANG 339 { setvar COS COSPJ } 
+  ifvare ANG 340 { setvar COS COSPK } 
+  ifvare ANG 341 { setvar COS COSPL } 
+  ifvare ANG 342 { setvar COS COSPM } 
+  ifvare ANG 343 { setvar COS COSPN } 
+  ifvare ANG 344 { setvar COS COSPO } 
+  ifvare ANG 345 { setvar COS COSPP } 
+  ifvare ANG 346 { setvar COS COSPQ } 
+  ifvare ANG 347 { setvar COS COSPR } 
+  ifvare ANG 348 { setvar COS COSPS } 
+  ifvare ANG 349 { setvar COS COSPT } 
+  ifvare ANG 350 { setvar COS COSPU } 
+  ifvare ANG 351 { setvar COS COSPV } 
+  ifvare ANG 352 { setvar COS COSQA } 
+  ifvare ANG 353 { setvar COS COSQB } 
+  ifvare ANG 354 { setvar COS COSQC } 
+  ifvare ANG 355 { setvar COS COSQD } 
+  ifvare ANG 356 { setvar COS COSQE } 
+  ifvare ANG 357 { setvar COS COSQF } 
+  ifvare ANG 358 { setvar COS COSQG } 
+  ifvare ANG 359 { setvar COS COSQH } 
+  ifvare ANG 360 { setvar COS COSQI } 
+  ifvare ANG 361 { setvar COS COSQJ } 
+  ifvare ANG 362 { setvar COS COSQK } 
+  ifvare ANG 363 { setvar COS COSQL } 
+  ifvare ANG 364 { setvar COS COSQM } 
+  ifvare ANG 365 { setvar COS COSQN } 
+  ifvare ANG 366 { setvar COS COSQO } 
+  ifvare ANG 367 { setvar COS COSQP } 
+  ifvare ANG 368 { setvar COS COSQQ } 
+  ifvare ANG 369 { setvar COS COSQR } 
+  ifvare ANG 370 { setvar COS COSQS } 
+  ifvare ANG 371 { setvar COS COSQT } 
+  ifvare ANG 372 { setvar COS COSQU } 
+  ifvare ANG 373 { setvar COS COSQV } 
+  ifvare ANG 374 { setvar COS COSRA } 
+  ifvare ANG 375 { setvar COS COSRB } 
+  ifvare ANG 376 { setvar COS COSRC } 
+  ifvare ANG 377 { setvar COS COSRD } 
+  ifvare ANG 378 { setvar COS COSRE } 
+  ifvare ANG 379 { setvar COS COSRF } 
+  ifvare ANG 380 { setvar COS COSRG } 
+  ifvare ANG 381 { setvar COS COSRH } 
+  ifvare ANG 382 { setvar COS COSRI } 
+  ifvare ANG 383 { setvar COS COSRJ } 
+  ifvare ANG 384 { setvar COS COSRK } 
+  ifvare ANG 385 { setvar COS COSRL } 
+  ifvare ANG 386 { setvar COS COSRM } 
+  ifvare ANG 387 { setvar COS COSRN } 
+  ifvare ANG 388 { setvar COS COSRO } 
+  ifvare ANG 389 { setvar COS COSRP } 
+  ifvare ANG 390 { setvar COS COSRQ } 
+  ifvare ANG 391 { setvar COS COSRR } 
+  ifvare ANG 392 { setvar COS COSRS } 
+  ifvare ANG 393 { setvar COS COSRT } 
+  ifvare ANG 394 { setvar COS COSRU } 
+  ifvare ANG 395 { setvar COS COSRV } 
+  ifvare ANG 396 { setvar COS COSSA } 
+  ifvare ANG 397 { setvar COS COSSB } 
+  ifvare ANG 398 { setvar COS COSSC } 
+  ifvare ANG 399 { setvar COS COSSD } 
+  ifvare ANG 400 { setvar COS COSSE } 
+  ifvare ANG 401 { setvar COS COSSF } 
+  ifvare ANG 402 { setvar COS COSSG } 
+  ifvare ANG 403 { setvar COS COSSH } 
+  ifvare ANG 404 { setvar COS COSSI } 
+  ifvare ANG 405 { setvar COS COSSJ } 
+  ifvare ANG 406 { setvar COS COSSK } 
+  ifvare ANG 407 { setvar COS COSSL } 
+  ifvare ANG 408 { setvar COS COSSM } 
+  ifvare ANG 409 { setvar COS COSSN } 
+  ifvare ANG 410 { setvar COS COSSO } 
+  ifvare ANG 411 { setvar COS COSSP } 
+  ifvare ANG 412 { setvar COS COSSQ } 
+  ifvare ANG 413 { setvar COS COSSR } 
+  ifvare ANG 414 { setvar COS COSSS } 
+  ifvare ANG 415 { setvar COS COSST } 
+  ifvare ANG 416 { setvar COS COSSU } 
+  ifvare ANG 417 { setvar COS COSSV } 
+  ifvare ANG 418 { setvar COS COSTA } 
+  ifvare ANG 419 { setvar COS COSTB } 
+  ifvare ANG 420 { setvar COS COSTC } 
+  ifvare ANG 421 { setvar COS COSTD } 
+  ifvare ANG 422 { setvar COS COSTE } 
+  ifvare ANG 423 { setvar COS COSTF } 
+  ifvare ANG 424 { setvar COS COSTG } 
+  ifvare ANG 425 { setvar COS COSTH } 
+  ifvare ANG 426 { setvar COS COSTI } 
+  ifvare ANG 427 { setvar COS COSTJ } 
+  ifvare ANG 428 { setvar COS COSTK } 
+  ifvare ANG 429 { setvar COS COSTL } 
+  ifvare ANG 430 { setvar COS COSTM } 
+  ifvare ANG 431 { setvar COS COSTN } 
+  ifvare ANG 432 { setvar COS COSTO } 
+  ifvare ANG 433 { setvar COS COSTP } 
+  ifvare ANG 434 { setvar COS COSTQ } 
+  ifvare ANG 435 { setvar COS COSTR } 
+  ifvare ANG 436 { setvar COS COSTS } 
+  ifvare ANG 437 { setvar COS COSTT } 
+  ifvare ANG 438 { setvar COS COSTU } 
+  ifvare ANG 439 { setvar COS COSTV } 
+  ifvare ANG 440 { setvar COS COSUA } 
+  ifvare ANG 441 { setvar COS COSUB } 
+  ifvare ANG 442 { setvar COS COSUC } 
+  ifvare ANG 443 { setvar COS COSUD } 
+  ifvare ANG 444 { setvar COS COSUE } 
+  ifvare ANG 445 { setvar COS COSUF } 
+  ifvare ANG 446 { setvar COS COSUG } 
+  ifvare ANG 447 { setvar COS COSUH } 
+  ifvare ANG 448 { setvar COS COSUI } 
+  ifvare ANG 449 { setvar COS COSUJ } 
+  ifvare ANG 450 { setvar COS COSUK } 
+  ifvare ANG 451 { setvar COS COSUL } 
+  ifvare ANG 452 { setvar COS COSUM } 
+  ifvare ANG 453 { setvar COS COSUN } 
+  ifvare ANG 454 { setvar COS COSUO } 
+  ifvare ANG 455 { setvar COS COSUP } 
+  ifvare ANG 456 { setvar COS COSUQ } 
+  ifvare ANG 457 { setvar COS COSUR } 
+  ifvare ANG 458 { setvar COS COSUS } 
+  ifvare ANG 459 { setvar COS COSUT } 
+  ifvare ANG 460 { setvar COS COSUU } 
+  ifvare ANG 461 { setvar COS COSUV } 
+  ifvare ANG 462 { setvar COS COSVA } 
+  ifvare ANG 463 { setvar COS COSVB } 
+  ifvare ANG 464 { setvar COS COSVC } 
+  ifvare ANG 465 { setvar COS COSVD } 
+  ifvare ANG 466 { setvar COS COSVE } 
+  ifvare ANG 467 { setvar COS COSVF } 
+  ifvare ANG 468 { setvar COS COSVG } 
+  ifvare ANG 469 { setvar COS COSVH } 
+  ifvare ANG 470 { setvar COS COSVI } 
+  ifvare ANG 471 { setvar COS COSVJ } 
+  ifvare ANG 472 { setvar COS COSVK } 
+  ifvare ANG 473 { setvar COS COSVL } 
+  ifvare ANG 474 { setvar COS COSVM } 
+  ifvare ANG 475 { setvar COS COSVN } 
+  ifvare ANG 476 { setvar COS COSVO } 
+  ifvare ANG 477 { setvar COS COSVP } 
+  ifvare ANG 478 { setvar COS COSVQ } 
+  ifvare ANG 479 { setvar COS COSVR } 
+  ifvare ANG 480 { setvar COS COSVS } 
+  ifvare ANG 481 { setvar COS COSVT } 
+  ifvare ANG 482 { setvar COS COSVU } 
+  ifvare ANG 483 { setvar COS COSVV } 
+  ifvare ANG 484 { setvar COS COSWA } 
+  ifvare ANG 485 { setvar COS COSWB } 
+  ifvare ANG 486 { setvar COS COSWC } 
+  ifvare ANG 487 { setvar COS COSWD } 
+  ifvare ANG 488 { setvar COS COSWE } 
+  ifvare ANG 489 { setvar COS COSWF } 
+  ifvare ANG 490 { setvar COS COSWG } 
+  ifvare ANG 491 { setvar COS COSWH } 
+  ifvare ANG 492 { setvar COS COSWI } 
+  ifvare ANG 493 { setvar COS COSWJ } 
+  ifvare ANG 494 { setvar COS COSWK } 
+  ifvare ANG 495 { setvar COS COSWL } 
+  ifvare ANG 496 { setvar COS COSWM } 
+  ifvare ANG 497 { setvar COS COSWN } 
+  ifvare ANG 498 { setvar COS COSWO } 
+  ifvare ANG 499 { setvar COS COSWP } 
+  ifvare ANG 500 { setvar COS COSWQ } 
+  ifvare ANG 501 { setvar COS COSWR } 
+  ifvare ANG 502 { setvar COS COSWS } 
+  ifvare ANG 503 { setvar COS COSWT } 
+  ifvare ANG 504 { setvar COS COSWU } 
+  ifvare ANG 505 { setvar COS COSWV } 
+  ifvare ANG 506 { setvar COS COSXA } 
+  ifvare ANG 507 { setvar COS COSXB } 
+  ifvare ANG 508 { setvar COS COSXC } 
+  ifvare ANG 509 { setvar COS COSXD } 
+  ifvare ANG 510 { setvar COS COSXE } 
+  ifvare ANG 511 { setvar COS COSXF } 
+  ifvare ANG 512 { setvar COS COSXG }
+ends
+
+// 
+// Når længden er udregnet, skal der addes 1 til TAN
+// 
+
+state TANGENS
+
+ifvarg TAN 3140 {
+ifvarl TAN 3156 { setvar ANG 412 } 
+else { ifvarl TAN 3190 { setvar ANG 413 } 
+else { ifvarl TAN 3225 { setvar ANG 414 } 
+else { ifvarl TAN 3260 { setvar ANG 415 } 
+else { ifvarl TAN 3296 { setvar ANG 416 } 
+else { ifvarl TAN 3333 { setvar ANG 417 } 
+else { ifvarl TAN 3370 { setvar ANG 418 } 
+else { ifvarl TAN 3409 { setvar ANG 419 } 
+else { ifvarl TAN 3448 { setvar ANG 420 } 
+else { ifvarl TAN 3488 { setvar ANG 421 } 
+else { ifvarl TAN 3529 { setvar ANG 422 } 
+else { ifvarl TAN 3570 { setvar ANG 423 } 
+else { ifvarl TAN 3613 { setvar ANG 424 } 
+else { ifvarl TAN 3657 { setvar ANG 425 } 
+else { ifvarl TAN 3701 { setvar ANG 426 } 
+else { ifvarl TAN 3747 { setvar ANG 427 } 
+else { ifvarl TAN 3794 { setvar ANG 428 } 
+else { ifvarl TAN 3841 { setvar ANG 429 } 
+else { ifvarl TAN 3890 { setvar ANG 430 } 
+else { ifvarl TAN 3940 { setvar ANG 431 } 
+else { ifvarl TAN 3992 { setvar ANG 432 } 
+else { ifvarl TAN 4044 { setvar ANG 433 } 
+else { ifvarl TAN 4098 { setvar ANG 434 } 
+else { ifvarl TAN 4154 { setvar ANG 435 } 
+else { ifvarl TAN 4210 { setvar ANG 436 } 
+else { ifvarl TAN 4269 { setvar ANG 437 } 
+else { ifvarl TAN 4328 { setvar ANG 438 } 
+else { ifvarl TAN 4390 { setvar ANG 439 } 
+else { ifvarl TAN 4453 { setvar ANG 440 } 
+else { ifvarl TAN 4517 { setvar ANG 441 } 
+else { ifvarl TAN 4584 { setvar ANG 442 } 
+else { ifvarl TAN 4653 { setvar ANG 443 } 
+else { ifvarl TAN 4723 { setvar ANG 444 } 
+else { ifvarl TAN 4796 { setvar ANG 445 } 
+else { ifvarl TAN 4870 { setvar ANG 446 } 
+else { ifvarl TAN 4947 { setvar ANG 447 } 
+else { ifvarl TAN 5027 { setvar ANG 448 } 
+else { ifvarl TAN 5109 { setvar ANG 449 } 
+else { ifvarl TAN 5193 { setvar ANG 450 } 
+else { ifvarl TAN 5280 { setvar ANG 451 } 
+else { ifvarl TAN 5370 { setvar ANG 452 } 
+else { ifvarl TAN 5464 { setvar ANG 453 } 
+else { ifvarl TAN 5560 { setvar ANG 454 } 
+else { ifvarl TAN 5659 { setvar ANG 455 } 
+else { ifvarl TAN 5763 { setvar ANG 456 } 
+else { ifvarl TAN 5869 { setvar ANG 457 } 
+else { ifvarl TAN 5980 { setvar ANG 458 } 
+else { ifvarl TAN 6095 { setvar ANG 459 } 
+else { ifvarl TAN 6214 { setvar ANG 460 } 
+else { ifvarl TAN 6338 { setvar ANG 461 } 
+else { ifvarl TAN 6467 { setvar ANG 462 } 
+else { ifvarl TAN 6601 { setvar ANG 463 } 
+else { ifvarl TAN 6741 { setvar ANG 464 } 
+else { ifvarl TAN 6886 { setvar ANG 465 } 
+else { ifvarl TAN 7038 { setvar ANG 466 } 
+else { ifvarl TAN 7197 { setvar ANG 467 } 
+else { ifvarl TAN 7362 { setvar ANG 468 } 
+else { ifvarl TAN 7536 { setvar ANG 469 } 
+else { ifvarl TAN 7717 { setvar ANG 470 } 
+else { ifvarl TAN 7908 { setvar ANG 471 } 
+else { ifvarl TAN 8107 { setvar ANG 472 } 
+else { ifvarl TAN 8317 { setvar ANG 473 } 
+else { ifvarl TAN 8538 { setvar ANG 474 } 
+else { ifvarl TAN 8771 { setvar ANG 475 } 
+else { ifvarl TAN 9017 { setvar ANG 476 } 
+else { ifvarl TAN 9277 { setvar ANG 477 } 
+else { ifvarl TAN 9551 { setvar ANG 478 } 
+else { ifvarl TAN 9843 { setvar ANG 479 } 
+else { ifvarl TAN 10153 { setvar ANG 480 } 
+else { ifvarl TAN 10482 { setvar ANG 481 } 
+else { ifvarl TAN 10834 { setvar ANG 482 } 
+else { ifvarl TAN 11209 { setvar ANG 483 } 
+else { ifvarl TAN 11612 { setvar ANG 484 } 
+else { ifvarl TAN 12044 { setvar ANG 485 } 
+else { ifvarl TAN 12509 { setvar ANG 486 } 
+else { ifvarl TAN 13012 { setvar ANG 487 } 
+else { ifvarl TAN 13556 { setvar ANG 488 } 
+else { ifvarl TAN 14148 { setvar ANG 489 } 
+else { ifvarl TAN 14793 { setvar ANG 490 } 
+else { ifvarl TAN 15499 { setvar ANG 491 } 
+else { ifvarl TAN 16277 { setvar ANG 492 } 
+else { ifvarl TAN 17135 { setvar ANG 493 } 
+else { ifvarl TAN 18089 { setvar ANG 494 } 
+else { ifvarl TAN 19156 { setvar ANG 495 } 
+else { ifvarl TAN 20355 { setvar ANG 496 } 
+else { ifvarl TAN 21714 { setvar ANG 497 } 
+else { ifvarl TAN 23267 { setvar ANG 498 } 
+else { ifvarl TAN 25059 { setvar ANG 499 } 
+else { ifvarl TAN 27150 { setvar ANG 500 } 
+else { ifvarl TAN 29620 { setvar ANG 501 } 
+else { ifvarl TAN 32584 { setvar ANG 502 } 
+else { ifvarl TAN 36207 { setvar ANG 503 } 
+else { ifvarl TAN 40735 { setvar ANG 504 } 
+else { ifvarl TAN 46557 { setvar ANG 505 } 
+else { ifvarl TAN 54318 { setvar ANG 506 } 
+else { ifvarl TAN 65184 { setvar ANG 507 } 
+else { ifvarl TAN 81483 { setvar ANG 508 } 
+else { ifvarl TAN 102646 { setvar ANG 509 } 
+else { ifvarl TAN 162972 { setvar ANG 510 } 
+else { ifvarl TAN 325948 { setvar ANG 511 }
+else { setvar ANG 512 } 
+} } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } }
+} } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } }
+else {
+ifvarg TAN 1390 {
+ifvarl TAN 1392 { setvar ANG 309 } 
+else { ifvarl TAN 1401 { setvar ANG 310 } 
+else { ifvarl TAN 1410 { setvar ANG 311 } 
+else { ifvarl TAN 1419 { setvar ANG 312 } 
+else { ifvarl TAN 1429 { setvar ANG 313 } 
+else { ifvarl TAN 1438 { setvar ANG 314 } 
+else { ifvarl TAN 1448 { setvar ANG 315 } 
+else { ifvarl TAN 1457 { setvar ANG 316 } 
+else { ifvarl TAN 1467 { setvar ANG 317 } 
+else { ifvarl TAN 1476 { setvar ANG 318 } 
+else { ifvarl TAN 1486 { setvar ANG 319 } 
+else { ifvarl TAN 1496 { setvar ANG 320 } 
+else { ifvarl TAN 1506 { setvar ANG 321 } 
+else { ifvarl TAN 1516 { setvar ANG 322 } 
+else { ifvarl TAN 1526 { setvar ANG 323 } 
+else { ifvarl TAN 1537 { setvar ANG 324 } 
+else { ifvarl TAN 1547 { setvar ANG 325 } 
+else { ifvarl TAN 1557 { setvar ANG 326 } 
+else { ifvarl TAN 1568 { setvar ANG 327 } 
+else { ifvarl TAN 1579 { setvar ANG 328 } 
+else { ifvarl TAN 1589 { setvar ANG 329 } 
+else { ifvarl TAN 1600 { setvar ANG 330 } 
+else { ifvarl TAN 1611 { setvar ANG 331 } 
+else { ifvarl TAN 1622 { setvar ANG 332 } 
+else { ifvarl TAN 1634 { setvar ANG 333 } 
+else { ifvarl TAN 1645 { setvar ANG 334 } 
+else { ifvarl TAN 1656 { setvar ANG 335 } 
+else { ifvarl TAN 1668 { setvar ANG 336 } 
+else { ifvarl TAN 1680 { setvar ANG 337 } 
+else { ifvarl TAN 1691 { setvar ANG 338 } 
+else { ifvarl TAN 1703 { setvar ANG 339 } 
+else { ifvarl TAN 1715 { setvar ANG 340 } 
+else { ifvarl TAN 1727 { setvar ANG 341 } 
+else { ifvarl TAN 1740 { setvar ANG 342 } 
+else { ifvarl TAN 1752 { setvar ANG 343 } 
+else { ifvarl TAN 1765 { setvar ANG 344 } 
+else { ifvarl TAN 1777 { setvar ANG 345 } 
+else { ifvarl TAN 1790 { setvar ANG 346 } 
+else { ifvarl TAN 1803 { setvar ANG 347 } 
+else { ifvarl TAN 1816 { setvar ANG 348 } 
+else { ifvarl TAN 1830 { setvar ANG 349 } 
+else { ifvarl TAN 1843 { setvar ANG 350 } 
+else { ifvarl TAN 1857 { setvar ANG 351 } 
+else { ifvarl TAN 1870 { setvar ANG 352 } 
+else { ifvarl TAN 1884 { setvar ANG 353 } 
+else { ifvarl TAN 1898 { setvar ANG 354 } 
+else { ifvarl TAN 1913 { setvar ANG 355 } 
+else { ifvarl TAN 1927 { setvar ANG 356 } 
+else { ifvarl TAN 1941 { setvar ANG 357 } 
+else { ifvarl TAN 1956 { setvar ANG 358 } 
+else { ifvarl TAN 1971 { setvar ANG 359 } 
+else { ifvarl TAN 1986 { setvar ANG 360 } 
+else { ifvarl TAN 2001 { setvar ANG 361 } 
+else { ifvarl TAN 2017 { setvar ANG 362 } 
+else { ifvarl TAN 2033 { setvar ANG 363 } 
+else { ifvarl TAN 2048 { setvar ANG 364 } 
+else { ifvarl TAN 2064 { setvar ANG 365 } 
+else { ifvarl TAN 2081 { setvar ANG 366 } 
+else { ifvarl TAN 2097 { setvar ANG 367 } 
+else { ifvarl TAN 2114 { setvar ANG 368 } 
+else { ifvarl TAN 2131 { setvar ANG 369 } 
+else { ifvarl TAN 2148 { setvar ANG 370 } 
+else { ifvarl TAN 2165 { setvar ANG 371 } 
+else { ifvarl TAN 2183 { setvar ANG 372 } 
+else { ifvarl TAN 2201 { setvar ANG 373 } 
+else { ifvarl TAN 2219 { setvar ANG 374 } 
+else { ifvarl TAN 2237 { setvar ANG 375 } 
+else { ifvarl TAN 2255 { setvar ANG 376 } 
+else { ifvarl TAN 2274 { setvar ANG 377 } 
+else { ifvarl TAN 2293 { setvar ANG 378 } 
+else { ifvarl TAN 2313 { setvar ANG 379 } 
+else { ifvarl TAN 2332 { setvar ANG 380 } 
+else { ifvarl TAN 2352 { setvar ANG 381 } 
+else { ifvarl TAN 2372 { setvar ANG 382 } 
+else { ifvarl TAN 2393 { setvar ANG 383 } 
+else { ifvarl TAN 2414 { setvar ANG 384 } 
+else { ifvarl TAN 2435 { setvar ANG 385 } 
+else { ifvarl TAN 2456 { setvar ANG 386 } 
+else { ifvarl TAN 2478 { setvar ANG 387 } 
+else { ifvarl TAN 2500 { setvar ANG 388 } 
+else { ifvarl TAN 2522 { setvar ANG 389 } 
+else { ifvarl TAN 2545 { setvar ANG 390 } 
+else { ifvarl TAN 2568 { setvar ANG 391 } 
+else { ifvarl TAN 2592 { setvar ANG 392 } 
+else { ifvarl TAN 2616 { setvar ANG 393 } 
+else { ifvarl TAN 2640 { setvar ANG 394 } 
+else { ifvarl TAN 2662 { setvar ANG 395 } 
+else { ifvarl TAN 2690 { setvar ANG 396 } 
+else { ifvarl TAN 2715 { setvar ANG 397 } 
+else { ifvarl TAN 2741 { setvar ANG 398 } 
+else { ifvarl TAN 2768 { setvar ANG 399 } 
+else { ifvarl TAN 2794 { setvar ANG 400 } 
+else { ifvarl TAN 2822 { setvar ANG 401 } 
+else { ifvarl TAN 2849 { setvar ANG 402 } 
+else { ifvarl TAN 2878 { setvar ANG 403 } 
+else { ifvarl TAN 2906 { setvar ANG 404 } 
+else { ifvarl TAN 2936 { setvar ANG 405 } 
+else { ifvarl TAN 2965 { setvar ANG 406 } 
+else { ifvarl TAN 2996 { setvar ANG 407 } 
+else { ifvarl TAN 3027 { setvar ANG 408 } 
+else { ifvarl TAN 3058 { setvar ANG 409 } 
+else { ifvarl TAN 3090 { setvar ANG 410 } 
+else { setvar ANG 411 }
+} } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } 
+} } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } 
+} } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } 
+else {
+ifvarg TAN 730 { 
+ifvarl TAN 732 { setvar ANG 206 } 
+else { ifvarl TAN 736 { setvar ANG 207 } 
+else { ifvarl TAN 741 { setvar ANG 208 } 
+else { ifvarl TAN 746 { setvar ANG 209 } 
+else { ifvarl TAN 751 { setvar ANG 210 } 
+else { ifvarl TAN 756 { setvar ANG 211 } 
+else { ifvarl TAN 760 { setvar ANG 212 } 
+else { ifvarl TAN 765 { setvar ANG 213 } 
+else { ifvarl TAN 770 { setvar ANG 214 } 
+else { ifvarl TAN 775 { setvar ANG 215 } 
+else { ifvarl TAN 780 { setvar ANG 216 } 
+else { ifvarl TAN 785 { setvar ANG 217 } 
+else { ifvarl TAN 790 { setvar ANG 218 } 
+else { ifvarl TAN 795 { setvar ANG 219 } 
+else { ifvarl TAN 800 { setvar ANG 220 } 
+else { ifvarl TAN 805 { setvar ANG 221 } 
+else { ifvarl TAN 810 { setvar ANG 222 } 
+else { ifvarl TAN 815 { setvar ANG 223 } 
+else { ifvarl TAN 820 { setvar ANG 224 } 
+else { ifvarl TAN 825 { setvar ANG 225 } 
+else { ifvarl TAN 830 { setvar ANG 226 } 
+else { ifvarl TAN 836 { setvar ANG 227 } 
+else { ifvarl TAN 841 { setvar ANG 228 } 
+else { ifvarl TAN 846 { setvar ANG 229 } 
+else { ifvarl TAN 851 { setvar ANG 230 } 
+else { ifvarl TAN 857 { setvar ANG 231 } 
+else { ifvarl TAN 862 { setvar ANG 232 } 
+else { ifvarl TAN 867 { setvar ANG 233 } 
+else { ifvarl TAN 873 { setvar ANG 234 } 
+else { ifvarl TAN 878 { setvar ANG 235 } 
+else { ifvarl TAN 884 { setvar ANG 236 } 
+else { ifvarl TAN 889 { setvar ANG 237 } 
+else { ifvarl TAN 895 { setvar ANG 238 } 
+else { ifvarl TAN 900 { setvar ANG 239 } 
+else { ifvarl TAN 906 { setvar ANG 240 } 
+else { ifvarl TAN 911 { setvar ANG 241 } 
+else { ifvarl TAN 917 { setvar ANG 242 } 
+else { ifvarl TAN 923 { setvar ANG 243 } 
+else { ifvarl TAN 928 { setvar ANG 244 } 
+else { ifvarl TAN 934 { setvar ANG 245 } 
+else { ifvarl TAN 940 { setvar ANG 246 } 
+else { ifvarl TAN 946 { setvar ANG 247 } 
+else { ifvarl TAN 952 { setvar ANG 248 } 
+else { ifvarl TAN 957 { setvar ANG 249 } 
+else { ifvarl TAN 963 { setvar ANG 250 } 
+else { ifvarl TAN 969 { setvar ANG 251 } 
+else { ifvarl TAN 975 { setvar ANG 252 } 
+else { ifvarl TAN 981 { setvar ANG 253 } 
+else { ifvarl TAN 987 { setvar ANG 254 } 
+else { ifvarl TAN 999 { setvar ANG 255 } 
+else { ifvarl TAN 1000 { setvar ANG 256 } 
+else { ifvarl TAN 1006 { setvar ANG 257 } 
+else { ifvarl TAN 1012 { setvar ANG 258 } 
+else { ifvarl TAN 1018 { setvar ANG 259 } 
+else { ifvarl TAN 1024 { setvar ANG 260 } 
+else { ifvarl TAN 1031 { setvar ANG 261 } 
+else { ifvarl TAN 1037 { setvar ANG 262 } 
+else { ifvarl TAN 1043 { setvar ANG 263 } 
+else { ifvarl TAN 1050 { setvar ANG 264 } 
+else { ifvarl TAN 1056 { setvar ANG 265 } 
+else { ifvarl TAN 1063 { setvar ANG 266 } 
+else { ifvarl TAN 1069 { setvar ANG 267 } 
+else { ifvarl TAN 1076 { setvar ANG 268 } 
+else { ifvarl TAN 1083 { setvar ANG 269 } 
+else { ifvarl TAN 1089 { setvar ANG 270 } 
+else { ifvarl TAN 1096 { setvar ANG 271 } 
+else { ifvarl TAN 1103 { setvar ANG 272 } 
+else { ifvarl TAN 1110 { setvar ANG 273 } 
+else { ifvarl TAN 1117 { setvar ANG 274 } 
+else { ifvarl TAN 1123 { setvar ANG 275 } 
+else { ifvarl TAN 1130 { setvar ANG 276 } 
+else { ifvarl TAN 1137 { setvar ANG 277 } 
+else { ifvarl TAN 1144 { setvar ANG 278 } 
+else { ifvarl TAN 1152 { setvar ANG 279 } 
+else { ifvarl TAN 1159 { setvar ANG 280 } 
+else { ifvarl TAN 1166 { setvar ANG 281 } 
+else { ifvarl TAN 1173 { setvar ANG 282 } 
+else { ifvarl TAN 1181 { setvar ANG 283 } 
+else { ifvarl TAN 1188 { setvar ANG 284 } 
+else { ifvarl TAN 1195 { setvar ANG 285 } 
+else { ifvarl TAN 1203 { setvar ANG 286 } 
+else { ifvarl TAN 1210 { setvar ANG 287 } 
+else { ifvarl TAN 1218 { setvar ANG 288 } 
+else { ifvarl TAN 1226 { setvar ANG 289 } 
+else { ifvarl TAN 1233 { setvar ANG 290 } 
+else { ifvarl TAN 1241 { setvar ANG 291 } 
+else { ifvarl TAN 1249 { setvar ANG 292 } 
+else { ifvarl TAN 1257 { setvar ANG 293 } 
+else { ifvarl TAN 1265 { setvar ANG 294 } 
+else { ifvarl TAN 1273 { setvar ANG 295 } 
+else { ifvarl TAN 1281 { setvar ANG 296 } 
+else { ifvarl TAN 1289 { setvar ANG 297 } 
+else { ifvarl TAN 1297 { setvar ANG 298 } 
+else { ifvarl TAN 1305 { setvar ANG 299 } 
+else { ifvarl TAN 1314 { setvar ANG 300 } 
+else { ifvarl TAN 1322 { setvar ANG 301 } 
+else { ifvarl TAN 1331 { setvar ANG 302 } 
+else { ifvarl TAN 1339 { setvar ANG 303 } 
+else { ifvarl TAN 1348 { setvar ANG 304 } 
+else { ifvarl TAN 1357 { setvar ANG 305 } 
+else { ifvarl TAN 1365 { setvar ANG 306 } 
+else { ifvarl TAN 1374 { setvar ANG 307 } 
+else { setvar ANG 308 } 
+} } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } 
+} } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } 
+} } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } 
+else { 
+ifvarg TAN 328 { 
+ifvarl TAN 330 { setvar ANG 104 } 
+else { ifvarl TAN 333 { setvar ANG 105 } 
+else { ifvarl TAN 337 { setvar ANG 106 } 
+else { ifvarl TAN 340 { setvar ANG 107 } 
+else { ifvarl TAN 344 { setvar ANG 108 } 
+else { ifvarl TAN 347 { setvar ANG 109 } 
+else { ifvarl TAN 350 { setvar ANG 110 } 
+else { ifvarl TAN 354 { setvar ANG 111 } 
+else { ifvarl TAN 357 { setvar ANG 112 } 
+else { ifvarl TAN 361 { setvar ANG 113 } 
+else { ifvarl TAN 364 { setvar ANG 114 } 
+else { ifvarl TAN 368 { setvar ANG 115 } 
+else { ifvarl TAN 371 { setvar ANG 116 } 
+else { ifvarl TAN 375 { setvar ANG 117 } 
+else { ifvarl TAN 378 { setvar ANG 118 } 
+else { ifvarl TAN 382 { setvar ANG 119 } 
+else { ifvarl TAN 385 { setvar ANG 120 } 
+else { ifvarl TAN 389 { setvar ANG 121 } 
+else { ifvarl TAN 392 { setvar ANG 122 } 
+else { ifvarl TAN 396 { setvar ANG 123 } 
+else { ifvarl TAN 399 { setvar ANG 124 } 
+else { ifvarl TAN 403 { setvar ANG 125 } 
+else { ifvarl TAN 407 { setvar ANG 126 } 
+else { ifvarl TAN 410 { setvar ANG 127 } 
+else { ifvarl TAN 414 { setvar ANG 128 } 
+else { ifvarl TAN 417 { setvar ANG 129 } 
+else { ifvarl TAN 421 { setvar ANG 130 } 
+else { ifvarl TAN 425 { setvar ANG 131 } 
+else { ifvarl TAN 428 { setvar ANG 132 } 
+else { ifvarl TAN 432 { setvar ANG 133 } 
+else { ifvarl TAN 435 { setvar ANG 134 } 
+else { ifvarl TAN 439 { setvar ANG 135 } 
+else { ifvarl TAN 443 { setvar ANG 136 } 
+else { ifvarl TAN 446 { setvar ANG 137 } 
+else { ifvarl TAN 450 { setvar ANG 138 } 
+else { ifvarl TAN 454 { setvar ANG 139 } 
+else { ifvarl TAN 458 { setvar ANG 140 } 
+else { ifvarl TAN 461 { setvar ANG 141 } 
+else { ifvarl TAN 465 { setvar ANG 142 } 
+else { ifvarl TAN 469 { setvar ANG 143 } 
+else { ifvarl TAN 472 { setvar ANG 144 } 
+else { ifvarl TAN 476 { setvar ANG 145 } 
+else { ifvarl TAN 480 { setvar ANG 146 } 
+else { ifvarl TAN 484 { setvar ANG 147 } 
+else { ifvarl TAN 488 { setvar ANG 148 } 
+else { ifvarl TAN 491 { setvar ANG 149 } 
+else { ifvarl TAN 495 { setvar ANG 150 } 
+else { ifvarl TAN 499 { setvar ANG 151 } 
+else { ifvarl TAN 503 { setvar ANG 152 } 
+else { ifvarl TAN 507 { setvar ANG 153 } 
+else { ifvarl TAN 511 { setvar ANG 154 } 
+else { ifvarl TAN 514 { setvar ANG 155 } 
+else { ifvarl TAN 518 { setvar ANG 156 } 
+else { ifvarl TAN 522 { setvar ANG 157 } 
+else { ifvarl TAN 526 { setvar ANG 158 } 
+else { ifvarl TAN 530 { setvar ANG 159 } 
+else { ifvarl TAN 534 { setvar ANG 160 } 
+else { ifvarl TAN 538 { setvar ANG 161 } 
+else { ifvarl TAN 542 { setvar ANG 162 } 
+else { ifvarl TAN 546 { setvar ANG 163 } 
+else { ifvarl TAN 550 { setvar ANG 164 } 
+else { ifvarl TAN 554 { setvar ANG 165 } 
+else { ifvarl TAN 558 { setvar ANG 166 } 
+else { ifvarl TAN 562 { setvar ANG 167 } 
+else { ifvarl TAN 566 { setvar ANG 168 } 
+else { ifvarl TAN 570 { setvar ANG 169 } 
+else { ifvarl TAN 574 { setvar ANG 170 } 
+else { ifvarl TAN 578 { setvar ANG 171 } 
+else { ifvarl TAN 582 { setvar ANG 172 } 
+else { ifvarl TAN 586 { setvar ANG 173 } 
+else { ifvarl TAN 591 { setvar ANG 174 } 
+else { ifvarl TAN 595 { setvar ANG 175 } 
+else { ifvarl TAN 599 { setvar ANG 176 } 
+else { ifvarl TAN 603 { setvar ANG 177 } 
+else { ifvarl TAN 607 { setvar ANG 178 } 
+else { ifvarl TAN 611 { setvar ANG 179 } 
+else { ifvarl TAN 616 { setvar ANG 180 } 
+else { ifvarl TAN 620 { setvar ANG 181 } 
+else { ifvarl TAN 624 { setvar ANG 182 } 
+else { ifvarl TAN 628 { setvar ANG 183 } 
+else { ifvarl TAN 633 { setvar ANG 184 } 
+else { ifvarl TAN 637 { setvar ANG 185 } 
+else { ifvarl TAN 641 { setvar ANG 186 } 
+else { ifvarl TAN 646 { setvar ANG 187 } 
+else { ifvarl TAN 650 { setvar ANG 188 } 
+else { ifvarl TAN 654 { setvar ANG 189 } 
+else { ifvarl TAN 659 { setvar ANG 190 } 
+else { ifvarl TAN 663 { setvar ANG 191 } 
+else { ifvarl TAN 668 { setvar ANG 192 } 
+else { ifvarl TAN 672 { setvar ANG 193 } 
+else { ifvarl TAN 677 { setvar ANG 194 } 
+else { ifvarl TAN 681 { setvar ANG 195 } 
+else { ifvarl TAN 686 { setvar ANG 196 } 
+else { ifvarl TAN 690 { setvar ANG 197 } 
+else { ifvarl TAN 695 { setvar ANG 198 } 
+else { ifvarl TAN 699 { setvar ANG 199 } 
+else { ifvarl TAN 704 { setvar ANG 200 } 
+else { ifvarl TAN 708 { setvar ANG 201 } 
+else { ifvarl TAN 713 { setvar ANG 202 } 
+else { ifvarl TAN 718 { setvar ANG 203 } 
+else { ifvarl TAN 722 { setvar ANG 204 } 
+else { setvar ANG 205 }
+} } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } 
+} } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } 
+} } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } 
+else { 
+ifvarg TAN 0 { 
+ifvarl TAN 3 { setvar ANG 1 } 
+else { ifvarl TAN 6 { setvar ANG 2 } 
+else { ifvarl TAN 9 { setvar ANG 3 } 
+else { ifvarl TAN 12 { setvar ANG 4 } 
+else { ifvarl TAN 15 { setvar ANG 5 } 
+else { ifvarl TAN 18 { setvar ANG 6 } 
+else { ifvarl TAN 21 { setvar ANG 7 } 
+else { ifvarl TAN 24 { setvar ANG 8 } 
+else { ifvarl TAN 27 { setvar ANG 9 } 
+else { ifvarl TAN 30 { setvar ANG 10 } 
+else { ifvarl TAN 33 { setvar ANG 11 } 
+else { ifvarl TAN 36 { setvar ANG 12 } 
+else { ifvarl TAN 39 { setvar ANG 13 } 
+else { ifvarl TAN 42 { setvar ANG 14 } 
+else { ifvarl TAN 46 { setvar ANG 15 } 
+else { ifvarl TAN 49 { setvar ANG 16 } 
+else { ifvarl TAN 52 { setvar ANG 17 } 
+else { ifvarl TAN 55 { setvar ANG 18 } 
+else { ifvarl TAN 58 { setvar ANG 19 } 
+else { ifvarl TAN 61 { setvar ANG 20 } 
+else { ifvarl TAN 64 { setvar ANG 21 } 
+else { ifvarl TAN 67 { setvar ANG 22 } 
+else { ifvarl TAN 70 { setvar ANG 23 } 
+else { ifvarl TAN 73 { setvar ANG 24 } 
+else { ifvarl TAN 76 { setvar ANG 25 } 
+else { ifvarl TAN 79 { setvar ANG 26 } 
+else { ifvarl TAN 83 { setvar ANG 27 } 
+else { ifvarl TAN 86 { setvar ANG 28 } 
+else { ifvarl TAN 89 { setvar ANG 29 } 
+else { ifvarl TAN 92 { setvar ANG 30 } 
+else { ifvarl TAN 95 { setvar ANG 31 } 
+else { ifvarl TAN 98 { setvar ANG 32 } 
+else { ifvarl TAN 101 { setvar ANG 33 } 
+else { ifvarl TAN 104 { setvar ANG 34 } 
+else { ifvarl TAN 107 { setvar ANG 35 } 
+else { ifvarl TAN 110 { setvar ANG 36 } 
+else { ifvarl TAN 114 { setvar ANG 37 } 
+else { ifvarl TAN 117 { setvar ANG 38 } 
+else { ifvarl TAN 120 { setvar ANG 39 } 
+else { ifvarl TAN 123 { setvar ANG 40 } 
+else { ifvarl TAN 126 { setvar ANG 41 } 
+else { ifvarl TAN 129 { setvar ANG 42 } 
+else { ifvarl TAN 132 { setvar ANG 43 } 
+else { ifvarl TAN 135 { setvar ANG 44 } 
+else { ifvarl TAN 138 { setvar ANG 45 } 
+else { ifvarl TAN 142 { setvar ANG 46 } 
+else { ifvarl TAN 145 { setvar ANG 47 } 
+else { ifvarl TAN 148 { setvar ANG 48 } 
+else { ifvarl TAN 151 { setvar ANG 49 } 
+else { ifvarl TAN 154 { setvar ANG 50 } 
+else { ifvarl TAN 157 { setvar ANG 51 } 
+else { ifvarl TAN 160 { setvar ANG 52 } 
+else { ifvarl TAN 164 { setvar ANG 53 } 
+else { ifvarl TAN 167 { setvar ANG 54 } 
+else { ifvarl TAN 170 { setvar ANG 55 } 
+else { ifvarl TAN 173 { setvar ANG 56 } 
+else { ifvarl TAN 176 { setvar ANG 57 } 
+else { ifvarl TAN 179 { setvar ANG 58 } 
+else { ifvarl TAN 183 { setvar ANG 59 } 
+else { ifvarl TAN 186 { setvar ANG 60 } 
+else { ifvarl TAN 189 { setvar ANG 61 } 
+else { ifvarl TAN 192 { setvar ANG 62 } 
+else { ifvarl TAN 195 { setvar ANG 63 } 
+else { ifvarl TAN 198 { setvar ANG 64 } 
+else { ifvarl TAN 202 { setvar ANG 65 } 
+else { ifvarl TAN 205 { setvar ANG 66 } 
+else { ifvarl TAN 208 { setvar ANG 67 } 
+else { ifvarl TAN 211 { setvar ANG 68 } 
+else { ifvarl TAN 214 { setvar ANG 69 } 
+else { ifvarl TAN 218 { setvar ANG 70 } 
+else { ifvarl TAN 221 { setvar ANG 71 } 
+else { ifvarl TAN 224 { setvar ANG 72 } 
+else { ifvarl TAN 227 { setvar ANG 73 } 
+else { ifvarl TAN 231 { setvar ANG 74 } 
+else { ifvarl TAN 234 { setvar ANG 75 } 
+else { ifvarl TAN 237 { setvar ANG 76 } 
+else { ifvarl TAN 240 { setvar ANG 77 } 
+else { ifvarl TAN 243 { setvar ANG 78 } 
+else { ifvarl TAN 247 { setvar ANG 79 } 
+else { ifvarl TAN 250 { setvar ANG 80 } 
+else { ifvarl TAN 253 { setvar ANG 81 } 
+else { ifvarl TAN 257 { setvar ANG 82 } 
+else { ifvarl TAN 260 { setvar ANG 83 } 
+else { ifvarl TAN 263 { setvar ANG 84 } 
+else { ifvarl TAN 266 { setvar ANG 85 } 
+else { ifvarl TAN 270 { setvar ANG 86 } 
+else { ifvarl TAN 273 { setvar ANG 87 } 
+else { ifvarl TAN 276 { setvar ANG 88 } 
+else { ifvarl TAN 280 { setvar ANG 89 } 
+else { ifvarl TAN 283 { setvar ANG 90 } 
+else { ifvarl TAN 286 { setvar ANG 91 } 
+else { ifvarl TAN 289 { setvar ANG 92 } 
+else { ifvarl TAN 293 { setvar ANG 93 } 
+else { ifvarl TAN 296 { setvar ANG 94 } 
+else { ifvarl TAN 299 { setvar ANG 95 } 
+else { ifvarl TAN 303 { setvar ANG 96 } 
+else { ifvarl TAN 306 { setvar ANG 97 } 
+else { ifvarl TAN 310 { setvar ANG 98 } 
+else { ifvarl TAN 313 { setvar ANG 99 } 
+else { ifvarl TAN 316 { setvar ANG 100 } 
+else { ifvarl TAN 320 { setvar ANG 101 } 
+else { ifvarl TAN 323 { setvar ANG 102 } 
+else { setvar ANG 103 } 
+} } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } 
+} } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } 
+} } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } }
+}
+}
+} 
+} 
+ends
+
+

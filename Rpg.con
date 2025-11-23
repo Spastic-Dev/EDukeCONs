@@ -1,0 +1,31 @@
+
+
+state displayrpg 
+  ifvarg weaponcount 0
+   {
+     ifvarl weaponcount 3
+       {
+         setvar x 164
+         addvarvar x weapon_xoffset
+         subvarvar x looking_angSR1
+         setvar y 176
+         addvarvar y looking_arc
+         subvarvar y gun_pos
+         setvar tilenum RPGGUN
+         addvarvar tilenum weaponcount
+
+         myospal x y tilenum shade orientation pal
+       }
+
+   }
+  setvar x 164
+  addvarvar x weapon_xoffset
+  subvarvar x looking_angSR1
+  setvar y 176
+  addvarvar y looking_arc
+  subvarvar y gun_pos
+  setvar tilenum RPGGUN
+  myospal x y tilenum shade orientation pal
+ends
+
+

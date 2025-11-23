@@ -1,0 +1,174 @@
+
+state displayshotgun
+
+  subvar weapon_xoffset 8
+
+  switch weaponcount
+    case 1
+    case 2
+      setvar x 168
+      addvarvar x weapon_xoffset
+      subvarvar x looking_angSR1
+      
+          setvar y 201
+      addvarvar y looking_arc
+          subvarvar y gun_pos
+
+          setvar tilenum SHOTGUN
+          addvar tilenum 2
+
+          setvar shade -128
+
+      myospal x y tilenum shade orientation pal
+          
+      break
+    case 0
+    case 6
+    case 7
+    case 8
+      setvar x 146
+      addvarvar x weapon_xoffset
+      subvarvar x looking_angSR1
+      
+          setvar y 202
+      addvarvar y looking_arc
+          subvarvar y gun_pos
+
+          setvar tilenum SHOTGUN
+
+      myospal x y tilenum gs orientation pal
+          
+      break
+    case 3
+    case 4
+    case 5
+    case 9
+    case 10
+    case 11
+    case 12
+                ifvarl weaponcount 5
+                {
+                        subvar gun_pos 40
+                        addvar weapon_xoffset 20
+                        
+                        setvar x 178
+                        addvarvar x weapon_xoffset
+                        subvarvar x looking_angSR1
+                        
+                        setvar y 194
+                        addvarvar y looking_arc
+                        subvarvar y gun_pos
+
+                        setvar tilenum SHOTGUN
+                        addvar tilenum 1
+                        setvarvar wp_temp weaponcount
+                        subvar wp_temp 1
+                        divvar wp_temp 2        // >>1
+                        addvarvar tilenum wp_temp
+
+                        setvar shade -128
+
+                        myospal x y tilenum shade orientation pal
+                }
+      setvar x 158
+      addvarvar x weapon_xoffset
+      subvarvar x looking_angSR1
+      
+          setvar y 220
+      addvarvar y looking_arc
+          subvarvar y gun_pos
+
+          setvar tilenum SHOTGUN
+          addvar tilenum 3
+
+      myospal x y tilenum gs orientation pal
+          
+     break
+    case 13
+    case 14
+    case 15
+      setvar x 198      // 166 + 32
+      addvarvar x weapon_xoffset
+      subvarvar x looking_angSR1
+      
+          setvar y 210
+      addvarvar y looking_arc
+          subvarvar y gun_pos
+
+          setvar tilenum SHOTGUN
+          addvar tilenum 4
+
+      myospal x y tilenum gs orientation pal
+     break
+    case 16
+    case 17
+    case 18
+    case 19
+      setvar x 234      // 170 + 64
+      addvarvar x weapon_xoffset
+      subvarvar x looking_angSR1
+      
+          setvar y 196
+      addvarvar y looking_arc
+          subvarvar y gun_pos
+
+          setvar tilenum SHOTGUN
+          addvar tilenum 5
+
+      myospal x y tilenum gs orientation pal
+     break
+    case 20
+    case 21
+    case 22
+    case 23
+      setvar x 240      // 176 + 64
+      addvarvar x weapon_xoffset
+      subvarvar x looking_angSR1
+      
+          setvar y 196
+      addvarvar y looking_arc
+          subvarvar y gun_pos
+
+          setvar tilenum SHOTGUN
+          addvar tilenum 6
+
+      myospal x y tilenum gs orientation pal
+     break
+    case 24
+    case 25
+    case 26
+    case 27
+      setvar x 234      // 170 + 64
+      addvarvar x weapon_xoffset
+      subvarvar x looking_angSR1
+      
+          setvar y 196
+      addvarvar y looking_arc
+          subvarvar y gun_pos
+
+          setvar tilenum SHOTGUN
+          addvar tilenum 5
+
+      myospal x y tilenum gs orientation pal
+     break
+    case 28
+    case 29
+    case 30
+      setvar x 188      // 156 + 32
+      addvarvar x weapon_xoffset
+      subvarvar x looking_angSR1
+      
+          setvar y 206
+      addvarvar y looking_arc
+          subvarvar y gun_pos
+
+          setvar tilenum SHOTGUN
+          addvar tilenum 4
+
+      myospal x y tilenum gs orientation pal
+     break
+
+ endswitch
+
+ends
+

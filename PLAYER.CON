@@ -1,0 +1,185 @@
+/*
+--------------------------------------------------------------------------------
+Duke Nukem 3D Version 1.4
+Original code by Todd Replogle
+(c) 1996 3D Realms Entertainment
+
+Duke Nukem 3D Version 2.00.05
+Modifications and new stuff
+(c) James Ferry, 2000
+
+Notes:
+This file contains the player code.
+--------------------------------------------------------------------------------
+*/
+
+
+// the following shows the per-player-variable bug
+// you need to be in multiplayer
+// use the following command line
+// game.exe /v1 /l1 /q8
+
+gamevar PERPLAYER 0 1  // this should be a per-player-variable
+
+onevent EVENT_INVENTORY  // use the inventory button to change the variable
+ ifvarl PERPLAYER 8 
+  addvar PERPLAYER 1
+ else
+  setvar PERPLAYER 1       // this should ONLY change the current players
+ setvar RETURN 1           // variable, not all players as it is per-player.
+endevent
+
+state COLOUR_CHANGE  // tests the PERPLAYER variable and changes the colour
+ ifvare PERPLAYER 0 spritepal 0
+ ifvare PERPLAYER 1 spritepal 2
+ ifvare PERPLAYER 2 spritepal 3
+ ifvare PERPLAYER 3 spritepal 4
+ ifvare PERPLAYER 4 spritepal 5
+ ifvare PERPLAYER 5 spritepal 6
+ ifvare PERPLAYER 6 spritepal 7
+ ifvare PERPLAYER 7 spritepal 8
+ends
+
+/*
+What this should do
+ 1) a player uses steroids
+ 2) the colour changes
+ 3) the other players are still the same colour that they started at
+
+What it does now
+ 1) a player uses steroids
+ 2) that players colour changes
+*3) everyone elses colour changes aswell
+*/
+
+
+
+
+// normal player code is below
+action PSTAND           0   1   5   1   1
+action PWALK           20   4   5   1  13
+action PDUCKING        86   1   5
+action PCRAWLING       86   3   5   1  20
+action PLYINGDEAD     113   1   1
+action PSWIMMINGGO    375   1   5   1  10
+action PSWIMMING      375   4   5   1  13
+action PSWIMMINGWAIT  395   1   5   1  13
+action PTREDWATER     395   2   5   1  17
+
+state check_pstandard
+ ifp pwalking prunning action PWALK
+ else ifp pducking action PDUCKING
+ends
+
+gamevar P_COUNT 0 1   // this is our new counter
+
+actor APLAYER MAXPLAYERHEALTH PSTAND 0 0
+ state COLOUR_CHANGE  // call to the above statement
+ ifvare RC_ON 1       // is the RC_TOY on
+ {
+  addvar P_COUNT 1
+  tip
+  ifhitspace { setvar RC_ON 0 quote 135 }
+  else ifvarg P_COUNT 180 { setvar P_COUNT 60 quote 140 }
+  else ifvarg P_COUNT 120 quote 141
+  else ifvarg P_COUNT 60 quote 140
+ }
+ else setvar P_COUNT 0
+ ifp pwalkingback quote 131
+ ifp prunning     quote 132
+ ifp prunningback quote 133
+ ifaction 0 action PSTAND
+ ifdead
+ {
+  fall
+  quote 13
+  ifhitspace
+  {
+   action PSTAND
+   resetplayer
+  }
+  break
+ }
+ ifsquished
+ {
+  strength -1
+  break
+ }
+ ifhitweapon
+ {
+  ifdead action PLYINGDEAD
+  break
+ }
+ ifinwater
+ {
+  ifaction PTREDWATER
+  {
+   ifp pwalking prunning action PSWIMMINGGO
+  }
+  else ifp pstanding action PTREDWATER
+  else
+  {
+   ifaction PSWIMMING
+   {
+    ifactioncount 4 action PSWIMMINGWAIT
+   }
+   else ifaction PSWIMMINGWAIT
+   {
+    ifactioncount 2 action PSWIMMINGGO
+   }
+   else ifaction PSWIMMINGGO
+   {
+    ifactioncount 2 action PSWIMMING
+   }
+   else action PTREDWATER
+  }
+  break
+ }
+ else ifp pjetpack break
+ else
+ {
+  ifaction PTREDWATER
+   action PSTAND
+  ifaction PSWIMMING
+   action PSTAND
+  ifaction PSWIMMINGWAIT
+   action PSTAND
+  ifaction PSWIMMINGGO
+   action PSTAND
+ }
+ ifaction PDUCKING
+ {
+  ifgapzl 48
+  {
+   ifp pwalking prunning action PCRAWLING
+  }
+  else ifp pducking
+  {
+   ifp pwalking prunning action PCRAWLING
+  }
+  else ifp pstanding action PSTAND
+  else state check_pstandard
+ }
+ else ifaction PCRAWLING
+ {
+  ifgapzl 48
+  {
+   ifp pstanding action PCRAWLING
+  }
+  else ifp pducking
+  {
+   ifp pstanding action PDUCKING
+  }
+  else ifp pstanding action PSTAND
+  else state check_pstandard
+ }
+ else ifgapzl 48 action PDUCKING
+ else ifaction PSTAND state check_pstandard
+ else ifaction PWALK
+ {
+  ifp pstanding
+   action PSTAND
+  else ifp pducking
+   action PDUCKING
+ }
+enda

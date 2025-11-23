@@ -1,0 +1,56 @@
+/*
+--------------------------------------------------------------------------------
+Duke Nukem 3D Version 1.4
+Original code by Todd Replogle
+(c) 1996 3D Realms Entertainment
+
+Duke Nukem 3D Version 2.00.05
+Modifications and new stuff
+(c) James Ferry, 2000
+
+Notes:
+Events (trapping).  These are only the RC_TOYs controls.
+--------------------------------------------------------------------------------
+*/
+
+onevent EVENT_LOOKLEFT  // when the player hits look left
+ ifvare RC_ON 1         // is the RC_TOY on
+ {
+  setvar RC_ROT -24     // make it turn -24 clicks (the angle)
+  setvar RETURN 1       // we also need to stop the player from looking around
+ }
+ else setvar RETURN 0
+endevent
+
+onevent EVENT_LOOKRIGHT // when the player hits look right
+ ifvare RC_ON 1         // is the RC_TOY on
+ {
+  setvar RC_ROT 24      // make it turn +24 clicks (the angle)
+  setvar RETURN 1
+ }
+ else setvar RETURN 0
+endevent
+
+onevent EVENT_LOOKUP    // when the player looks up
+ ifvare RC_ON 1         // is the RC_TOY on
+ {
+  ifrnd 128              //    (this line just slows the reaction time down a bit)
+  ifvarl RC_SPEED 10    // and when it isn't at maximum speed
+   addvar RC_SPEED 1    // make it go faster
+  setvar RETURN 1       //    (stop the player from looking up)
+  setvar RC_ACCEL 1     //    (a flag we use to tell the program that the key is being pressed)
+ }
+ else setvar RETURN 0
+endevent
+
+onevent EVENT_LOOKDOWN  // when the player looks up
+ ifvare RC_ON 1         // is the RC_TOY on
+ {
+  ifrnd 128
+  ifvarg RC_SPEED -10   // and when it isn't at maximum reverse speed
+   addvar RC_SPEED -1   // make it go faster in the reverse direction
+  setvar RETURN 1
+  setvar RC_ACCEL 1
+ }
+ else setvar RETURN 0
+endevent

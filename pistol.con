@@ -1,0 +1,185 @@
+state displaypistol
+
+ ifvarl weaponcount 5
+ {
+    setvar x 183 // 195-12
+    addvarvar x weapon_xoffset
+    ifvare weaponcount 3
+    {
+        subvar x 3
+    }
+    subvarvar x looking_angSR1
+
+    setvar y 244
+    addvarvar y looking_arc
+    subvarvar y gun_pos
+    
+    setvar tilenum FIRSTGUN
+    switch weaponcount
+        case 1
+            addvar tilenum 1
+            break
+        case 2
+            addvar tilenum 2
+            break
+    endswitch
+            
+    setvar orientation 2
+    myospal x y tilenum shade orientation pal
+    
+ }
+ else
+ {
+    ifvarl weaponcount 10
+    {
+        setvar x 194
+        subvarvar x looking_angSR1
+        
+        setvar y 230
+        addvarvar y looking_arc
+        subvarvar y gun_pos
+        
+        setvar tilenum FIRSTGUN
+        addvar tilenum 4
+
+        myospal x y tilenum shade orientation pal
+        
+    }
+    else ifvarl weaponcount 15
+    {
+        setvar x 244
+        setvarvar wp_temp weaponcount
+        mulvarvar wp_temp wp_temp // <<1
+        mulvarvar wp_temp wp_temp // << 2
+        mulvarvar wp_temp wp_temp // << 3
+        subvarvar x wp_temp
+        subvarvar x looking_angSR1
+        
+        setvar y 130
+        addvarvar y looking_arc
+        mulvarvar wp_temp wp_temp // << 4
+        addvarvar y wp_temp
+        subvarvar y gun_pos
+        
+        setvar tilenum FIRSTGUN
+        addvar tilenum 6
+
+        myospal x y tilenum shade orientation pal
+// ///////      
+        setvar x 224
+        subvarvar x looking_angSR1
+        
+        setvar y 220
+        addvarvar y looking_arc
+        subvarvar y gun_pos
+        
+        setvar tilenum FIRSTGUN
+        addvar tilenum 5
+
+        myospal x y tilenum shade orientation pal
+        
+    }
+    else ifvarl weaponcount 20
+    {
+        setvar x 124
+        setvarvar wp_temp weaponcount
+        mulvarvar wp_temp wp_temp // <<1
+        addvarvar x wp_temp
+        subvarvar x looking_angSR1
+        
+        setvar y 430
+        addvarvar y looking_arc
+        mulvarvar wp_temp wp_temp // << 2
+        mulvarvar wp_temp wp_temp // << 3
+        subvarvar y wp_temp
+        subvarvar y gun_pos
+        
+        setvar tilenum FIRSTGUN
+        addvar tilenum 6
+
+        myospal x y tilenum shade orientation pal
+// ///////      
+        setvar x 224
+        subvarvar x looking_angSR1
+        
+        setvar y 220
+        addvarvar y looking_arc
+        subvarvar y gun_pos
+        
+        setvar tilenum FIRSTGUN
+        addvar tilenum 5
+
+        myospal x y tilenum shade orientation pal
+        
+    }
+    else ifvarl weaponcount 23
+    {
+        setvar x 184
+        subvarvar x looking_angSR1
+        
+        setvar y 235
+        addvarvar y looking_arc
+        subvarvar y gun_pos
+        
+        setvar tilenum FIRSTGUN
+        addvar tilenum 8
+
+        myospal x y tilenum shade orientation pal
+// ///////      
+        setvar x 224
+        subvarvar x looking_angSR1
+        
+        setvar y 210
+        addvarvar y looking_arc
+        subvarvar y gun_pos
+        
+        setvar tilenum FIRSTGUN
+        addvar tilenum 5
+
+        myospal x y tilenum shade orientation pal
+        
+    }
+    else ifvarl weaponcount 25
+    {
+        setvar x 164
+        subvarvar x looking_angSR1
+        
+        setvar y 245
+        addvarvar y looking_arc
+        subvarvar y gun_pos
+        
+        setvar tilenum FIRSTGUN
+        addvar tilenum 8
+
+        myospal x y tilenum shade orientation pal
+// ///////      
+        setvar x 224
+        subvarvar x looking_angSR1
+        
+        setvar y 220
+        addvarvar y looking_arc
+        subvarvar y gun_pos
+        
+        setvar tilenum FIRSTGUN
+        addvar tilenum 5
+
+        myospal x y tilenum shade orientation pal
+    }
+    else ifvarl weaponcount 27
+    {
+        setvar x 194
+        subvarvar x looking_angSR1
+        
+        setvar y 235
+        addvarvar y looking_arc
+        subvarvar y gun_pos
+        
+        setvar tilenum FIRSTGUN
+        addvar tilenum 5
+
+        myospal x y tilenum shade orientation pal
+    }
+ }
+
+
+ends

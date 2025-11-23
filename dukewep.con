@@ -1,0 +1,1289 @@
+// duke weapons
+
+// Copyright (C) 2001, Matt Saettler. All Rights Reserved.
+
+// mapvoxel RPGSPRITE de.kvx
+
+gamevar wp_temp 0 0 
+gamevar temp 0 0
+gamevar x 0 0
+gamevar y 0 0
+gamevar tilenum 0 0
+gamevar orientation 0 0
+gamevar pal 0 0
+gamevar shade 0 0
+
+// ---------------------------------------------------------------------------------------------------->>
+// Some Weapons by Manson ( manson@games.dk ) for Matt Saettler
+// ---------------------------------------------------------------------------------------------------->>
+
+state displayshrinker
+ addvar weapon_xoffset 28
+ addvar looking_arc 18
+ ifvare weaponcount 0
+  {
+   setvar x 184 
+   getplayer[THISACTOR].look_ang temp 
+   divvar temp 2 
+   subvarvar x temp
+   addvarvar x weapon_xoffset 
+   setvar y 240 
+   addvarvar y looking_arc 
+   subvarvar y gun_pos 
+   setvar tilenum SHRINKER 
+   addvar tilenum 2 
+   getplayer[THISACTOR].random_club_frame] gs
+   sin gs gs
+   divvar gs 1024 // 2^10
+   addvar gs 16
+   setvar pal 0 
+   myospal x y tilenum gs orientation pal
+   setvar x 188 
+   getplayer[THISACTOR].look_ang temp 
+   divvar temp 2 
+   subvarvar x temp
+   addvarvar x weapon_xoffset 
+   setvar tilenum SHRINKER
+   setvar pal 0
+   setvar gs -16
+   myospal x y tilenum gs orientation pal
+   setvar pal 0
+  }
+ else 
+  {
+   setvar x 184 
+   getplayer[THISACTOR].look_ang temp 
+   divvar temp 2 
+   subvarvar x temp
+   addvarvar x weapon_xoffset 
+   setvar y 240 
+   addvarvar y looking_arc 
+   subvarvar y gun_pos 
+   setvar tilenum SHRINKER 
+   addvar tilenum 3 
+   displayrand temp 
+   andvar temp 3 
+   addvarvar tilenum temp
+   setvar gs -32
+   setvar pal 0 
+   myospal x y tilenum gs orientation pal
+
+   setvar x 188 
+   getplayer[THISACTOR].look_ang temp 
+   divvar temp 2 
+   subvarvar x temp
+   addvarvar x weapon_xoffset 
+   setvar tilenum SHRINKER
+   addvar tilenum 1
+   setvar pal 0
+   setvar gs -16
+   myospal x y tilenum gs orientation pal
+   setvar pal 0
+  }
+ends
+
+state displaypipe
+  switch weaponcount
+   case 0
+      setvar temp 255
+      setvar x 215
+      addvarvar x weapon_xoffset
+      subvarvar x looking_angSR1
+      setvarvar y temp
+      addvarvar y looking_arc
+      subvarvar y gun_pos
+      setvar tilenum HANDTHROW
+      getactor[THISACTOR].shade shade
+      getactor[THISACTOR].pal pal
+      myospal x y tilenum shade orientation pal
+   break
+   case 1 
+   case 2 
+   case 3 
+   case 4 
+   case 5 
+   case 6 
+      setvar x 215
+      addvarvar x weapon_xoffset
+      subvarvar x looking_angSR1
+      setvarvar y temp
+      addvarvar y looking_arc
+      subvarvar y gun_pos
+      setvar tilenum HANDTHROW
+      getactor[THISACTOR].shade shade
+      getactor[THISACTOR].pal pal
+      myospal x y tilenum shade orientation pal
+      addvar temp 3
+   break
+   case 7 
+   case 8 
+   case 9 
+   case 10
+   case 11
+   case 12
+   case 13
+      setvar x 200
+      addvarvar x weapon_xoffset
+      subvarvar x looking_angSR1
+      setvarvar y temp
+      addvarvar y looking_arc
+      subvarvar y gun_pos
+      setvar tilenum HANDTHROW
+      addvar tilenum 1
+      getactor[THISACTOR].shade shade
+      getactor[THISACTOR].pal pal
+      myospal x y tilenum shade orientation pal
+      addvar temp -9
+   break
+   case 14
+      setvar x 200
+      setvar temp 240
+      addvarvar x weapon_xoffset
+      subvarvar x looking_angSR1
+      setvarvar y temp
+      addvarvar y looking_arc
+      subvarvar y gun_pos
+      setvar tilenum HANDTHROW
+      addvar tilenum 2
+      getactor[THISACTOR].shade shade
+      getactor[THISACTOR].pal pal
+      myospal x y tilenum shade orientation pal
+      addvar temp 5
+   break
+   case 15
+   case 16
+   case 17
+   case 18
+   case 19
+      setvar x 200
+      addvarvar x weapon_xoffset
+      subvarvar x looking_angSR1
+      setvarvar y temp
+      addvarvar y looking_arc
+      subvarvar y gun_pos
+      setvar tilenum HANDTHROW
+      addvar tilenum 2
+      getactor[THISACTOR].shade shade
+      getactor[THISACTOR].pal pal
+      myospal x y tilenum shade orientation pal
+      addvar temp 5
+   break
+  endswitch
+ends
+
+state displayrpg 
+
+  setvarvar wp_temp weaponcount
+  setvarvar wp_temp weaponcount
+  mulvar wp_temp 128      // 2^7
+  sin wp_temp wp_temp
+  divvar wp_temp 2048  // 2^11
+  addvarvar weapon_xoffset wp_temp
+  subvarvar gun_pos wp_temp
+
+  ifvarg weaponcount 0
+   {
+     ifvarl weaponcount 3
+       {
+         setvar orientation 1
+         setvar x 164
+         addvarvar x weapon_xoffset
+         subvarvar x looking_angSR1
+         setvar y 176
+         addvarvar y looking_arc
+         subvarvar y gun_pos
+         setvar tilenum RPGGUN
+         addvarvar tilenum weaponcount
+
+         myospal x y tilenum shade orientation pal
+       }
+
+   }
+  setvar orientation 0
+  setvar x 164
+  addvarvar x weapon_xoffset
+  subvarvar x looking_angSR1
+  setvar y 176
+  addvarvar y looking_arc
+  subvarvar y gun_pos
+  setvar tilenum RPGGUN
+  myospal x y tilenum shade orientation pal
+ends
+
+state displaypipe
+  switch weaponcount
+   case 0
+      setvar temp 255
+      setvar x 215
+      addvarvar x weapon_xoffset
+      subvarvar x looking_angSR1
+      setvarvar y temp
+      addvarvar y looking_arc
+      subvarvar y gun_pos
+      setvar tilenum HANDTHROW
+      getactor[THISACTOR].shade shade
+      getactor[THISACTOR].pal pal
+      myospal x y tilenum shade orientation pal
+   break
+   case 1 
+   case 2 
+   case 3 
+   case 4 
+   case 5 
+   case 6 
+      setvar x 215
+      addvarvar x weapon_xoffset
+      subvarvar x looking_angSR1
+      setvarvar y temp
+      addvarvar y looking_arc
+      subvarvar y gun_pos
+      setvar tilenum HANDTHROW
+      getactor[THISACTOR].shade shade
+      getactor[THISACTOR].pal pal
+      myospal x y tilenum shade orientation pal
+      addvar temp 3
+   break
+   case 7 
+   case 8 
+   case 9 
+   case 10
+   case 11
+   case 12
+   case 13
+      setvar x 200
+      addvarvar x weapon_xoffset
+      subvarvar x looking_angSR1
+      setvarvar y temp
+      addvarvar y looking_arc
+      subvarvar y gun_pos
+      setvar tilenum HANDTHROW
+      addvar tilenum 1
+      getactor[THISACTOR].shade shade
+      getactor[THISACTOR].pal pal
+      myospal x y tilenum shade orientation pal
+      addvar temp -9
+   break
+   case 14
+      setvar x 200
+      setvar temp 240
+      addvarvar x weapon_xoffset
+      subvarvar x looking_angSR1
+      setvarvar y temp
+      addvarvar y looking_arc
+      subvarvar y gun_pos
+      setvar tilenum HANDTHROW
+      addvar tilenum 2
+      getactor[THISACTOR].shade shade
+      getactor[THISACTOR].pal pal
+      myospal x y tilenum shade orientation pal
+      addvar temp 5
+   break
+   case 15
+   case 16
+   case 17
+   case 18
+   case 19
+      setvar x 200
+      addvarvar x weapon_xoffset
+      subvarvar x looking_angSR1
+      setvarvar y temp
+      addvarvar y looking_arc
+      subvarvar y gun_pos
+      setvar tilenum HANDTHROW
+      addvar tilenum 2
+      getactor[THISACTOR].shade shade
+      getactor[THISACTOR].pal pal
+      myospal x y tilenum shade orientation pal
+      addvar temp 5
+   break
+  endswitch
+ends
+
+state displaykick
+
+  subvar weapon_xoffset 8
+
+  switch weaponcount
+    case 0
+
+      setvar y 300
+      setvar tilenum KNEE
+      
+      getactor[THISACTOR].shade shade
+      myospal x y tilenum shade orientation pal
+    break
+
+    case 1
+      setvar x 230
+      addvarvar x weapon_xoffset
+      subvarvar x looking_angSR1
+      setvar y 278
+      addvarvar y looking_arc
+      subvarvar y gun_pos
+      setvar tilenum KNEE
+      getactor[THISACTOR].shade shade
+      getactor[THISACTOR].pal pal
+      myospal x y tilenum shade orientation pal
+    break
+
+    case 2
+      setvar x 225
+      addvarvar x weapon_xoffset
+      subvarvar x looking_angSR1
+      setvar y 275
+      addvarvar y looking_arc
+      subvarvar y gun_pos
+      getactor[THISACTOR].shade shade
+      getactor[THISACTOR].pal pal
+      myospal x y tilenum shade orientation pal
+    break
+
+    case 3
+      setvar x 220
+      addvarvar x weapon_xoffset
+      subvarvar x looking_angSR1
+      setvar y 272
+      addvarvar y looking_arc
+      subvarvar y gun_pos
+      getactor[THISACTOR].shade shade
+      getactor[THISACTOR].pal pal
+      myospal x y tilenum shade orientation pal
+    break
+
+    case 4
+      setvar x 215
+      addvarvar x weapon_xoffset
+      subvarvar x looking_angSR1
+      setvar y 269
+      addvarvar y looking_arc
+      subvarvar y gun_pos
+      getactor[THISACTOR].shade shade
+      getactor[THISACTOR].pal pal
+      myospal x y tilenum shade orientation pal
+    break
+
+    case 5
+      setvar x 160
+      addvarvar x weapon_xoffset
+      subvarvar x looking_angSR1
+      setvar y 220
+      addvarvar y looking_arc
+      subvarvar y gun_pos
+      getactor[THISACTOR].shade shade
+      setvar tilenum KNEE
+      addvar tilenum 1
+      getactor[THISACTOR].pal pal
+      myospal x y tilenum shade orientation pal
+    break
+
+    case 6
+      setvar x 160
+      addvarvar x weapon_xoffset
+      subvarvar x looking_angSR1
+      setvar y 220
+      addvarvar y looking_arc
+      subvarvar y gun_pos
+      getactor[THISACTOR].shade shade
+      setvar tilenum KNEE
+      addvar tilenum 1
+      getactor[THISACTOR].pal pal
+      myospal x y tilenum shade orientation pal
+    break
+
+    case 7
+      setvar x 158
+      addvarvar x weapon_xoffset
+      subvarvar x looking_angSR1
+      setvar y 220
+      addvarvar y looking_arc
+      subvarvar y gun_pos
+      getactor[THISACTOR].shade shade
+      setvar tilenum KNEE
+      addvar tilenum 1
+      getactor[THISACTOR].pal pal
+      myospal x y tilenum shade orientation pal
+    break
+
+    case 8
+      setvar x 158
+      addvarvar x weapon_xoffset
+      subvarvar x looking_angSR1
+      setvar y 220
+      addvarvar y looking_arc
+      subvarvar y gun_pos
+      getactor[THISACTOR].shade shade
+      setvar tilenum KNEE
+      addvar tilenum 1
+      getactor[THISACTOR].pal pal
+      myospal x y tilenum shade orientation pal
+    break
+
+    case 9
+      setvar x 158
+      addvarvar x weapon_xoffset
+      subvarvar x looking_angSR1
+      setvar y 220
+      addvarvar y looking_arc
+      subvarvar y gun_pos
+      getactor[THISACTOR].shade shade
+      setvar tilenum KNEE
+      addvar tilenum 1
+      getactor[THISACTOR].pal pal
+      myospal x y tilenum shade orientation pal
+    break
+
+ endswitch
+
+ends
+
+state displaydevistator
+ ifvarg weaponcount 0 
+ {
+ getplayer[THISACTOR].hbomb_hold_delay wp_temp
+ ifvare wp_temp 0
+ {
+  setvar x 268
+  switch weaponcount
+   case 1
+   case 7
+     setvar temp 0
+     break
+   case 2
+   case 6
+     setvar temp 2    // 4
+     break
+   case 3
+   case 5
+     setvar temp 6    // 12
+     break
+   case 4
+     setvar temp 12   // 24
+     break
+  endswitch
+  addvarvar x weapon_xoffset
+  addvarvar x temp
+  getplayer[THISACTOR].look_ang temp 
+  divvar temp 2
+  subvarvar x temp
+  setvar y 238
+  addvarvar y looking_arc
+  subvarvar y gun_pos
+  switch weaponcount
+   case 1
+   case 7
+     setvar temp 0
+     break
+   case 2
+   case 6
+     setvar temp  4
+     break
+   case 3
+   case 5
+     setvar temp  12
+     break
+   case 4
+     setvar temp 24
+     break
+  endswitch
+  addvarvar y temp
+  setvar tilenum DEVISTATOR
+  addvar tilenum 1
+  setvar gs -32
+  myospal x y tilenum gs orientation pal
+  setvar x 30
+  addvarvar x weapon_xoffset
+  getplayer[THISACTOR].look_ang temp 
+  divvar temp 2
+  subvarvar x temp
+  setvar y 240
+  addvarvar y looking_arc
+  subvarvar y gun_pos
+  setvar tilenum DEVISTATOR
+  setvar orientation 4
+  myospal x y tilenum gs orientation pal
+  setvar orientation 0
+  }
+  else
+  {
+  setvar x 30
+  switch weaponcount
+   case 1
+   case 7
+     setvar temp 0
+     break
+   case 2
+   case 6
+     setvar temp 2    // 4
+     break
+   case 3
+   case 5
+     setvar temp 6    // 12
+     break
+   case 4
+     setvar temp 12   // 24
+     break
+  endswitch
+  addvarvar x weapon_xoffset
+  subvarvar x temp
+  getplayer[THISACTOR].look_ang temp 
+  divvar temp 2
+  subvarvar x temp
+  setvar y 240
+  addvarvar y looking_arc
+  subvarvar y gun_pos
+  switch weaponcount
+   case 1
+   case 7
+     setvar temp 0
+     break
+   case 2
+   case 6
+     setvar temp  4
+     break
+   case 3
+   case 5
+     setvar temp  12
+     break
+   case 4
+     setvar temp 24
+     break
+  endswitch
+  addvarvar y temp
+  setvar tilenum DEVISTATOR
+  addvar tilenum 1
+  setvar gs -32
+  setvar orientation 4
+  myospal x y tilenum gs orientation pal
+  setvar orientation 0
+  setvar x 268
+  addvarvar x weapon_xoffset
+  getplayer[THISACTOR].look_ang temp 
+  divvar temp 2
+  subvarvar x temp
+  setvar y 238
+  addvarvar y looking_arc
+  subvarvar y gun_pos
+  setvar tilenum DEVISTATOR
+  setvar orientation 0
+  myospal x y tilenum gs orientation pal
+  }
+
+ }
+ else
+ {
+  setvar tilenum DEVISTATOR
+  setvar x 268
+  addvarvar x weapon_xoffset
+  getplayer[THISACTOR].look_ang temp 
+  divvar temp 2
+  subvarvar x temp
+  setvar y 238
+  addvarvar y looking_arc
+  subvarvar y gun_pos
+  myospal x y tilenum gs orientation pal
+  setvar x 30
+  addvarvar x weapon_xoffset
+  getplayer[THISACTOR].look_ang temp 
+  divvar temp 2
+  subvarvar x temp
+  setvar y 240
+  addvarvar y looking_arc
+  subvarvar y gun_pos
+  setvar orientation 4
+  myospal x y tilenum gs orientation pal
+  setvar orientation 0
+ }
+
+ends
+
+state displayexpander 
+ addvar weapon_xoffset 28
+ addvar looking_arc 18
+ ifvare weaponcount 0
+  {
+   setvar x 184 
+   getplayer[THISACTOR].look_ang temp 
+   divvar temp 2 
+   subvarvar x temp
+   addvarvar x weapon_xoffset 
+   setvar y 240 
+   addvarvar y looking_arc 
+   subvarvar y gun_pos 
+   setvar tilenum SHRINKER 
+   addvar tilenum 2 
+   getplayer[THISACTOR].random_club_frame] gs
+   sin gs gs
+   divvar gs 1024 // 2^10
+   addvar gs 16
+   setvar pal 2 
+   myospal x y tilenum gs orientation pal
+   setvar x 188 
+   getplayer[THISACTOR].look_ang temp 
+   divvar temp 2 
+   subvarvar x temp
+   addvarvar x weapon_xoffset 
+   setvar tilenum SHRINKER
+   subvar tilenum 2
+   setvar pal 0
+   setvar gs -16
+   myospal x y tilenum gs orientation pal
+   setvar pal 0
+  }
+ else 
+  {
+   setvar x 184 
+   getplayer[THISACTOR].look_ang temp 
+   divvar temp 2 
+   subvarvar x temp
+   addvarvar x weapon_xoffset 
+   setvar y 240 
+   addvarvar y looking_arc 
+   subvarvar y gun_pos 
+   setvar tilenum SHRINKER 
+   addvar tilenum 3 
+   displayrand temp 
+   andvar temp 3 
+   addvarvar tilenum temp
+   setvar gs -32
+   setvar pal 2 
+   myospal x y tilenum gs orientation pal
+
+   setvar x 188 
+   getplayer[THISACTOR].look_ang temp 
+   divvar temp 2 
+   subvarvar x temp
+   addvarvar x weapon_xoffset 
+   setvar tilenum SHRINKER
+   subvar tilenum 1
+   setvar pal 0
+   setvar gs -16
+   myospal x y tilenum gs orientation pal
+   setvar pal 0
+  }
+ends 
+
+state displaytripbomb
+ addvar weapon_xoffset 8
+ subvar gun_pos 10
+ ifvarg weaponcount 6
+ {
+  divvar weaponcount 8
+  addvarvar looking_arc weaponcount
+ }
+ else
+ {
+  ifvarl weaponcount 4
+   {
+    setvar x 142
+    addvarvar x weapon_xoffset
+    getplayer[THISACTOR].look_ang temp
+    divvar temp 2
+    subvarvar x temp
+    setvar y 234
+    addvarvar y looking_arc
+    subvarvar y gun_pos
+    setvar tilenum HANDHOLDINGLASER
+    addvar tilenum 3
+    myospal x y tilenum gs orientation pal
+    subvar x 12
+    addvar y 15
+    setvar tilenum HANDHOLDINGLASER
+    setvarvar temp weaponcount
+    divvar temp 2
+    addvarvar tilenum temp
+    myospal x y tilenum gs orientation pal
+    addvar x 22
+    setvar orientation 4
+    myospal x y tilenum gs orientation pal
+    setvar orientation 0
+   }
+ }
+ends
+
+
+state firepistol
+//                if( p->ammo_amount[PISTOL_WEAPON] > 0 )
+//                {
+//                    p->ammo_amount[PISTOL_WEAPON]--;
+//                    (*kb) = 1;
+//                }
+
+ getplayer[THISACTOR].ammo_amount currentweapon wp_temp
+ ifvarg wp_temp 0
+ {
+	subvar wp_temp 1
+	setplayer[THISACTOR].ammo_amount currentweapon wp_temp
+	setvar weaponcount 1
+ }
+ends
+
+state fireweapon
+//         if( p->ammo_amount[CHAINGUN_WEAPON] > 0 ) // && p->random_club_frame == 0)
+//                    (*kb)=1;
+
+// NOTE: no ammo decrement...
+
+ getplayer[THISACTOR].ammo_amount currentweapon wp_temp
+ ifvarg wp_temp 0
+ {
+	setvar weaponcount 1
+ }
+
+ends
+
+state displayfreezer
+
+ ifvarg weaponcount 0 
+ { 
+  
+  
+//  setvar gun_pos 5
+  setvar x 210
+  addvarvar x weapon_xoffset
+  getplayer[THISACTOR].look_ang temp
+  divvar temp 2
+  subvarvar x temp
+  setvar y 271
+  addvarvar y looking_arc
+  subvarvar y gun_pos
+  setvar tilenum FREEZE
+  addvar tilenum 2
+  setvar gs -32
+  myospal x y tilenum gs orientation pal
+
+  
+  subvar y 31
+  subvar x 3 
+  setvarvar wp_temp weaponcount // ex, 33
+  divvar wp_temp 6 // 33/6= 5
+  mulvar wp_temp 6 // 5 * 6 = 30
+  setvarvar temp weaponcount 
+  subvarvar temp wp_temp // 30 - 33 = 3
+
+  switch temp
+  default
+  addlogvar temp // this is an error.... we should not have an unexpected value
+  break
+  case 0
+  case 1
+  setvar wp_temp 1
+  break
+  case 2
+  case 3
+  setvar wp_temp 2
+  break
+  case 4
+  case 5
+  setvar wp_temp 3
+  break
+  endswitch
+  addvarvar tilenum wp_temp
+  myospal x y tilenum gs orientation pal
+  
+//  wp_temp
+ } 
+ else
+ {
+  setvar x 210
+  addvarvar x weapon_xoffset
+  getplayer[THISACTOR].look_ang temp
+  divvar temp 2
+  subvarvar x temp
+  setvar y 261
+  addvarvar y looking_arc
+  subvarvar y gun_pos
+  setvar tilenum FREEZE
+  setvar gs 0
+  myospal x y tilenum gs orientation pal
+ }
+ends
+
+// ---------------------------------------------------------------------------------------------------->>
+// Weapons by Matt
+// ---------------------------------------------------------------------------------------------------->>
+
+state displaypistol
+
+ ifvarl weaponcount 5
+ {
+    setvar x 183 // 195-12
+    addvarvar x weapon_xoffset
+    ifvare weaponcount 3
+    {
+        subvar x 3
+    }
+    subvarvar x looking_angSR1
+
+    setvar y 244
+    addvarvar y looking_arc
+    subvarvar y gun_pos
+    
+    setvar tilenum FIRSTGUN
+    switch weaponcount
+        case 1
+            addvar tilenum 1
+            break
+        case 2
+            addvar tilenum 2
+            break
+    endswitch
+            
+    setvar orientation 2
+    myospal x y tilenum shade orientation pal
+    
+ }
+ else
+ {
+    ifvarl weaponcount 10
+    {
+        setvar x 194
+        subvarvar x looking_angSR1
+        
+        setvar y 230
+        addvarvar y looking_arc
+        subvarvar y gun_pos
+        
+        setvar tilenum FIRSTGUN
+        addvar tilenum 4
+
+        myospal x y tilenum shade orientation pal
+        
+    }
+    else ifvarl weaponcount 15
+    {
+        setvar x 244
+        setvarvar wp_temp weaponcount
+        mulvar wp_temp 2 // <<1
+        mulvar wp_temp 4 // << 2
+        mulvar wp_temp 8 // << 3
+        subvarvar x wp_temp
+        subvarvar x looking_angSR1
+        
+        setvar y 130
+        addvarvar y looking_arc
+        mulvarvar wp_temp wp_temp // << 4
+        addvarvar y wp_temp
+        subvarvar y gun_pos
+        
+        setvar tilenum FIRSTGUN
+        addvar tilenum 6
+
+        myospal x y tilenum shade orientation pal
+// ///////      
+        setvar x 224
+        subvarvar x looking_angSR1
+        
+        setvar y 220
+        addvarvar y looking_arc
+        subvarvar y gun_pos
+        
+        setvar tilenum FIRSTGUN
+        addvar tilenum 5
+
+        myospal x y tilenum shade orientation pal
+        
+    }
+    else ifvarl weaponcount 20
+    {
+        setvar x 124
+        setvarvar wp_temp weaponcount
+        mulvarvar wp_temp wp_temp // <<1
+        addvarvar x wp_temp
+        subvarvar x looking_angSR1
+        
+        setvar y 430
+        addvarvar y looking_arc
+        mulvarvar wp_temp wp_temp // << 2
+        mulvarvar wp_temp wp_temp // << 3
+        subvarvar y wp_temp
+        subvarvar y gun_pos
+        
+        setvar tilenum FIRSTGUN
+        addvar tilenum 6
+
+        myospal x y tilenum shade orientation pal
+// ///////      
+        setvar x 224
+        subvarvar x looking_angSR1
+        
+        setvar y 220
+        addvarvar y looking_arc
+        subvarvar y gun_pos
+        
+        setvar tilenum FIRSTGUN
+        addvar tilenum 5
+
+        myospal x y tilenum shade orientation pal
+        
+    }
+    else ifvarl weaponcount 23
+    {
+        setvar x 184
+        subvarvar x looking_angSR1
+        
+        setvar y 235
+        addvarvar y looking_arc
+        subvarvar y gun_pos
+        
+        setvar tilenum FIRSTGUN
+        addvar tilenum 8
+
+        myospal x y tilenum shade orientation pal
+// ///////      
+        setvar x 224
+        subvarvar x looking_angSR1
+        
+        setvar y 210
+        addvarvar y looking_arc
+        subvarvar y gun_pos
+        
+        setvar tilenum FIRSTGUN
+        addvar tilenum 5
+
+        myospal x y tilenum shade orientation pal
+        
+    }
+    else ifvarl weaponcount 25
+    {
+        setvar x 164
+        subvarvar x looking_angSR1
+        
+        setvar y 245
+        addvarvar y looking_arc
+        subvarvar y gun_pos
+        
+        setvar tilenum FIRSTGUN
+        addvar tilenum 8
+
+        myospal x y tilenum shade orientation pal
+// ///////      
+        setvar x 224
+        subvarvar x looking_angSR1
+        
+        setvar y 220
+        addvarvar y looking_arc
+        subvarvar y gun_pos
+        
+        setvar tilenum FIRSTGUN
+        addvar tilenum 5
+
+        myospal x y tilenum shade orientation pal
+    }
+    else ifvarl weaponcount 27
+    {
+        setvar x 194
+        subvarvar x looking_angSR1
+        
+        setvar y 235
+        addvarvar y looking_arc
+        subvarvar y gun_pos
+        
+        setvar tilenum FIRSTGUN
+        addvar tilenum 5
+
+        myospal x y tilenum shade orientation pal
+    }
+ }
+
+
+ends
+
+// include pistol.con
+include shotgun.con
+
+
+
+state displaychaingun
+  ifvarg weaponcount 0
+  {
+  
+//                gun_pos -= sintable[(*kb)<<7]>>12;
+        setvarvar wp_temp weaponcount
+        mulvar wp_temp 128      // 2^7
+        sin wp_temp wp_temp
+        divvar wp_temp 4096  // 2^12
+        subvarvar gun_pos wp_temp
+
+        getactor[THISACTOR].pal wp_temp
+        ifvarn wp_temp 1
+        {
+                setvar temp 1
+                displayrand wp_temp
+                andvar wp_temp 3
+                subvarvar temp wp_temp
+                
+                addvarvar weapon_xoffset temp
+        }
+  }
+  setvar x 168
+  addvarvar x weapon_xoffset
+  subvarvar x looking_angSR1
+      
+  setvar y 260
+  addvarvar y looking_arc
+  subvarvar y gun_pos
+  setvar tilenum CHAINGUN
+  myospal x y tilenum gs orientation pal
+  
+  ifvare weaponcount 0
+  {
+      setvar x 178
+      addvarvar x weapon_xoffset
+      subvarvar x looking_angSR1
+      
+      setvar y 233
+      addvarvar y looking_arc
+      subvarvar y gun_pos
+      setvar tilenum CHAINGUN
+          addvar tilenum 1
+      myospal x y tilenum gs orientation pal
+  }
+  else
+  {
+          ifvarg weaponcount 4
+          {
+                ifvarl weaponcount 12
+                {
+                        setvar wp_temp 0
+                        getactor[THISACTOR].pal temp
+                        ifvarn temp 1
+                        {
+                                displayrand wp_temp
+                                andvar wp_temp 7
+                        }
+                        setvar x 136    // 140-4
+                        addvarvar x weapon_xoffset
+                        subvarvar x looking_angSR1
+                        addvarvar x wp_temp
+      
+                        setvar y 208
+                        addvarvar y wp_temp
+                        addvarvar y looking_arc
+                        subvarvar y gun_pos
+            setvarvar temp weaponcount   // -((*kb)>>1)
+            divvar temp 2
+            subvarvar y temp
+            setvar tilenum CHAINGUN
+            addvar tilenum 5
+            
+            setvarvar temp weaponcount // -((*kb-4)/5)
+            subvar temp 4
+            divvar temp 5
+            addvarvar tilenum temp
+                        // draw first muzzle flash
+            myospal x y tilenum gs orientation pal
+            
+            getactor[THISACTOR].pal temp
+            ifvarn temp 1
+            {
+                displayrand wp_temp
+                andvar wp_temp 7
+                addvarvar x wp_temp
+            }
+            setvar x 180    // 184-4
+            addvarvar x weapon_xoffset
+            subvarvar x looking_angSR1
+                        addvarvar x wp_temp
+      
+            setvar y 208
+            addvarvar y wp_temp
+            addvarvar y looking_arc
+            subvarvar y gun_pos
+            setvarvar temp weaponcount   // -((*kb)>>1)
+            divvar temp 2
+            subvarvar y temp
+            setvar tilenum CHAINGUN
+            addvar tilenum 5
+            
+            setvarvar temp weaponcount // +((*kb-4)/5)
+            subvar temp 4
+            divvar temp 5
+            addvarvar tilenum temp
+        // draw second muzzle flash
+            myospal x y tilenum gs orientation pal
+
+                }
+          }
+      ifvarl weaponcount 8
+      {
+        displayrand wp_temp
+        andvar wp_temp 7
+        addvarvar x wp_temp
+        setvar x 158    // 162-4
+        addvarvar x weapon_xoffset
+        subvarvar x looking_angSR1
+                addvarvar x wp_temp
+        
+        setvar y 208
+        addvarvar y wp_temp
+        addvarvar y looking_arc
+        subvarvar y gun_pos
+        
+        setvarvar temp weaponcount
+        divvar temp 2
+        subvarvar y temp
+        
+        setvar tilenum CHAINGUN
+        addvar tilenum 5
+        
+        setvarvar temp weaponcount // +((*kb-2)/5)
+        subvar temp 2
+        divvar temp 5
+        addvarvar tilenum temp
+        
+        myospal x y tilenum gs orientation pal
+        
+        setvar x 178
+        addvarvar x weapon_xoffset
+        subvarvar x looking_angSR1
+        
+        setvar y 233
+        addvarvar y looking_arc
+        subvarvar y gun_pos
+        
+        setvarvar temp weaponcount  // ((*kb)>>1)
+        divvar temp 2
+        
+        setvar tilenum CHAINGUN
+        addvar tilenum 1
+        addvarvar tilenum temp // +((*kb)>>1)
+        
+        myospal x y tilenum gs orientation pal
+	  }
+    else
+    {
+        
+        setvar x 178
+        addvarvar x weapon_xoffset
+        subvarvar x looking_angSR1
+        
+        setvar y 233
+        addvarvar y looking_arc
+        subvarvar y gun_pos
+        setvar tilenum CHAINGUN
+        addvar tilenum 1
+        
+        myospal x y tilenum gs orientation pal
+    }
+ 
+  }
+ends
+
+state firepistol
+
+ends
+
+// include chaingun.con
+
+
+onevent EVENT_DISPLAYWEAPON
+ ifvare currentweapon 0
+ {
+   state displaykick
+ }
+ ifvare currentweapon 1
+ {
+   state displaypistol
+ }
+ ifvare currentweapon 2
+ {
+   state displayshotgun
+ }
+ ifvare currentweapon 3
+ {
+   state displaychaingun
+ }
+ ifvare currentweapon 4
+ {
+   state displayrpg 
+ }
+ ifvare currentweapon 5 
+ {
+   state displaypipe 
+ }
+ ifvare currentweapon 6
+ {
+   state displayshrinker
+ }
+ ifvare currentweapon 7
+ {
+   state displaydevistator
+ }
+ ifvare currentweapon 8
+ {
+   state displaytripbomb
+ }
+ ifvare currentweapon 9
+ {
+   state displayfreezer
+ }
+ ifvare currentweapon 11
+ {
+   state displayexpander
+ }
+
+
+endevent
+
+onevent EVENT_FIREWEAPON
+ ifvare currentweapon KNEE_WEAPON 
+ { 
+   setvar weaponcount 1 
+
+// example use of level change.  This changes to E3L3
+//   setvar wp_temp 2
+//   setvar temp 2
+//   startlevel wp_temp temp
+ }
+ 
+ ifvare currentweapon PISTOL_WEAPON
+ {
+	state firepistol
+ }
+ ifvare currentweapon SHOTGUN_WEAPON
+ {
+    state fireweapon
+ }
+ ifvare currentweapon CHAINGUN_WEAPON
+ {
+    state fireweapon
+ }
+ ifvare currentweapon RPG_WEAPON
+ {
+    state fireweapon
+ }
+ ifvare currentweapon HANDBOMB_WEAPON
+ {
+    state fireweapon
+ }
+ ifvare currentweapon SHRINKER_WEAPON
+ {
+    state fireweapon
+ }
+ ifvare currentweapon DEVISTATOR_WEAPON
+ {
+    state fireweapon
+ }
+ ifvare currentweapon TRIPBOMB_WEAPON
+ {
+    state fireweapon
+ }
+ ifvare currentweapon FREEZE_WEAPON
+ {
+    state fireweapon
+ }
+ ifvare currentweapon HANDREMOTE_WEAPON
+ {
+    state fireweapon
+ }
+ ifvare currentweapon GROW_WEAPON
+ {
+    state fireweapon
+ }
+endevent
+
+
+onevent EVENT_SHOOT
+setvar RETURN 1
+endevent
+

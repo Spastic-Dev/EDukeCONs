@@ -1,0 +1,147 @@
+// Weather Generator - Spawns Rain or Snow over a 4096x4096 area.
+//                     Not very efficient in multiplayer.
+//
+// By J. Gareth "Praetor PredAtor" Moreton - Garjen Software
+//
+// E-mail:    gareth@garjen.co.uk
+//
+// Home page: http://www.garjen.co.uk
+// TC page:   http://www.garjen.co.uk/teamduke
+// ------------------
+// Sprite Information
+// ------------------
+// Z Co-ord->  Height at which particles start falling.
+// Angle   ->  Direction of Storm
+// Palette ->  0 = Vertically falling rain
+//             1 = Vertically falling snowflakes
+//             2 = Rain blowing in direction of storm (Rainstorm)
+//             3 = Snow blowing in direction of storm (Snowstorm)
+
+gamevar OCOORDINATE1 0 2
+gamevar OCOORDINATE2 0 2
+
+gamevar COORDINATE1 0 2
+gamevar COORDINATE2 0 2
+gamevar COORDINATE3 0 2
+gamevar COORDINATE4 0 2
+
+define RAINGENERATOR 3919
+define RAINDROP 3923
+define SNOWFLAKE 3924
+define SNOWSTORM 3925
+define RAINSTORM 3926
+
+define RAINSPEED 6144                   // Speed in which rain falls
+define SNOWSPEED1 256                   // Slow Speed in which snow falls
+define SNOWSPEED2 1024                  // Fast Speed in which snow falls
+
+move SNOWSPIN 512
+move WIND 128
+move STORM 1024
+move NOWIND
+
+action SNOW 1 1 1
+
+state rainstartpos
+getactor[THISACTOR].x PROPERTY
+randvar COORDINATE3 4096
+addvar COORDINATE3 -2047
+addvarvar PROPERTY COORDINATE3
+setactor[THISACTOR].x PROPERTY
+getactor[THISACTOR].y PROPERTY
+randvar COORDINATE4 4096
+addvar COORDINATE4 -2047
+addvarvar PROPERTY COORDINATE4
+setactor[THISACTOR].y PROPERTY
+ends
+
+ai AISNOWBLOW SNOW WIND geth
+ai AISNOWSPIN SNOW SNOWSPIN geth spin
+ai AINORMSNOW SNOW NOWIND geth
+ai AIRAINBLOW 0 STORM geth
+
+useractor notenemy SNOWSTORM            // Snow Storm
+  cstat 32768
+  ai AISNOWBLOW
+  ifrnd 128 setvar PROPERTY SNOWSPEED1 else setvar PROPERTY SNOWSPEED2
+  cactor RAINDROP
+enda
+
+useractor notenemy SNOWFLAKE            // Snow Flake
+  cstat 32768
+  ai AINORMSNOW
+  ifrnd 128 setvar PROPERTY SNOWSPEED1 else setvar PROPERTY SNOWSPEED2
+  cactor RAINDROP
+enda
+
+useractor notenemy RAINSTORM            // Rain Storm
+  cstat 32768
+  ai AIRAINBLOW
+  setvar PROPERTY RAINSPEED
+  cactor RAINDROP
+enda
+
+useractor notenemy RAINDROP             // Rain drop
+  ifaction 0 { setvar PROPERTY RAINSPEED }
+  getactor[THISACTOR].x COORDINATE1
+  getactor[THISACTOR].y COORDINATE2
+  getplayer[THISACTOR].posx COORDINATE3
+  getplayer[THISACTOR].posy COORDINATE4
+  subvarvar COORDINATE1 COORDINATE3 mulvarvar COORDINATE1 COORDINATE1
+  subvarvar COORDINATE2 COORDINATE4 mulvarvar COORDINATE2 COORDINATE2
+  addvarvar COORDINATE1 COORDINATE2 sqrt COORDINATE1 COORDINATE1
+  ifvarl COORDINATE1 8192 cstat 0 else cstat 32768
+  sizeat 64 64
+  getactor[THISACTOR].z COORDINATE3
+  getsector[THISACTOR].floorz COORDINATE4
+  subvarvar COORDINATE4 COORDINATE3
+  ifvarvarl COORDINATE4 PROPERTY {
+    // In this block, "PROPERTY" is being 'recycled' for another use
+    getsector[THISACTOR].floorz PROPERTY 
+    setvarvar COORDINATE3 PROPERTY               
+    setactor[THISACTOR].z COORDINATE3
+    ifonwater spawn WATERSPLASH2
+    killit
+  } else {
+    getactor[THISACTOR].z COORDINATE3
+    addvarvar COORDINATE3 PROPERTY
+    setactor[THISACTOR].z COORDINATE3
+  }
+enda
+
+useractor notenemy RAINGENERATOR                // Generates rain
+  getactor[THISACTOR].x COORDINATE1
+  getactor[THISACTOR].y COORDINATE2
+  getplayer[THISACTOR].posx COORDINATE3
+  getplayer[THISACTOR].posy COORDINATE4
+  ifaction 0 {
+    action ANULLACTION
+  }
+  cstat 32768
+  ifcansee {
+
+//
+// Pythagoras' Theorem to get player distance EXCLUDING z co-ordinate
+//
+    subvarvar COORDINATE1 COORDINATE3 mulvarvar COORDINATE1 COORDINATE1
+    subvarvar COORDINATE2 COORDINATE4 mulvarvar COORDINATE2 COORDINATE2
+    addvarvar COORDINATE1 COORDINATE2
+    sqrt COORDINATE1 COORDINATE1
+// **
+      ifvarl COORDINATE1 10240 {
+        getactor[THISACTOR].x OCOORDINATE1   //
+        getactor[THISACTOR].y OCOORDINATE2   // Store old co-ordinates
+        state rainstartpos           // Move actor to scatter rain
+        getactor[THISACTOR].pal PROPERTY
+        ifvare PROPERTY 1 {
+          espawn SNOWFLAKE
+        } else ifvare PROPERTY 2 {
+          spawn RAINSTORM
+        } else ifvare PROPERTY 3 {
+          spawn SNOWSTORM
+        } else spawn RAINDROP
+        setactor[THISACTOR].x OCOORDINATE1
+        setactor[THISACTOR].y OCOORDINATE2
+      }
+    }
+enda 

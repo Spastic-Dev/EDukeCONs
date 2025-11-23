@@ -1,0 +1,124 @@
+/*
+--------------------------------------------------------------------------------
+Duke Nukem 3D Version 1.4
+Original code by Todd Replogle
+(c) 1996 3D Realms Entertainment
+
+Duke Nukem 3D Version 2.00.05
+Modifications and new stuff
+(c) James Ferry, 2000
+
+Notes:
+Code for the Radio Controled Car (Gun Turret)
+--------------------------------------------------------------------------------
+*/
+
+gamevar RC_ACCEL 0 0   // our flag that tells us if it is moving
+gamevar RC_ROT 0 0     // a value for turning the toy
+gamevar RC_SPEED 0 0   // the speed of the toy
+gamevar RC_DIR 0 0     // a temporary place holder for later
+gamevar RC_ON 0 0      // is it switched on
+
+// speed of the car
+move TOY_0      0
+move TOY_F1    10
+move TOY_F2    20
+move TOY_F3    30
+move TOY_F4    40
+move TOY_F5    50
+move TOY_F6    60
+move TOY_F7    70
+move TOY_F8    80
+move TOY_F9    90
+move TOY_F10  100
+move TOY_B1   -10
+move TOY_B2   -20
+move TOY_B3   -30
+move TOY_B4   -40
+move TOY_B5   -50
+move TOY_B6   -60
+move TOY_B7   -70
+move TOY_B8   -80
+move TOY_B9   -90
+move TOY_B10 -100
+
+
+/*
+ This is the toy actor
+*/
+
+define RC_TOY_NEW 2360
+define RC_TOY_STRENGTH 100
+action RC_TOY_A 0 1 5 1 1
+
+state rc_toy_speed
+ // This block of commands sets the speed of the toy to the correct "move"ment
+      ifvare RC_SPEED   1 move TOY_F1  getv geth
+ else ifvare RC_SPEED   2 move TOY_F2  getv geth
+ else ifvare RC_SPEED   3 move TOY_F3  getv geth
+ else ifvare RC_SPEED   4 move TOY_F4  getv geth
+ else ifvare RC_SPEED   5 move TOY_F5  getv geth
+ else ifvare RC_SPEED   6 move TOY_F6  getv geth
+ else ifvare RC_SPEED   7 move TOY_F7  getv geth
+ else ifvare RC_SPEED   8 move TOY_F8  getv geth
+ else ifvare RC_SPEED   9 move TOY_F9  getv geth
+ else ifvare RC_SPEED  10 move TOY_F10 getv geth
+ else ifvare RC_SPEED   0 move TOY_0   getv geth
+ else ifvare RC_SPEED  -1 move TOY_B1  getv geth
+ else ifvare RC_SPEED  -2 move TOY_B2  getv geth
+ else ifvare RC_SPEED  -3 move TOY_B3  getv geth
+ else ifvare RC_SPEED  -4 move TOY_B4  getv geth
+ else ifvare RC_SPEED  -5 move TOY_B5  getv geth
+ else ifvare RC_SPEED  -6 move TOY_B6  getv geth
+ else ifvare RC_SPEED  -7 move TOY_B7  getv geth
+ else ifvare RC_SPEED  -8 move TOY_B8  getv geth
+ else ifvare RC_SPEED  -9 move TOY_B9  getv geth
+ else ifvare RC_SPEED -10 move TOY_B10 getv geth
+ends
+
+state rc_toy_decelerate
+ ifrnd 128         // (slow down the reaction speed)
+ {
+  ifvarl RC_SPEED 0 addvar RC_SPEED 1          // if the speed is negative, make it closer to zero by adding one at a time
+  else ifvarg RC_SPEED 0 addvar RC_SPEED -1    // if the speed is positive, make it closer to zero by subtracting one at a time
+ }
+ends
+
+useractor notenemy RC_TOY_NEW RC_TOY_STRENGTH RC_TOY_A
+ sizeat 32 32
+
+ ifvare RC_ON 1         // is the RC_TOY on
+ {
+  // This part checks if the player is pressing either forwards or backward,
+  // and if they aren't, it will slow the toy down.
+  ifvare RC_ACCEL 0 // if the player stopped pressing the accelerate key
+   state rc_toy_decelerate // slow it down
+  else
+  {
+   setvar RC_ACCEL 0 // (resets the accelerate flag for when the player is pressing it)
+   spawn SMOKE // makes a bit of smoke come out of it
+  }
+
+  state rc_toy_speed // set the speed
+
+  // This block of commands turns the toy around
+  ifvare RC_ROT 0 nullop else     // If the toy is turning
+  {
+   getactorangle RC_DIR           // get the current angle
+   addvarvar RC_DIR RC_ROT        // add it to the angle in RC_ROT
+   setactorangle RC_DIR           // and then set the toys direction to it
+   setvar RC_ROT 0                // (reset RC_ROT)
+  }
+ }  
+
+ // if the RC_TOY is off, then check to see if the player is turning it
+ else ifpdistl 1792 ifcanseetarget ifhitspace
+  { setvar RC_ON 1 quote 134  } // turn it on
+ else { ifpdistl 1792 quote 139 state rc_toy_decelerate state rc_toy_speed }
+
+enda   // And that is it, we finish the actor with an "enda"ctor statement.
+
+/*
+The toy actor is now complete
+*/
+

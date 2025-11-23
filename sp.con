@@ -1,0 +1,957 @@
+// ----------------------------------------
+// SP.CON - System sPrite - CON
+// by Manson
+// for EDuke 2.0
+// ----------------------------------------
+
+
+define COUNTER 3709
+define SP1 3707
+define SP2 3708
+define SP3 3710
+define FIX_FIX 3605
+
+gamevar GLOBAL- -1 GAMEVAR_FLAG_GLOBAL
+
+actor FIX_FIX enda
+
+onevent EVENT_FIRE { setvar RETURN -1 setvar SHOOTING 1 } endevent
+
+actor COUNTER
+  ifvare GLOBAL -1 { setvarvar GLOBAL THISACTOR }
+enda
+
+actor SP1
+  ifvare GO 0 
+    {
+      ifvarn GLOBAL -1
+        {
+          getactor[THISACTOR].hitag GO2
+          ifvare GO2 0 { setactorvar[GLOBAL].WALL THISACTOR setvar GO 1 }
+          ifvare GO2 1 { setactorvar[GLOBAL].1WALL THISACTOR setvar GO 1 }
+          ifvare GO2 2 { setactorvar[GLOBAL].2WALL THISACTOR setvar GO 1 }
+          ifvare GO2 3 { setactorvar[GLOBAL].3WALL THISACTOR setvar GO 1 }
+          ifvare GO2 4 { setactorvar[GLOBAL].4WALL THISACTOR setvar GO 1 }
+          ifvare GO2 5 { setactorvar[GLOBAL].5WALL THISACTOR setvar GO 1 }
+          ifvare GO2 6 { setactorvar[GLOBAL].6WALL THISACTOR setvar GO 1 }
+          ifvare GO2 7 { setactorvar[GLOBAL].7WALL THISACTOR setvar GO 1 }
+          ifvare GO2 8 { setactorvar[GLOBAL].8WALL THISACTOR setvar GO 1 }
+          ifvare GO2 9 { setactorvar[GLOBAL].9WALL THISACTOR setvar GO 1 }
+          ifvare GO2 10 { setactorvar[GLOBAL].10WALL THISACTOR setvar GO 1 }
+          ifvare GO2 11 { setactorvar[GLOBAL].11WALL THISACTOR setvar GO 1 }
+          ifvare GO2 12 { setactorvar[GLOBAL].12WALL THISACTOR setvar GO 1 }
+          ifvare GO2 13 { setactorvar[GLOBAL].13WALL THISACTOR setvar GO 1 }
+          ifvare GO2 14 { setactorvar[GLOBAL].14WALL THISACTOR setvar GO 1 }
+          ifvare GO2 15 { setactorvar[GLOBAL].15WALL THISACTOR setvar GO 1 }
+          ifvare GO2 16 { setactorvar[GLOBAL].16WALL THISACTOR setvar GO 1 }
+          ifvare GO2 17 { setactorvar[GLOBAL].17WALL THISACTOR setvar GO 1 }
+          ifvare GO2 18 { setactorvar[GLOBAL].18WALL THISACTOR setvar GO 1 }
+          ifvare GO2 19 { setactorvar[GLOBAL].19WALL THISACTOR setvar GO 1 }
+          ifvare GO2 20 { setactorvar[GLOBAL].20WALL THISACTOR setvar GO 1 }
+          ifvare GO2 21 { setactorvar[GLOBAL].21WALL THISACTOR setvar GO 1 }
+          ifvare GO2 22 { setactorvar[GLOBAL].22WALL THISACTOR setvar GO 1 }
+          ifvare GO2 23 { setactorvar[GLOBAL].23WALL THISACTOR setvar GO 1 }
+          ifvare GO2 24 { setactorvar[GLOBAL].24WALL THISACTOR setvar GO 1 }
+          ifvare GO2 25 { setactorvar[GLOBAL].25WALL THISACTOR setvar GO 1 }
+          ifvare GO2 26 { setactorvar[GLOBAL].26WALL THISACTOR setvar GO 1 }
+          ifvare GO2 27 { setactorvar[GLOBAL].27WALL THISACTOR setvar GO 1 }
+          ifvare GO2 28 { setactorvar[GLOBAL].28WALL THISACTOR setvar GO 1 }
+          ifvare GO2 29 { setactorvar[GLOBAL].29WALL THISACTOR setvar GO 1 }
+          ifvare GO2 30 { setactorvar[GLOBAL].30WALL THISACTOR setvar GO 1 }
+        }
+    }
+  ifvare GO 1 { ifvarn P2 0 { setvar GO 2 } }
+  ifvare GO 2 
+   { 
+     ifspritepal 0 { setvar 20WALL 1 setvar GO 3 }    // Spawn COLA
+     ifspritepal 1 { getactor[THISACTOR].ang ANG2 setvar 20WALL 1 setvar GO 4 }    // Turret
+     ifspritepal 2 { setvar 20WALL 1 setvar GO 5 }    // Vehicle
+     ifspritepal 3 { setvar 20WALL 1 setvar GO 6 }    // TWIST
+   }
+  ifvare GO 3 { spawn COLA }
+  ifvare GO 4 { getactor[THISACTOR].owner OWNER setvar GO 7 }
+  ifvare GO 5 {  }
+  ifvare GO 6 {  }
+  ifvare GO 7 {  }
+  
+enda
+
+actor SP3
+  cstat 32768
+  getactor[THISACTOR].owner OWNER
+  getactor[OWNER].x XPOS
+  getactor[OWNER].y YPOS
+  ifvare GO2 50 { setvar P2 2 setactorvar[OWNER].1WALL P2 setvar GO3 1 }
+  ifvarn GO2 50
+   {
+    ifvare GO 0
+     {
+      getsector[THISACTOR].wallptr WALL
+      getsector[THISACTOR].wallptr GO
+      ifvarg WALL 150 { addvar WALL -150 }
+      else { setvar WALL 0 addvar GO 150 }
+      addvar GO 150 
+     }
+    getwall[WALL].x XPOS2
+    getwall[WALL].y YPOS2
+    ifvare GO2 0
+     {
+      ifvarvare XPOS XPOS2 
+       { 
+        ifvarvare YPOS YPOS2
+         {
+          setvarvar 1WALL WALL
+          setvar GO2 2
+         }
+        else { addvar WALL 1 }
+       }
+      else { addvar WALL 1 } 
+     }
+    ifvare GO2 2
+     {
+      ifvare WALL 8191 { setvar GO2 3 setvar 3WALL -1 }
+      ifvarvarg WALL GO { setvar GO2 3 setvar 3WALL -1 } 
+      else
+       {
+        ifvarvare XPOS XPOS2 
+         { 
+          ifvarvare YPOS YPOS2
+           {
+            ifvarvarn 1WALL WALL
+             {
+              setvarvar 2WALL WALL
+              setvar GO2 3
+             }
+            else { addvar WALL 1 }
+           }
+          else { addvar WALL 1 }
+         }
+        else { addvar WALL 1 } 
+       }
+     }
+    ifvare GO2 3
+     {
+      ifvare WALL 8191 { setvar GO2 4 setvar 3WALL -1 }
+      ifvarvarg WALL GO { setvar GO2 4 setvar 3WALL -1 }  
+      else
+       {
+        ifvarvare XPOS XPOS2 
+         { 
+          ifvarvare YPOS YPOS2
+           {
+            ifvarvarn 1WALL WALL
+             {
+              ifvarvarn 2WALL WALL
+               {
+                setvarvar 3WALL WALL
+                setvar GO2 4
+               }
+              else { addvar WALL 1 }
+             }
+            else { addvar WALL 1 }
+           }
+          else { addvar WALL 1 }
+         }
+        else { addvar WALL 1 } 
+       }
+     }
+    ifvare GO2 4
+     {
+      ifvare WALL 8191 { setvar GO2 5 setvar 4WALL -1 }
+      ifvarvarg WALL GO { setvar GO2 5 setvar 4WALL -1 }  
+      else
+       {
+        ifvarvare XPOS XPOS2 
+         { 
+          ifvarvare YPOS YPOS2
+           {
+            ifvarvarn 1WALL WALL
+             {
+              ifvarvarn 2WALL WALL
+               {
+                ifvarvarn 3WALL WALL
+                 {
+                  setvarvar 4WALL WALL
+                  setvar GO2 5
+                 }
+                else { addvar WALL 1 }
+               }
+              else { addvar WALL 1 }
+             }
+            else { addvar WALL 1 }
+           }
+          else { addvar WALL 1 }
+         }
+        else { addvar WALL 1 } 
+       }
+     }
+    ifvare GO2 5
+     {
+      ifvare WALL 8191 { setvar GO2 6 setvar 5WALL -1 }
+      ifvarvarg WALL GO { setvar GO2 6 setvar 5WALL -1 }  
+      else
+       {
+        ifvarvare XPOS XPOS2 
+         { 
+          ifvarvare YPOS YPOS2
+           {
+            ifvarvarn 1WALL WALL
+             {
+              ifvarvarn 2WALL WALL
+               {
+                ifvarvarn 3WALL WALL
+                 {
+                  ifvarvarn 4WALL WALL
+                   {
+                    setvarvar 5WALL WALL
+                    setvar GO2 6
+                   }
+                  else { addvar WALL 1 }
+                 }
+                else { addvar WALL 1 }
+               }
+              else { addvar WALL 1 }
+             }
+            else { addvar WALL 1 }
+           }
+          else { addvar WALL 1 }
+         }
+        else { addvar WALL 1 } 
+       }
+     }
+    ifvare GO2 6
+     {
+      ifvare WALL 8191 { setvar GO2 7 setvar 6WALL -1 }
+      ifvarvarg WALL GO { setvar GO2 7 setvar 6WALL -1 }  
+      else
+       {
+        ifvarvare XPOS XPOS2 
+         { 
+          ifvarvare YPOS YPOS2
+           {
+            ifvarvarn 1WALL WALL
+             {
+              ifvarvarn 2WALL WALL
+               {
+                ifvarvarn 3WALL WALL
+                 {
+                  ifvarvarn 4WALL WALL
+                   {
+                    ifvarvarn 5WALL WALL
+                     {
+                      setvarvar 6WALL WALL
+                      setvar GO2 7
+                     }
+                    else { addvar WALL 1 }
+                   }
+                  else { addvar WALL 1 }
+                 }
+                else { addvar WALL 1 }
+               }
+              else { addvar WALL 1 }
+             }
+            else { addvar WALL 1 }
+           }
+          else { addvar WALL 1 }
+         }
+        else { addvar WALL 1 } 
+       }
+     }
+    ifvare GO2 7
+     {
+      ifvare WALL 8191 { setvar GO2 8 setvar 7WALL -1 } 
+      ifvarvarg WALL GO { setvar GO2 8 setvar 7WALL -1 }  
+      else
+       {
+        ifvarvare XPOS XPOS2 
+         { 
+          ifvarvare YPOS YPOS2
+           {
+            ifvarvarn 1WALL WALL
+             {
+              ifvarvarn 2WALL WALL
+               {
+                ifvarvarn 3WALL WALL
+                 {
+                  ifvarvarn 4WALL WALL
+                   {
+                    ifvarvarn 5WALL WALL
+                     {
+                      ifvarvarn 6WALL WALL
+                       {
+                        setvarvar 7WALL WALL
+                        setvar GO2 8
+                       }
+                      else { addvar WALL 1 }
+                     }
+                    else { addvar WALL 1 }
+                   }
+                  else { addvar WALL 1 }
+                 }
+                else { addvar WALL 1 }
+               }
+              else { addvar WALL 1 }
+             }
+            else { addvar WALL 1 }
+           }
+          else { addvar WALL 1 }
+         }
+        else { addvar WALL 1 } 
+       }
+     }
+    ifvare GO2 8
+     {
+      ifvare WALL 8191 { setvar GO2 9 setvar 8WALL -1 } 
+      ifvarvarg WALL GO { setvar GO2 9 setvar 8WALL -1 }  
+      else
+       {
+        ifvarvare XPOS XPOS2 
+         { 
+          ifvarvare YPOS YPOS2
+           {
+            ifvarvarn 1WALL WALL
+             {
+              ifvarvarn 2WALL WALL
+               {
+                ifvarvarn 3WALL WALL
+                 {
+                  ifvarvarn 4WALL WALL
+                   {
+                    ifvarvarn 5WALL WALL
+                     {
+                      ifvarvarn 6WALL WALL
+                       {
+                        ifvarvarn 7WALL WALL
+                         {
+                          setvarvar 8WALL WALL
+                          setvar GO2 9
+                         }
+                        else { addvar WALL 1 }
+                       }
+                      else { addvar WALL 1 }
+                     }
+                    else { addvar WALL 1 }
+                   }
+                  else { addvar WALL 1 }
+                 }
+                else { addvar WALL 1 }
+               }
+              else { addvar WALL 1 }
+             }
+            else { addvar WALL 1 }
+           }
+          else { addvar WALL 1 }
+         }
+        else { addvar WALL 1 } 
+       }
+     }
+    ifvare GO2 9
+     {
+      ifvare WALL 8191 { setvar GO2 10 setvar 9WALL -1 } 
+      ifvarvarg WALL GO { setvar GO2 10 setvar 9WALL -1 }  
+      else
+       {
+        ifvarvare XPOS XPOS2 
+         { 
+          ifvarvare YPOS YPOS2
+           {
+            ifvarvarn 1WALL WALL
+             {
+              ifvarvarn 2WALL WALL
+               {
+                ifvarvarn 3WALL WALL
+                 {
+                  ifvarvarn 4WALL WALL
+                   {
+                    ifvarvarn 5WALL WALL
+                     {
+                      ifvarvarn 6WALL WALL
+                       {
+                        ifvarvarn 7WALL WALL
+                         {
+                          ifvarvarn 8WALL WALL
+                           {
+                            setvarvar 9WALL WALL
+                            setvar GO2 10
+                           }
+                          else { addvar WALL 1 }
+                         }
+                        else { addvar WALL 1 }
+                       }
+                      else { addvar WALL 1 }
+                     }
+                    else { addvar WALL 1 }
+                   }
+                  else { addvar WALL 1 }
+                 }
+                else { addvar WALL 1 }
+               }
+              else { addvar WALL 1 }
+             }
+            else { addvar WALL 1 }
+           }
+          else { addvar WALL 1 }
+         }
+        else { addvar WALL 1 } 
+       }
+     }
+    ifvare GO2 10
+     {
+      ifvare WALL 8191 { setvar GO2 11 setvar 10WALL -1 } 
+      ifvarvarg WALL GO { setvar GO2 11 setvar 10WALL -1 }  
+      else
+       {
+        ifvarvare XPOS XPOS2 
+         { 
+          ifvarvare YPOS YPOS2
+           {
+            ifvarvarn 1WALL WALL
+             {
+              ifvarvarn 2WALL WALL
+               {
+                ifvarvarn 3WALL WALL
+                 {
+                  ifvarvarn 4WALL WALL
+                   {
+                    ifvarvarn 5WALL WALL
+                     {
+                      ifvarvarn 6WALL WALL
+                       {
+                        ifvarvarn 7WALL WALL
+                         {
+                          ifvarvarn 8WALL WALL
+                           {
+                            ifvarvarn 9WALL WALL
+                             {
+                              setvarvar 10WALL WALL
+                              setvar GO2 11
+                             }
+                            else { addvar WALL 1 }
+                           }
+                          else { addvar WALL 1 }
+                         }
+                        else { addvar WALL 1 }
+                       }
+                      else { addvar WALL 1 }
+                     }
+                    else { addvar WALL 1 }
+                   }
+                  else { addvar WALL 1 }
+                 }
+                else { addvar WALL 1 }
+               }
+              else { addvar WALL 1 }
+             }
+            else { addvar WALL 1 }
+           }
+          else { addvar WALL 1 }
+         }
+        else { addvar WALL 1 } 
+       }
+     }
+    ifvare GO2 11
+     {
+      ifvare WALL 8191 { setvar GO2 12 setvar 11WALL -1 } 
+      ifvarvarg WALL GO { setvar GO2 12 setvar 11WALL -1 }  
+      else
+       {
+        ifvarvare XPOS XPOS2 
+         { 
+          ifvarvare YPOS YPOS2
+           {
+            ifvarvarn 1WALL WALL
+             {
+              ifvarvarn 2WALL WALL
+               {
+                ifvarvarn 3WALL WALL
+                 {
+                  ifvarvarn 4WALL WALL
+                   {
+                    ifvarvarn 5WALL WALL
+                     {
+                      ifvarvarn 6WALL WALL
+                       {
+                        ifvarvarn 7WALL WALL
+                         {
+                          ifvarvarn 8WALL WALL
+                           {
+                            ifvarvarn 9WALL WALL
+                             {
+                              ifvarvarn 10WALL WALL
+                               {
+                                setvarvar 11WALL WALL
+                                setvar GO2 12
+                               }
+                              else { addvar WALL 1 }
+                             }
+                            else { addvar WALL 1 }
+                           }
+                          else { addvar WALL 1 }
+                         }
+                        else { addvar WALL 1 }
+                       }
+                      else { addvar WALL 1 }
+                     }
+                    else { addvar WALL 1 }
+                   }
+                  else { addvar WALL 1 }
+                 }
+                else { addvar WALL 1 }
+               }
+              else { addvar WALL 1 }
+             }
+            else { addvar WALL 1 }
+           }
+          else { addvar WALL 1 }
+         }
+        else { addvar WALL 1 } 
+       }
+     }
+    ifvare GO2 12
+     {
+      ifvare WALL 8191 { setvar GO2 50 setvar 12WALL -1 } 
+      ifvarvarg WALL GO { setvar GO2 50 setvar 12WALL -1 }  
+      else
+       {
+        ifvarvare XPOS XPOS2 
+         { 
+          ifvarvare YPOS YPOS2
+           {
+            ifvarvarn 1WALL WALL
+             {
+              ifvarvarn 2WALL WALL
+               {
+                ifvarvarn 3WALL WALL
+                 {
+                  ifvarvarn 4WALL WALL
+                   {
+                    ifvarvarn 5WALL WALL
+                     {
+                      ifvarvarn 6WALL WALL
+                       {
+                        ifvarvarn 7WALL WALL
+                         {
+                          ifvarvarn 8WALL WALL
+                           {
+                            ifvarvarn 9WALL WALL
+                             {
+                              ifvarvarn 10WALL WALL
+                               {
+                                ifvarvarn 11WALL WALL
+                                 {
+                                  setvarvar 12WALL WALL
+                                  setvar GO2 50
+                                  spawn COLA
+                                 }
+                                else { addvar WALL 1 }
+                               }
+                              else { addvar WALL 1 }
+                             }
+                            else { addvar WALL 1 }
+                           }
+                          else { addvar WALL 1 }
+                         }
+                        else { addvar WALL 1 }
+                       }
+                      else { addvar WALL 1 }
+                     }
+                    else { addvar WALL 1 }
+                   }
+                  else { addvar WALL 1 }
+                 }
+                else { addvar WALL 1 }
+               }
+              else { addvar WALL 1 }
+             }
+            else { addvar WALL 1 }
+           }
+          else { addvar WALL 1 }
+         }
+        else { addvar WALL 1 } 
+       }
+     }
+   }
+  ifvare GO3 1 
+   {
+    ifvarn 1WALL -1 { setwall[1WALL].x XPOS setwall[1WALL].y YPOS }
+    ifvarn 2WALL -1 { setwall[2WALL].x XPOS setwall[2WALL].y YPOS }
+    ifvarn 3WALL -1 { setwall[3WALL].x XPOS setwall[3WALL].y YPOS }
+    ifvarn 4WALL -1 { setwall[4WALL].x XPOS setwall[4WALL].y YPOS }
+    ifvarn 5WALL -1 { setwall[5WALL].x XPOS setwall[5WALL].y YPOS } 
+    ifvarn 6WALL -1 { setwall[6WALL].x XPOS setwall[6WALL].y YPOS } 
+    ifvarn 7WALL -1 { setwall[7WALL].x XPOS setwall[7WALL].y YPOS }
+    ifvarn 8WALL -1 { setwall[8WALL].x XPOS setwall[8WALL].y YPOS }
+    ifvarn 9WALL -1 { setwall[9WALL].x XPOS setwall[9WALL].y YPOS }
+    ifvarn 10WALL -1 { setwall[10WALL].x XPOS setwall[10WALL].y YPOS }
+    ifvarn 11WALL -1 { setwall[11WALL].x XPOS setwall[11WALL].y YPOS }
+    ifvarn 12WALL -1 { setwall[12WALL].x XPOS setwall[12WALL].y YPOS } 
+   }
+enda
+
+actor SP2
+  ifvare GO 0 { ifvarn GLOBAL -1 { ifcount 10 { setvar GO 1 } } }
+  ifvare GO 1
+    {
+      getactor[THISACTOR].hitag GO2
+      ifvare GO2 0 { getactorvar[GLOBAL].WALL ID setvar GO 2 }
+      ifvare GO2 1 { getactorvar[GLOBAL].1WALL ID setvar GO 2 }
+      ifvare GO2 2 { getactorvar[GLOBAL].2WALL ID setvar GO 2 }
+      ifvare GO2 3 { getactorvar[GLOBAL].3WALL ID setvar GO 2 }
+      ifvare GO2 4 { getactorvar[GLOBAL].4WALL ID setvar GO 2 }
+      ifvare GO2 5 { getactorvar[GLOBAL].5WALL ID setvar GO 2 }
+      ifvare GO2 6 { getactorvar[GLOBAL].6WALL ID setvar GO 2 }
+      ifvare GO2 7 { getactorvar[GLOBAL].7WALL ID setvar GO 2 }
+      ifvare GO2 8 { getactorvar[GLOBAL].8WALL ID setvar GO 2 }
+      ifvare GO2 9 { getactorvar[GLOBAL].9WALL ID setvar GO 2 }
+      ifvare GO2 10 { getactorvar[GLOBAL].10WALL ID setvar GO 2 }
+      ifvare GO2 11 { getactorvar[GLOBAL].11WALL ID setvar GO 2 }
+      ifvare GO2 12 { getactorvar[GLOBAL].12WALL ID setvar GO 2 }
+      ifvare GO2 13 { getactorvar[GLOBAL].13WALL ID setvar GO 2 }
+      ifvare GO2 14 { getactorvar[GLOBAL].14WALL ID setvar GO 2 }
+      ifvare GO2 15 { getactorvar[GLOBAL].15WALL ID setvar GO 2 }
+      ifvare GO2 16 { getactorvar[GLOBAL].16WALL ID setvar GO 2 }
+      ifvare GO2 17 { getactorvar[GLOBAL].17WALL ID setvar GO 2 }
+      ifvare GO2 18 { getactorvar[GLOBAL].18WALL ID setvar GO 2 }
+      ifvare GO2 19 { getactorvar[GLOBAL].19WALL ID setvar GO 2 }
+      ifvare GO2 20 { getactorvar[GLOBAL].20WALL ID setvar GO 2 }
+      ifvare GO2 21 { getactorvar[GLOBAL].21WALL ID setvar GO 2 }
+      ifvare GO2 22 { getactorvar[GLOBAL].22WALL ID setvar GO 2 }
+      ifvare GO2 23 { getactorvar[GLOBAL].23WALL ID setvar GO 2 }
+      ifvare GO2 24 { getactorvar[GLOBAL].24WALL ID setvar GO 2 }
+      ifvare GO2 25 { getactorvar[GLOBAL].25WALL ID setvar GO 2 }
+      ifvare GO2 26 { getactorvar[GLOBAL].26WALL ID setvar GO 2 }
+      ifvare GO2 27 { getactorvar[GLOBAL].27WALL ID setvar GO 2 }
+      ifvare GO2 28 { getactorvar[GLOBAL].28WALL ID setvar GO 2 }
+      ifvare GO2 29 { getactorvar[GLOBAL].29WALL ID setvar GO 2 }
+      ifvare GO2 30 { getactorvar[GLOBAL].30WALL ID setvar GO 2 }
+    }
+  ifvare GO 2 
+    { 
+      getactor[THISACTOR].x XPOS 
+      getactor[THISACTOR].y YPOS 
+      getactor[ID].x XPOS2 
+      getactor[ID].y YPOS2 
+      mulvar XPOS2 -1 
+      mulvar YPOS2 -1 
+      addvarvar XPOS XPOS2
+      addvarvar YPOS YPOS2
+      // XPOS: X         kan være minus
+      // YPOS: Y         kan være minus
+      setvar GO 3
+    }
+  ifvare GO 3
+    {
+      ifvarg XPOS 0 
+        { 
+          ifvarg YPOS 0 { setvar GO 10 }
+          ifvarl YPOS 0 { setvar GO 16 }
+          ifvare YPOS 0 { setvar GO 17 }
+        }
+      ifvarl XPOS 0
+        { 
+          ifvarg YPOS 0 { setvar GO 12 }
+          ifvarl YPOS 0 { setvar GO 14 }
+          ifvare YPOS 0 { setvar GO 13 }
+        } 
+      ifvare XPOS 0 
+        { 
+          ifvarg YPOS 0 { setvar GO 11 }
+          ifvarl YPOS 0 { setvar GO 15 }
+          ifvare YPOS 0 { setvar GO 18 }
+        } 
+    }
+  ifvare GO 10
+    {
+      mulvar YPOS 1000 
+      divvarvar YPOS XPOS
+      setvarvar TAN YPOS
+      ifvarl TAN 0 { mulvar TAN -1 }
+      state TANGENS
+      setvar GO 99 
+    }
+  ifvare GO 14
+    {
+      mulvar YPOS 1000 
+      divvarvar YPOS XPOS
+      setvarvar TAN YPOS
+      ifvarl TAN 0 { mulvar TAN -1 }
+      state TANGENS
+      addvar ANG 1024
+      setvar GO 99 
+    }
+  ifvare GO 12
+    {
+      mulvar XPOS 1000 
+      divvarvar XPOS YPOS
+      setvarvar TAN XPOS
+      ifvarl TAN 0 { mulvar TAN -1 }
+      state TANGENS
+      addvar ANG 512
+      setvar GO 99 
+    }
+  ifvare GO 16 
+    {
+      mulvar XPOS 1000 
+      divvarvar XPOS YPOS
+      setvarvar TAN XPOS
+      ifvarl TAN 0 { mulvar TAN -1 }
+      state TANGENS
+      addvar ANG 1536
+      setvar GO 99 
+    }
+  ifvare GO 11 { setvar ANG 512 setvar GO 99 }
+  ifvare GO 17 { setvar ANG 2048 setvar GO 99 }
+  ifvare GO 13 { setvar ANG 1024 setvar GO 99 }
+  ifvare GO 18 { setvar ANG 0 setvar GO 99 }
+  ifvare GO 15 { setvar ANG 1536 setvar GO 99 }
+
+// Angle til target: ANG
+
+
+  ifvare GO 99 
+    {
+      setvarvar WALL ANG
+      getactor[THISACTOR].x XPOS 
+      getactor[THISACTOR].y YPOS 
+      getactor[ID].x XPOS2 
+      getactor[ID].y YPOS2 
+      mulvar XPOS2 -1 
+      mulvar YPOS2 -1 
+      addvarvar XPOS XPOS2
+      addvarvar YPOS YPOS2
+      ifvarl XPOS 0 { mulvar XPOS -1 }
+      ifvarl YPOS 0 { mulvar YPOS -1 }
+      ifvare ANG 0 { setvar GO 109 } 
+      else 
+        { 
+          ifvare ANG 512 { setvar GO 101 } 
+          else
+            {
+              ifvare ANG 1024 { setvar GO 102 } 
+              else
+                { 
+                  ifvare ANG 1536 { setvar GO 103 } 
+                  else
+                    {
+                       ifvare ANG 2048 { setvar GO 104 }
+                       else
+                         {  
+                            ifvarg ANG 1536 { setvar GO 105 }
+                            else
+                             {
+                               ifvarg ANG 1024 { setvar GO 106 } 
+                               else 
+                                 { 
+                                    ifvarg ANG 512 { setvar GO 107 }
+                                    else { setvar GO 108 } 
+                                 }
+                             }
+                         }
+                    }
+                }
+            }
+        }
+    }
+  ifvare GO 101 { setvarvar GO2 YPOS setvar GO 111 }
+  ifvare GO 102 { setvarvar GO2 XPOS setvar GO 111 }
+  ifvare GO 103 { setvarvar GO2 YPOS setvar GO 111 }
+  ifvare GO 104 { setvarvar GO2 XPOS setvar GO 111 }
+  ifvare GO 105 
+    {
+      addvar ANG -1536                     //    1000 fix herfra og 8 ned
+      state SIN
+      divvar SIN 100
+      mulvar XPOS 100
+      divvarvar XPOS SIN
+      setvarvar GO2 XPOS
+      setvar GO 111
+    }
+  ifvare GO 106 
+    {
+      addvar ANG -1024
+      state SIN
+      divvar SIN 100
+      mulvar YPOS 100
+      divvarvar YPOS SIN
+      setvarvar GO2 YPOS
+      setvar GO 111
+    }
+  ifvare GO 107 
+    {
+      addvar ANG -512
+      state SIN
+      divvar SIN 100
+      mulvar XPOS 100
+      divvarvar XPOS SIN
+      setvarvar GO2 XPOS
+      setvar GO 111
+    }
+  ifvare GO 108 
+    {
+      state SIN
+      divvar SIN 100
+      mulvar YPOS 100
+      divvarvar YPOS SIN
+      setvarvar GO2 YPOS
+      setvar GO 111
+    }
+  ifvare GO 109 { setvar GO2 0 setvar GO 111 }
+
+  ifvare GO 111                             // Her har vi vinkel og længde    WALL= vinkel   GO2= længde    ID= pivot
+    { 
+      getactorvar[ID].ANG2 ANG //      getactor[ID].ang ANG
+      mulvar ANG -1
+      addvarvar WALL ANG
+      setvar GO 112
+    }                                       // WALL + ANG(ID) = Angle SP1 er ud for
+  ifvare GO 112
+    {
+      getactorvar[ID].ANG2 ANG
+      addvarvar ANG WALL
+      setvar GO 113
+    }
+  ifvare GO 113
+    {
+      ifvarl ANG 0 { addvar ANG 2048 getactor[ID].x XPOS getactor[ID].y YPOS setvar GO 114 } 
+        else
+          {
+            ifvarg ANG 2048 { addvar ANG -2048 getactor[ID].x XPOS getactor[ID].y YPOS setvar GO 114 } 
+            else { getactor[ID].x XPOS getactor[ID].y YPOS setvar GO 114 }
+          }
+    }
+  ifvare GO 114          // pastet
+//    { ifvarg ANG 1024 spritepal 1 else spritepal 0 }
+
+    {
+      ifvarg ANG 1536                                                     // Ang R fixet
+       {                                                                  // Return til 112
+        setvar P2 3 
+        addvar ANG -1536 
+       }
+      else 
+       { 
+        ifvarg ANG 1024 
+         {
+          setvar P2 2 
+          addvar ANG -1024 
+         } 
+        else 
+         {
+          ifvarg ANG 512 
+           { 
+            setvar P2 1 
+            addvar ANG -512 
+           }
+         }
+       }
+      state SIN state COS 
+      mulvarvar SIN GO2 
+      mulvarvar COS GO2
+      setvar GO 115
+    }
+  ifvare GO 115
+    {
+      ifvare ANG 512 
+        {
+          divvar SIN SINXG 
+          setvar GO 116 
+        } 
+      else 
+        {
+          ifvare ANG 0 
+            {
+              divvar COS SINXG 
+              setvar GO 116 
+            } 
+          else 
+            { 
+              divvar SIN SINXG 
+              divvar COS SINXG 
+              setvar GO 116 
+            }
+         }
+    }
+  ifvare GO 116
+    {
+      ifvare P2 3 { mulvar COS -1 setvar P2 0 setvarvar PXPOS COS setvarvar COS SIN setvarvar SIN PXPOS setvar GO 117 }
+      ifvare P2 2 { mulvar SIN -1 setvar P2 0 mulvar COS -1 setvar GO 117 }
+      ifvare P2 1 { mulvar SIN -1 setvar P2 0 setvarvar PXPOS COS setvarvar COS SIN setvarvar SIN PXPOS setvar GO 117 }
+      ifvare P2 0 { setvar GO 117 }
+    }
+
+  ifvare GO 117
+    { 
+      ifspritepal 1 
+       {
+        ifvare 1WALL 0 { espawn SP3 setactor[RETURN].owner THISACTOR setvar 1WALL 1 } 
+        ifvare 1WALL 1 { setvar GO 118 } 
+        ifvare 1WALL 2 { setvar GO 121 } 
+       }
+      ifspritepal 2 { setvar GO 119 }
+      ifspritepal 3 { setvar GO 120 }
+      ifspritepal 4 { setvar GO 122 }
+      ifspritepal 5 { setvar GO 123 }
+    } 
+  ifvare GO 118                          // Move Wall 
+    { setvar GO 117 }
+  ifvare GO 119                          // Move sprite 
+    {  }
+  ifvare GO 120                          // Shoot
+    { 
+      setvar GO 121
+    }  
+  ifvare GO 122                          // Control sprite (turret)
+    {
+      ifvare 2WALL 0 { ifpdistl 1000 { ifhitspace { setvar 2WALL 1 } } }
+      ifvare 2WALL 1 { findnearactor APLAYER 1000 3WALL setvar 2WALL 3 }
+      ifvare 2WALL 3 
+       {
+        ifvarg 9WALL 5 
+         {
+          setvar 9WALL 0 
+          setvar 2WALL 2 
+          setactorvar[ID].WALL 3WALL 
+          getactor[3WALL].owner 4WALL
+         } 
+        else { addvar 9WALL 1 } }
+      ifvare 2WALL 4 { ifvarg 9WALL 5 { setvar 9WALL 0 setvar 2WALL 0 } else { addvar 9WALL 1 } }
+      ifvare 2WALL 2 
+       {
+        getactor[THISACTOR].x 6WALL
+        getactor[THISACTOR].y 7WALL
+        getactor[THISACTOR].z 8WALL
+        setplayer[4WALL].posx 6WALL
+        setplayer[4WALL].posy 7WALL
+        setplayer[4WALL].posz 8WALL
+        getactorvar[ID].20WALL 10WALL 
+        ifvare 10WALL 1
+         {
+          getplayer[4WALL].ang 5WALL
+          addvar 5WALL 1536
+          ifvarg 5WALL 2048 { addvar 5WALL -2048 }
+          setactorvar[ID].ANG2 5WALL
+          ifhitspace { setvar 2WALL 4 }
+          setvar GO 121 
+          quote 2
+         }
+        else { quote 126 }
+       }
+    }
+  ifvare GO 123                          // Smoke - spawner
+    {  }
+  ifvare GO 121
+    {
+      setactorvar[ID].P2 GO 
+      addvarvar YPOS SIN 
+      addvarvar XPOS COS 
+      setactor[THISACTOR].x XPOS 
+      setactor[THISACTOR].y YPOS 
+      setvar GO 112
+    }
+enda
+
+
+
+
+
+

@@ -1,0 +1,125 @@
+/*
+--------------------------------------------------------------------------------
+Duke Nukem 3D Version 1.4
+Original code by Todd Replogle
+(c) 1996 3D Realms Entertainment
+
+Duke Nukem 3D Version 2.00.05
+Modifications and new stuff
+(c) James Ferry, 2000
+
+Notes:
+This file is the backbone of the con code.
+--------------------------------------------------------------------------------
+*/
+
+
+include SETUP.CON // defs.con and user.con
+include INIT.CON // enhance.con and gamevars.con
+include WEAPONS.CON // weapons
+include ACT_RC.CON // the Radio Controlled Toy actor
+include STDAFX.CON // effects
+include STDITM.CON // items
+include PLAYER.CON // player stuff   -   look into this file for the
+                   // per-actor-variable bug
+include EVENTS.CON // events/trapping
+
+
+// enhanced
+enhanced 8
+
+// the following shows the per-actor-variable bug
+
+gamevar RECON_VAR 0 2 // this should be a per-actor-variable
+
+define RECON_NEW 1967
+action RECON_0 963
+action RECON_1 964
+action RECON_2 965
+action RECON_3 966
+action RECON_4 967
+action RECON_5 968
+action RECON_6 969
+action RECON_7 970
+action RECON_8 971
+action RECON_9 972
+
+gamevar TEST_VAR 0 GAMEVAR_FLAG_GLOBAL
+
+useractor notenemy RECON_NEW
+
+ getactor[THISACTOR].picnum TEST_VAR
+addlogvar TEST_VAR
+ getactor[THISACTOR].extra TEST_VAR
+addlogvar TEST_VAR
+ 
+
+// addlogvar TEST_VAR
+// getsector[TEST_VAR].extra TEST_VAR
+// addlogvar TEST_VAR
+// setvar TEST_VAR 0
+
+
+ sizeat 64 64
+ ifpdistl 1280 ifhitspace ifcount 15 // counter used to slow down reaction
+ {
+
+ getactor[THISACTOR].picnum TEST_VAR
+addlogvar TEST_VAR
+ getactor[THISACTOR].extra TEST_VAR
+addlogvar TEST_VAR
+
+
+addlogvar RECON_VAR
+  ifvarl RECON_VAR 10   // increment the actors counter
+   addvar RECON_VAR 1
+  else
+   setvar RECON_VAR 1
+  resetcount
+addlogvar RECON_VAR
+ }
+ ifpdistl 1280 quote 136
+ ifvare RECON_VAR 0 action RECON_0 // set the action accoringly
+ ifvare RECON_VAR 1 action RECON_1
+ ifvare RECON_VAR 2 action RECON_2
+ ifvare RECON_VAR 3 action RECON_3
+ ifvare RECON_VAR 4 action RECON_4
+ ifvare RECON_VAR 5 action RECON_5
+ ifvare RECON_VAR 6 action RECON_6
+ ifvare RECON_VAR 7 action RECON_7
+ ifvare RECON_VAR 8 action RECON_8
+ ifvare RECON_VAR 9 action RECON_9
+enda
+
+/*
+What this should do
+ 1) both recons should start by displaying '0'
+ 2) the closest player hits space to increment the number
+ 3) the recon now displays this number
+ 4) the other recon should still display '0'
+
+What it does now
+ 1) both recons should start by displaying '0'
+ 2) the closest player hits space to increment the number
+ 3) the recon now displays this number
+*4) the other recon also displays the same number
+*/
+
+
+// Other actor's code is here
+define CANNON_NEW 1810
+define CANNON_STRENGTH 400
+action CANNON_A 0 1 7 1 1
+useractor notenemy CANNON_NEW CANNON_STRENGTH CANNON_A
+ sizeat 32 32
+ ifpdistl 1024 quote 137
+enda
+
+define SHARK_NEW 1550
+define SHARK_STRENGTH 200
+action SHARK_A 0 8 5 1 24
+useractor notenemy SHARK_NEW SHARK_STRENGTH SHARK_A
+ sizeat 32 32
+ ifpdistl 1024 quote 138
+enda
+

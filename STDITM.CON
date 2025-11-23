@@ -1,0 +1,123 @@
+/*
+--------------------------------------------------------------------------------
+Duke Nukem 3D Version 1.4
+Original code by Todd Replogle
+(c) 1996 3D Realms Entertainment
+
+Duke Nukem 3D Version 2.00.05
+Modifications and new stuff
+(c) James Ferry, 2000
+
+Notes:
+This file contains the inventory items that may be picked up.
+--------------------------------------------------------------------------------
+*/
+
+// This is the statement that is used by all of the following items and
+// weapons that the player can pick up
+// These are currently set to intinite usage
+state global
+ fall
+ ifpdistl RETRIEVEDISTANCE
+  ifcanseetarget
+  {
+        ifactor STEROIDS
+    addinventory GET_STEROIDS STEROID_AMOUNT
+   else ifactor BOOTS
+    addinventory GET_BOOTS BOOT_AMOUNT
+   else ifactor HEATSENSOR
+    addinventory GET_HEATS HEAT_AMOUNT
+   else ifactor SHIELD
+    addinventory GET_SHIELD SHIELD_AMOUNT
+   else ifactor AIRTANK
+    addinventory GET_SCUBA SCUBA_AMOUNT
+   else ifactor HOLODUKE
+    addinventory GET_HOLODUKE HOLODUKE_AMOUNT
+   else ifactor JETPACK
+    addinventory GET_JETPACK JETPACK_AMOUNT
+   else ifactor ACCESSCARD
+    addinventory GET_ACCESS 1
+   else ifactor AMMO
+    addammo PISTOL_WEAPON PISTOLAMMOAMOUNT
+   else ifactor FREEZEAMMO
+    addammo FREEZE_WEAPON FREEZEAMMOAMOUNT
+   else ifactor SHOTGUNAMMO
+    addammo SHOTGUN_WEAPON SHOTGUNAMMOAMOUNT
+   else ifactor AMMOLOTS
+    addammo PISTOL_WEAPON 48
+   else ifactor CRYSTALAMMO
+    addammo SHRINKER_WEAPON CRYSTALAMMOAMOUNT
+   else ifactor GROWAMMO
+    addammo GROW_WEAPON GROWCRYSTALAMMOAMOUNT
+   else ifactor BATTERYAMMO
+    addammo CHAINGUN_WEAPON CHAINGUNAMMOAMOUNT
+   else ifactor DEVISTATORAMMO
+    addammo DEVISTATOR_WEAPON DEVISTATORAMMOAMOUNT
+   else ifactor RPGAMMO
+    addammo RPG_WEAPON RPGAMMOBOX
+   else ifactor HBOMBAMMO
+    addweapon HANDBOMB_WEAPON HANDBOMBBOX
+   else ifactor RPGSPRITE
+    addweapon RPG_WEAPON RPGAMMOBOX
+   else ifactor SHOTGUNSPRITE
+    addweapon SHOTGUN_WEAPON SHOTGUNAMMOAMOUNT
+   else ifactor SIXPAK
+    addphealth 30
+   else ifactor COLA
+    addphealth 10
+   else ifactor ATOMICHEALTH
+    addphealth 50
+   else ifactor FIRSTAID
+    addinventory GET_FIRSTAID FIRSTAID_AMOUNT
+   else ifactor FIRSTGUNSPRITE
+    addweapon PISTOL_WEAPON 48
+   else ifactor TRIPBOMBSPRITE
+    addweapon TRIPBOMB_WEAPON 1
+   else ifactor CHAINGUNSPRITE
+    addweapon CHAINGUN_WEAPON 50
+   else ifactor SHRINKERSPRITE
+    addweapon SHRINKER_WEAPON 10
+   else ifactor FREEZESPRITE
+    addweapon FREEZE_WEAPON FREEZEAMMOAMOUNT
+   else ifactor DEVISTATORSPRITE
+    addweapon DEVISTATOR_WEAPON DEVISTATORAMMOAMOUNT
+//   killit
+// remove the comment (//) at the beginning of the above line to make each
+// item single use
+  }
+ends
+
+
+// These are all the items and weapons
+action HOLODUKE_FRAMES 0 4 1 1 8
+actor HOLODUKE 0 HOLODUKE_FRAMES state global enda
+actor STEROIDS state global enda
+actor BOOTS state global enda
+actor HEATSENSOR state global enda
+actor SHIELD state global enda
+actor AIRTANK state global enda
+actor JETPACK state global enda
+actor ACCESSCARD state global enda
+actor AMMO state global enda
+actor FREEZEAMMO state global enda
+actor SHOTGUNAMMO state global enda
+actor AMMOLOTS state global enda
+actor CRYSTALAMMO state global enda
+actor GROWAMMO state global enda
+actor BATTERYAMMO state global enda
+actor DEVISTATORAMMO state global enda
+actor RPGAMMO state global enda
+actor HBOMBAMMO state global enda
+actor RPGSPRITE state global enda
+actor SHOTGUNSPRITE state global enda
+actor SIXPAK state global enda
+actor COLA state global enda
+actor ATOMICHEALTH state global enda
+actor FIRSTAID state global enda
+actor FIRSTGUNSPRITE state global enda
+actor TRIPBOMBSPRITE state global enda
+actor CHAINGUNSPRITE state global enda
+actor SHRINKERSPRITE state global enda
+actor FREEZESPRITE state global enda
+actor DEVISTATORSPRITE state global enda
+
